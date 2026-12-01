@@ -1,0 +1,51 @@
+# NexLead
+
+SaaS que encontra **leads de comércios locais que NÃO têm site** (vários nichos: barbearias, padarias, oficinas, clínicas etc.) usando a Google Places API. Para cada lead mostra telefone, endereço, avaliação e horários de funcionamento, e tem um botão que **gera um site com IA (API do Claude)** para o usuário oferecer àquele comércio.
+
+**Público:** iniciantes que querem entrar no mercado digital vendendo sites para pequenos negócios.
+
+**Monetização:** assinatura mensal ou plano vitalício, ambos com **limite de créditos** (ex.: buscas e gerações de site consomem créditos).
+
+## Sobre o dono do projeto
+
+O dono tem pouca experiência com programação. Sempre:
+- Explique o que está fazendo em português simples.
+- Avise claramente quando ele precisar fazer algo manualmente (criar conta, copiar chave, clicar em painel etc.), com o passo a passo.
+
+## Stack
+
+- **Next.js 15** (App Router, TypeScript, pasta `src/`)
+- **Tailwind CSS v4** + **shadcn/ui** (componentes em `src/components/ui`)
+- **Supabase**: autenticação + banco Postgres (`@supabase/supabase-js`, `@supabase/ssr`)
+- **Stripe**: assinaturas e pagamento único (`stripe`)
+- **Anthropic SDK** (`@anthropic-ai/sdk`): geração de sites com Claude
+- **Google Places API (New)**: busca de comércios
+- **Deploy**: Vercel
+
+## Regras
+
+1. **Código simples e comentado.** Prefira soluções diretas a abstrações. Comente em pt-BR o que cada parte faz.
+2. **Nunca expor chaves de API no frontend.** Chaves secretas (`GOOGLE_PLACES_API_KEY`, `ANTHROPIC_API_KEY`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `SUPABASE_SERVICE_ROLE_KEY`) só podem ser lidas em código de servidor (Route Handlers, Server Actions, Server Components). Nunca use prefixo `NEXT_PUBLIC_` em segredos. Arquivos que usam segredos devem importar `server-only`.
+3. **Tudo em pt-BR**: textos da interface, mensagens de erro, comentários e nomes de rotas visíveis ao usuário.
+4. **Créditos são verificados no servidor**, nunca confiando no navegador.
+5. Ative **RLS (Row Level Security)** em todas as tabelas do Supabase.
+6. Nunca commitar `.env.local`. Toda variável nova deve ser adicionada ao `.env.example` com comentário.
+7. Rode `npm run lint` e `npm run build` antes de considerar uma tarefa pronta.
+
+## Comandos
+
+- `npm run dev` — roda localmente em http://localhost:3000
+- `npm run build` — gera a versão de produção (verifica erros de tipo)
+- `npm run lint` — verifica problemas no código
+- `npx shadcn@latest add <componente>` — adiciona componente do shadcn/ui
+
+## Roadmap
+
+- **Fase 0 — Fundação** ✅: projeto Next.js, Tailwind, shadcn/ui, dependências, `.env.example`, git.
+- **Fase 1 — Autenticação**: Supabase Auth (cadastro, login, recuperar senha), clientes Supabase para navegador e servidor, middleware protegendo `/painel`, tabela `perfis`.
+- **Fase 2 — Busca de leads**: formulário (nicho + cidade), Route Handler chamando Google Places Text Search, filtrar resultados **sem `websiteUri`**, exibir telefone, endereço, avaliação e horários (`regularOpeningHours`). Usar field mask para pagar só pelos campos necessários.
+- **Fase 3 — Leads salvos**: salvar leads no banco, lista com status (novo, contatado, fechado), anotações, link para WhatsApp.
+- **Fase 4 — Geração de site com IA**: botão "Gerar site" chama o Claude no servidor com os dados do comércio, salva o HTML gerado, pré-visualização e download.
+- **Fase 5 — Pagamentos e créditos**: planos no Stripe (mensal e vitalício), Checkout, webhook atualizando plano/créditos no Supabase, desconto de créditos por busca/geração, portal do cliente.
+- **Fase 6 — Landing page e deploy**: página de vendas, página de preços, termos/privacidade, deploy na Vercel com variáveis de ambiente e webhook de produção.
+- **Fase 7 — Melhorias**: exportar leads (CSV), modelos de mensagem de abordagem, histórico de uso, painel administrativo.
