@@ -42,7 +42,7 @@ O dono tem pouca experiência com programação. Sempre:
 ## Roadmap
 
 - **Fase 0 — Fundação** ✅: projeto Next.js, Tailwind, shadcn/ui, dependências, `.env.example`, git.
-- **Fase 1 — Autenticação**: Supabase Auth (cadastro, login, recuperar senha), clientes Supabase para navegador e servidor, middleware protegendo `/painel`, tabela `perfis`.
+- **Fase 1 — Autenticação** ✅ (código pronto; SQL em `supabase/migrations/0001_perfis.sql`): Supabase Auth (cadastro, login, recuperar senha), clientes Supabase para navegador e servidor, middleware protegendo `/painel`, tabela `perfis`.
 - **Fase 2 — Busca de leads**: formulário (nicho + cidade), Route Handler chamando Google Places Text Search, filtrar resultados **sem `websiteUri`**, exibir telefone, endereço, avaliação e horários (`regularOpeningHours`). Usar field mask para pagar só pelos campos necessários.
 - **Fase 3 — Leads salvos**: salvar leads no banco, lista com status (novo, contatado, fechado), anotações, link para WhatsApp.
 - **Fase 4 — Geração de site com IA**: botão "Gerar site" chama o Claude no servidor com os dados do comércio, salva o HTML gerado, pré-visualização e download.

@@ -1,6 +1,7 @@
 // Página inicial (rota "/").
 // Por enquanto é só uma apresentação simples do NexLead.
 // Na Fase 6 do roadmap ela vira a landing page completa de vendas.
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -37,9 +38,14 @@ export default function Home() {
           Encontre comércios locais sem site e ofereça a eles um site criado
           com inteligência artificial.
         </p>
-        <Button size="lg" disabled>
-          Em breve
-        </Button>
+        <div className="flex flex-wrap justify-center gap-3">
+          <Button size="lg" asChild>
+            <Link href="/cadastro">Criar conta grátis</Link>
+          </Button>
+          <Button size="lg" variant="outline" asChild>
+            <Link href="/entrar">Entrar</Link>
+          </Button>
+        </div>
       </div>
 
       <div className="grid w-full gap-4 sm:grid-cols-3">
