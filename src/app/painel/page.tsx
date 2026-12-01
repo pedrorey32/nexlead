@@ -3,7 +3,6 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import {
   Card,
   CardDescription,
@@ -11,7 +10,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { criarClienteServidor } from "@/lib/supabase/server";
-import { sair } from "./actions";
+import { BotaoSair } from "@/components/auth/botao-sair";
 
 export const metadata: Metadata = { title: "Painel — NexLead" };
 
@@ -47,11 +46,7 @@ export default async function PaginaPainel() {
     <main className="mx-auto flex min-h-screen max-w-5xl flex-col gap-8 px-6 py-10">
       <header className="flex items-center justify-between gap-4">
         <span className="text-xl font-bold tracking-tight">NexLead</span>
-        <form action={sair}>
-          <Button type="submit" variant="outline" size="sm">
-            Sair
-          </Button>
-        </form>
+        <BotaoSair />
       </header>
 
       <section className="flex flex-col gap-2">
