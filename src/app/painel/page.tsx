@@ -10,7 +10,8 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { criarClienteServidor } from "@/lib/supabase/server";
-import { BotaoSair } from "@/components/auth/botao-sair";
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
 
 export const metadata: Metadata = { title: "Painel — NexLead" };
 
@@ -43,17 +44,15 @@ export default async function PaginaPainel() {
     user.email;
 
   return (
-    <main className="mx-auto flex min-h-screen max-w-5xl flex-col gap-8 px-6 py-10">
-      <header className="flex items-center justify-between gap-4">
-        <span className="text-xl font-bold tracking-tight">NexLead</span>
-        <BotaoSair />
-      </header>
-
-      <section className="flex flex-col gap-2">
+    <main className="flex flex-col gap-8">
+      <section className="flex flex-col items-start gap-3">
         <h1 className="text-3xl font-bold tracking-tight">Olá, {nome}! 👋</h1>
         <p className="text-muted-foreground">
-          Em breve você vai encontrar leads e gerar sites por aqui.
+          Encontre comércios sem site na sua cidade e ofereça um site para eles.
         </p>
+        <Button asChild>
+          <Link href="/painel/buscar">Buscar leads agora</Link>
+        </Button>
       </section>
 
       {perfil ? (
