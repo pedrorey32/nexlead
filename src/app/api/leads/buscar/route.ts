@@ -1,6 +1,6 @@
 // Rota POST /api/leads/buscar
-// Recebe { nicho, cidade }, confere login e créditos, busca no Google e
-// desconta 1 crédito de busca SÓ se a busca deu certo.
+// Recebe { nicho, cidade, proximaPagina? }, confere login e créditos, busca
+// UMA página (até 20 lugares) no Google e desconta 1 crédito SÓ se deu certo.
 import { NextResponse } from "next/server";
 import { criarClienteServidor } from "@/lib/supabase/server";
 import { buscarComerciosSemSite, ErroGooglePlaces } from "@/lib/google-places";
@@ -18,7 +18,7 @@ export async function POST(request: Request) {
   if (!user) return erro("Faça login para buscar leads.", 401);
 
   // 2) Lê e valida o que foi digitado.
-  let corpo: { nicho?: unknown; cidade?: unknown };
+  let corpo: { nicho?: unknown; cidade?: unknown; proximaPagina?: unknown };
   try {
     corpo = await request.json();
   } catch {
@@ -31,6 +31,14 @@ export async function POST(request: Request) {
   }
   if (cidade.length < 2 || cidade.length > 80) {
     return erro("Digite uma cidade ou bairro entre 2 e 80 caracteres.", 400);
+  }
+  // Token da próxima página (só vem no botão "Carregar mais").
+  const proximaPagina =
+    typeof corpo.proximaPagina === "string" && corpo.proximaPagina.length > 0
+      ? corpo.proximaPagina
+      : undefined;
+  if (proximaPagina && proximaPagina.length > 4096) {
+    return erro("Pedido inválido.", 400);
   }
 
   // 3) Tem crédito? (conferido no servidor, nunca no navegador)
@@ -47,7 +55,7 @@ export async function POST(request: Request) {
   // 4) Busca no Google.
   let resultado;
   try {
-    resultado = await buscarComerciosSemSite(nicho, cidade);
+    resultado = await buscarComerciosSemSite(nicho, cidade, proximaPagina);
   } catch (e) {
     if (e instanceof ErroGooglePlaces) return erro(e.message, 502);
     console.error("[buscar leads] erro inesperado", e);
@@ -73,6 +81,7 @@ export async function POST(request: Request) {
   return NextResponse.json({
     leads: resultado.leads,
     totalAnalisados: resultado.totalAnalisados,
+    proximaPagina: resultado.proximaPagina,
     creditosRestantes,
   });
 }

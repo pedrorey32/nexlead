@@ -24,9 +24,9 @@ const CAMPOS = [
   "nextPageToken",
 ].join(",");
 
-// Cada página traz até 20 lugares. 3 páginas = até 60 lugares por busca
-// (é o máximo que o Google permite). Cada página é cobrada pelo Google.
-const MAX_PAGINAS = 3;
+// Cada página traz até 20 lugares (máximo do Google). Cada página é uma
+// chamada cobrada pelo Google, por isso cada página custa 1 crédito.
+const LUGARES_POR_PAGINA = 20;
 
 // Sites que NÃO contam como "site próprio" (redes sociais, cardápios etc.).
 // Um comércio que só tem um desses links continua sendo um bom lead.
@@ -133,8 +133,15 @@ function mensagemDeErro(status: number) {
   return "O Google não respondeu como esperado. Tente novamente em instantes.";
 }
 
-// Busca comércios do nicho na cidade e devolve SÓ os que não têm site próprio.
-export async function buscarComerciosSemSite(nicho: string, cidade: string) {
+// Busca UMA página (até 20 lugares) do nicho na cidade e devolve SÓ os
+// comércios sem site próprio. Cada página = 1 chamada cobrada pelo Google
+// = 1 crédito do usuário. Para a próxima página, passe o "tokenPagina"
+// devolvido em "proximaPagina" (com o MESMO nicho e cidade — o Google exige).
+export async function buscarComerciosSemSite(
+  nicho: string,
+  cidade: string,
+  tokenPagina?: string,
+) {
   const chave = process.env.GOOGLE_PLACES_API_KEY;
   if (!chave) {
     throw new ErroGooglePlaces(
@@ -142,54 +149,43 @@ export async function buscarComerciosSemSite(nicho: string, cidade: string) {
     );
   }
 
-  const lugares: LugarGoogle[] = [];
-  let tokenProximaPagina: string | undefined;
+  const resposta = await fetch(URL_TEXT_SEARCH, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "X-Goog-Api-Key": chave,
+      "X-Goog-FieldMask": CAMPOS,
+    },
+    body: JSON.stringify({
+      textQuery: `${nicho} em ${cidade}`,
+      languageCode: "pt-BR", // horários e categorias em português
+      regionCode: "BR",
+      pageSize: LUGARES_POR_PAGINA,
+      ...(tokenPagina ? { pageToken: tokenPagina } : {}),
+    }),
+    cache: "no-store",
+  });
 
-  for (let pagina = 0; pagina < MAX_PAGINAS; pagina++) {
-    const resposta = await fetch(URL_TEXT_SEARCH, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "X-Goog-Api-Key": chave,
-        "X-Goog-FieldMask": CAMPOS,
-      },
-      body: JSON.stringify({
-        textQuery: `${nicho} em ${cidade}`,
-        languageCode: "pt-BR", // horários e categorias em português
-        regionCode: "BR",
-        pageSize: 20,
-        ...(tokenProximaPagina ? { pageToken: tokenProximaPagina } : {}),
-      }),
-      cache: "no-store",
-    });
-
-    if (!resposta.ok) {
-      // Mostra o detalhe técnico só no terminal (útil para corrigir problemas).
-      console.error("[Google Places] erro", resposta.status, await resposta.text());
-      // Se a 1ª página já veio, devolvemos o que temos em vez de falhar tudo.
-      if (pagina > 0) break;
-      throw new ErroGooglePlaces(mensagemDeErro(resposta.status));
-    }
-
-    const dados: { places?: LugarGoogle[]; nextPageToken?: string } =
-      await resposta.json();
-    lugares.push(...(dados.places ?? []));
-
-    tokenProximaPagina = dados.nextPageToken;
-    if (!tokenProximaPagina) break; // não há mais páginas
+  if (!resposta.ok) {
+    // Mostra o detalhe técnico só no terminal (útil para corrigir problemas).
+    console.error("[Google Places] erro", resposta.status, await resposta.text());
+    throw new ErroGooglePlaces(mensagemDeErro(resposta.status));
   }
 
-  // Remove repetidos, comércios fechados e quem já tem site próprio.
-  const vistos = new Set<string>();
+  const dados: { places?: LugarGoogle[]; nextPageToken?: string } =
+    await resposta.json();
+  const lugares = dados.places ?? [];
+
+  // Tira comércios fechados e quem já tem site próprio.
   const leads = lugares
-    .filter((lugar) => {
-      if (vistos.has(lugar.id)) return false;
-      vistos.add(lugar.id);
-      return true;
-    })
     .filter((lugar) => !lugar.businessStatus || lugar.businessStatus === "OPERATIONAL")
     .filter((lugar) => !lugar.websiteUri || identificarRedeSocial(lugar.websiteUri))
     .map(converterParaLead);
 
-  return { leads, totalAnalisados: vistos.size };
+  return {
+    leads,
+    totalAnalisados: lugares.length,
+    // null = acabaram os resultados (o Google entrega no máximo 60 por busca).
+    proximaPagina: dados.nextPageToken || null,
+  };
 }
