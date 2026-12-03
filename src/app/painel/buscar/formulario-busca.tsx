@@ -91,6 +91,8 @@ export function FormularioBusca({ creditosIniciais }: { creditosIniciais: number
   const [soCelular, setSoCelular] = useState(false);
   // "place_id" dos comércios que o usuário já salvou em "Meus leads".
   const [salvos, setSalvos] = useState<Set<string>>(new Set());
+  // true = a busca devolveu dados fictícios (modo de demonstração, sem chave do Google).
+  const [demonstracao, setDemonstracao] = useState(false);
 
   // Chama a rota do servidor. Devolve os dados ou null (se deu erro).
   async function chamarBusca(nichoBusca: string, cidadeBusca: string, proximaPagina?: string) {
@@ -111,6 +113,7 @@ export function FormularioBusca({ creditosIniciais }: { creditosIniciais: number
         totalAnalisados: number;
         proximaPagina: string | null;
         jaSalvos: string[];
+        demonstracao: boolean;
       };
     } catch {
       setErro("Sem conexão com o servidor. Confira se o site está rodando.");
@@ -133,6 +136,7 @@ export function FormularioBusca({ creditosIniciais }: { creditosIniciais: number
 
     setResultado({ nicho: nichoLimpo, cidade: cidadeLimpa, ...json });
     setSalvos(new Set(json.jaSalvos));
+    setDemonstracao(json.demonstracao);
     setOrdem("relevancia");
     setSoCelular(false);
     toast.success(`${json.leads.length} comércios sem site encontrados.`);
@@ -303,6 +307,13 @@ export function FormularioBusca({ creditosIniciais }: { creditosIniciais: number
       {/* ---------- Resultados ---------- */}
       {resultado && (
         <section className="flex flex-col gap-4">
+          {demonstracao && (
+            <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-300">
+              <strong>Modo de demonstração:</strong> estes comércios são fictícios e a busca não
+              gastou créditos. Os resultados reais aparecem quando a chave do Google
+              (GOOGLE_PLACES_API_KEY) for cadastrada no .env.local.
+            </div>
+          )}
           <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
             <p className="text-sm text-muted-foreground">
               <strong className="text-lg text-foreground">{resultado.leads.length}</strong>{" "}

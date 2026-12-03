@@ -5,6 +5,7 @@ import { NextResponse } from "next/server";
 import { criarClienteServidor } from "@/lib/supabase/server";
 import { buscarComerciosSemSite, ErroGooglePlaces } from "@/lib/google-places";
 import { temPlanoAtivo } from "@/config/planos";
+import { buscarLeadsDeExemplo, modoDemonstracaoAtivo } from "@/lib/leads-de-exemplo";
 
 function erro(mensagem: string, status: number) {
   return NextResponse.json({ erro: mensagem }, { status });
@@ -56,10 +57,13 @@ export async function POST(request: Request) {
     return erro("Seus créditos de busca acabaram.", 402);
   }
 
-  // 4) Busca no Google.
+  // 4) Busca no Google (ou dados fictícios, no modo de demonstração).
+  const demonstracao = modoDemonstracaoAtivo();
   let resultado;
   try {
-    resultado = await buscarComerciosSemSite(nicho, cidade, proximaPagina);
+    resultado = demonstracao
+      ? buscarLeadsDeExemplo(nicho, cidade, proximaPagina)
+      : await buscarComerciosSemSite(nicho, cidade, proximaPagina);
   } catch (e) {
     if (e instanceof ErroGooglePlaces) return erro(e.message, 502);
     console.error("[buscar leads] erro inesperado", e);
@@ -67,10 +71,10 @@ export async function POST(request: Request) {
   }
 
   // 5) Deu certo: desconta 1 crédito (a função do banco nunca deixa ficar negativo).
-  const { data: creditosRestantes, error: erroCredito } = await supabase.rpc(
-    "consumir_credito",
-    { tipo_credito: "busca" },
-  );
+  //    No modo de demonstração não desconta nada.
+  const { data: creditosRestantes, error: erroCredito } = demonstracao
+    ? { data: perfil.creditos_busca, error: null }
+    : await supabase.rpc("consumir_credito", { tipo_credito: "busca" });
   if (erroCredito) {
     if (erroCredito.message.includes("sem_creditos")) {
       return erro("Seus créditos de busca acabaram.", 402);
@@ -94,5 +98,6 @@ export async function POST(request: Request) {
     totalAnalisados: resultado.totalAnalisados,
     proximaPagina: resultado.proximaPagina,
     creditosRestantes,
+    demonstracao, // true = dados fictícios (a tela mostra um aviso)
   });
 }
