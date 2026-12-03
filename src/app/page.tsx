@@ -18,6 +18,8 @@ import {
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Holofote } from "@/components/efeitos/holofote";
+import { Revelar } from "@/components/efeitos/revelar";
 import { Logo } from "@/components/marca/logo";
 import { PreviaProduto } from "@/components/landing/previa-produto";
 import { CartaoPlano } from "@/components/planos/cartao-plano";
@@ -150,15 +152,16 @@ export default function PaginaInicial() {
       <main className="flex-1">
         {/* ---------- Hero (primeira dobra) ---------- */}
         <section className="relative overflow-hidden">
-          {/* Fundo com brilho roxo suave */}
+          {/* Fundo com brilho azul suave + brilho que segue o mouse */}
           <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,color-mix(in_oklch,var(--color-primary)_20%,transparent),transparent_65%)]" />
+          <Holofote />
           <div className="mx-auto grid max-w-6xl items-center gap-14 px-4 py-16 sm:px-6 md:py-24 lg:grid-cols-2">
-            <div className="flex flex-col items-start gap-6">
+            <Revelar className="flex flex-col items-start gap-6">
               <Badge variant="secondary" className="gap-1.5 px-3 py-1 text-sm">
                 <Sparkles className="size-3.5" /> Para quem quer começar no digital
               </Badge>
               <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl">
-                Encontre comércios <span className="text-primary">sem site</span> e
+                Encontre comércios <span className="texto-gradiente">sem site</span> e
                 venda o seu primeiro site hoje
               </h1>
               <p className="max-w-xl text-lg text-muted-foreground">
@@ -183,31 +186,38 @@ export default function PaginaInicial() {
                   </li>
                 ))}
               </ul>
-            </div>
-            <PreviaProduto />
+            </Revelar>
+            <Revelar atraso={250}>
+              <PreviaProduto />
+            </Revelar>
           </div>
         </section>
 
         {/* ---------- Como funciona ---------- */}
         <section id="como-funciona" className="scroll-mt-20 border-y bg-muted/40">
           <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-            <div className="mx-auto max-w-2xl text-center">
+            <Revelar className="mx-auto max-w-2xl text-center">
               <p className="font-semibold text-primary">Como funciona</p>
               <h2 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">
                 Do zero ao primeiro cliente em 3 passos
               </h2>
-            </div>
+            </Revelar>
             <ol className="mt-12 grid gap-6 md:grid-cols-3">
               {PASSOS.map((passo, indice) => (
-                <li key={passo.titulo} className="relative rounded-2xl border bg-card p-6">
-                  <span className="absolute top-6 right-6 text-5xl font-extrabold text-muted">
-                    {indice + 1}
-                  </span>
-                  <span className="flex size-12 items-center justify-center rounded-xl bg-primary text-primary-foreground">
-                    <passo.icone className="size-6" />
-                  </span>
-                  <h3 className="mt-5 text-lg font-bold">{passo.titulo}</h3>
-                  <p className="mt-2 text-muted-foreground">{passo.texto}</p>
+                <li key={passo.titulo}>
+                  {/* Aparece em cascata (um depois do outro) e sobe ao passar o mouse */}
+                  <Revelar atraso={indice * 150} className="h-full">
+                    <div className="group relative h-full rounded-2xl border bg-card p-6 transition-all duration-300 hover:-translate-y-1.5 hover:border-primary/50 hover:shadow-xl hover:shadow-primary/10">
+                      <span className="absolute top-6 right-6 text-5xl font-extrabold text-muted transition-colors duration-300 group-hover:text-primary/30">
+                        {indice + 1}
+                      </span>
+                      <span className="flex size-12 items-center justify-center rounded-xl bg-primary text-primary-foreground transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6">
+                        <passo.icone className="size-6" />
+                      </span>
+                      <h3 className="mt-5 text-lg font-bold">{passo.titulo}</h3>
+                      <p className="mt-2 text-muted-foreground">{passo.texto}</p>
+                    </div>
+                  </Revelar>
                 </li>
               ))}
             </ol>
@@ -216,7 +226,7 @@ export default function PaginaInicial() {
 
         {/* ---------- Nichos ---------- */}
         <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-          <div className="mx-auto max-w-2xl text-center">
+          <Revelar className="mx-auto max-w-2xl text-center">
             <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
               Clientes em todo nicho, em qualquer cidade
             </h2>
@@ -224,35 +234,39 @@ export default function PaginaInicial() {
               Muitos pequenos negócios ainda dependem só do Instagram ou do boca a boca.
               Cada um deles é uma oportunidade.
             </p>
-          </div>
-          <ul className="mx-auto mt-10 flex max-w-4xl flex-wrap justify-center gap-2">
-            {NICHOS.map((nicho) => (
-              <li
-                key={nicho}
-                className="rounded-full border bg-card px-4 py-2 text-sm font-medium shadow-sm"
-              >
-                {nicho}
+          </Revelar>
+          <Revelar atraso={150}>
+            <ul className="mx-auto mt-10 flex max-w-4xl flex-wrap justify-center gap-2">
+              {NICHOS.map((nicho) => (
+                <li
+                  key={nicho}
+                  className="cursor-default rounded-full border bg-card px-4 py-2 text-sm font-medium shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/60 hover:bg-primary/15 hover:text-primary"
+                >
+                  {nicho}
+                </li>
+              ))}
+              <li className="rounded-full border border-dashed px-4 py-2 text-sm text-muted-foreground">
+                e muitos outros…
               </li>
-            ))}
-            <li className="rounded-full border border-dashed px-4 py-2 text-sm text-muted-foreground">
-              e muitos outros…
-            </li>
-          </ul>
+            </ul>
+          </Revelar>
         </section>
 
         {/* ---------- Benefícios ---------- */}
         <section className="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
           <div className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-            {BENEFICIOS.map((beneficio) => (
-              <div key={beneficio.titulo} className="flex gap-4">
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-secondary text-secondary-foreground">
-                  <beneficio.icone className="size-5" />
-                </span>
-                <div>
-                  <h3 className="font-bold">{beneficio.titulo}</h3>
-                  <p className="mt-1 text-sm text-muted-foreground">{beneficio.texto}</p>
+            {BENEFICIOS.map((beneficio, indice) => (
+              <Revelar key={beneficio.titulo} atraso={(indice % 3) * 120}>
+                <div className="group flex gap-4">
+                  <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-secondary text-secondary-foreground transition-colors duration-300 group-hover:bg-primary group-hover:text-primary-foreground">
+                    <beneficio.icone className="size-5" />
+                  </span>
+                  <div>
+                    <h3 className="font-bold">{beneficio.titulo}</h3>
+                    <p className="mt-1 text-sm text-muted-foreground">{beneficio.texto}</p>
+                  </div>
                 </div>
-              </div>
+              </Revelar>
             ))}
           </div>
         </section>
@@ -260,7 +274,7 @@ export default function PaginaInicial() {
         {/* ---------- Preços ---------- */}
         <section id="precos" className="scroll-mt-20 border-y bg-muted/40">
           <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-            <div className="mx-auto max-w-2xl text-center">
+            <Revelar className="mx-auto max-w-2xl text-center">
               <p className="font-semibold text-primary">Preços</p>
               <h2 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">
                 Um site vendido já paga o plano
@@ -268,23 +282,26 @@ export default function PaginaInicial() {
               <p className="mt-3 text-muted-foreground">
                 Escolha o plano ideal para você. Sem taxa de adesão.
               </p>
-            </div>
+            </Revelar>
             <div className="mx-auto mt-12 grid max-w-3xl items-start gap-6 md:grid-cols-2">
-              {PLANOS.map((plano) => (
-                <CartaoPlano
-                  key={plano.id}
-                  plano={plano}
-                  botao={
-                    <Button
-                      asChild
-                      size="lg"
-                      variant={plano.destaque ? "default" : "outline"}
-                      className="w-full"
-                    >
-                      <Link href="/cadastro">Assinar o {plano.nome}</Link>
-                    </Button>
-                  }
-                />
+              {PLANOS.map((plano, indice) => (
+                <Revelar key={plano.id} atraso={indice * 150}>
+                  <div className="transition-transform duration-300 hover:-translate-y-1.5">
+                    <CartaoPlano
+                      plano={plano}
+                      botao={
+                        <Button
+                          asChild
+                          size="lg"
+                          variant={plano.destaque ? "default" : "outline"}
+                          className="w-full"
+                        >
+                          <Link href="/cadastro">Assinar o {plano.nome}</Link>
+                        </Button>
+                      }
+                    />
+                  </div>
+                </Revelar>
               ))}
             </div>
             <p className="mt-8 flex items-center justify-center gap-2 text-sm text-muted-foreground">
@@ -296,14 +313,16 @@ export default function PaginaInicial() {
 
         {/* ---------- Dúvidas (FAQ) ---------- */}
         <section id="duvidas" className="mx-auto max-w-3xl scroll-mt-20 px-4 py-20 sm:px-6">
-          <h2 className="text-center text-3xl font-extrabold tracking-tight sm:text-4xl">
-            Perguntas frequentes
-          </h2>
+          <Revelar>
+            <h2 className="text-center text-3xl font-extrabold tracking-tight sm:text-4xl">
+              Perguntas frequentes
+            </h2>
+          </Revelar>
           <div className="mt-10 flex flex-col gap-3">
             {PERGUNTAS.map((item) => (
               <details
                 key={item.pergunta}
-                className="group rounded-xl border bg-card px-5 py-4 open:shadow-sm"
+                className="group rounded-xl border bg-card px-5 py-4 transition-colors duration-200 hover:border-primary/40 open:border-primary/40 open:shadow-sm"
               >
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">
                   {item.pergunta}
@@ -319,8 +338,9 @@ export default function PaginaInicial() {
 
         {/* ---------- Chamada final ---------- */}
         <section className="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
-          <div className="relative overflow-hidden rounded-3xl border bg-card px-6 py-16 text-center sm:px-12">
-            <div className="absolute -top-32 left-1/2 size-[30rem] -translate-x-1/2 rounded-full bg-primary/25 blur-3xl" />
+          <Revelar className="relative overflow-hidden rounded-3xl border bg-card px-6 py-16 text-center sm:px-12">
+            {/* Brilho que "respira" devagar */}
+            <div className="absolute -top-32 left-1/2 size-[30rem] -translate-x-1/2 animate-[pulse_6s_ease-in-out_infinite] rounded-full motion-reduce:animate-none bg-primary/25 blur-3xl" />
             <h2 className="relative text-3xl font-extrabold tracking-tight sm:text-4xl">
               Seu primeiro cliente está a uma busca de distância
             </h2>
@@ -333,7 +353,7 @@ export default function PaginaInicial() {
                 Ver planos <ArrowRight />
               </a>
             </Button>
-          </div>
+          </Revelar>
         </section>
       </main>
 

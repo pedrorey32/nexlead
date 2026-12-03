@@ -3,6 +3,7 @@
 // (componente que mostra notificações rápidas no canto da tela).
 import type { Metadata, Viewport } from "next";
 import { Geist_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import { FundoAnimado } from "@/components/efeitos/fundo-animado";
 import { Toaster } from "@/components/ui/sonner";
 import "./globals.css";
 
@@ -59,6 +60,8 @@ export default function RootLayout({
       <body
         className={`${jakarta.variable} ${geistMono.variable} font-sans antialiased`}
       >
+        {/* Gradiente que se mexe bem devagar atrás de todas as páginas */}
+        <FundoAnimado />
         {children}
         <Toaster richColors theme="dark" position="top-right" />
       </body>

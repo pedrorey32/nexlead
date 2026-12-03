@@ -152,3 +152,80 @@
     @apply bg-primary/30;
   }
 }
+
+/* =========================================================================
+   Animações do site
+   ========================================================================= */
+
+/* Fundo animado: manchas de luz que flutuam bem devagar (FundoAnimado). */
+@keyframes deriva-1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(12vw, 8vh) scale(1.15); }
+  66% { transform: translate(-6vw, 14vh) scale(0.95); }
+}
+@keyframes deriva-2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-14vw, -10vh) scale(1.2); }
+}
+@keyframes deriva-3 {
+  0%, 100% { transform: translate(0, 0) scale(1.1); }
+  40% { transform: translate(10vw, -12vh) scale(0.9); }
+  75% { transform: translate(-8vw, 6vh) scale(1.05); }
+}
+.mancha-de-luz {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  will-change: transform;
+}
+.deriva-1 { animation: deriva-1 48s ease-in-out infinite; }
+.deriva-2 { animation: deriva-2 60s ease-in-out infinite; }
+.deriva-3 { animation: deriva-3 42s ease-in-out infinite; }
+
+/* Texto com gradiente que desliza devagar (ex.: "sem site" no topo). */
+@keyframes brilho-texto {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+.texto-gradiente {
+  background-image: linear-gradient(
+    90deg,
+    var(--color-primary),
+    oklch(0.78 0.13 220),
+    oklch(0.68 0.2 280),
+    var(--color-primary)
+  );
+  background-size: 300% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: brilho-texto 8s ease-in-out infinite;
+}
+
+/* Aparecer ao rolar a página (componente Revelar). */
+.revelar {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.revelar.visivel {
+  opacity: 1;
+  transform: none;
+}
+
+/* Quem pediu ao sistema para "reduzir animações" vê tudo parado. */
+@media (prefers-reduced-motion: reduce) {
+  .deriva-1,
+  .deriva-2,
+  .deriva-3,
+  .texto-gradiente {
+    animation: none;
+  }
+  .revelar {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
