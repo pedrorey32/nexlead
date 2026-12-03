@@ -2,12 +2,13 @@
 // Aqui definimos fontes, idioma (pt-BR), título padrão e o "Toaster"
 // (componente que mostra notificações rápidas no canto da tela).
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import { Toaster } from "@/components/ui/sonner";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+// Fonte principal do site: moderna, arredondada e fácil de ler.
+const jakarta = Plus_Jakarta_Sans({
+  variable: "--font-jakarta",
   subsets: ["latin"],
 });
 
@@ -31,7 +32,7 @@ export default function RootLayout({
   return (
     <html lang="pt-BR">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${jakarta.variable} ${geistMono.variable} font-sans antialiased`}
       >
         {children}
         <Toaster richColors position="top-right" />

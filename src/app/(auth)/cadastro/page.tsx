@@ -78,7 +78,7 @@ export default function PaginaCadastro() {
     return (
       <Card>
         <CardHeader>
-          <CardTitle>Confirme seu e-mail</CardTitle>
+          <CardTitle className="text-2xl font-extrabold tracking-tight">Confirme seu e-mail</CardTitle>
           <CardDescription>
             Enviamos um link para <strong>{emailEnviadoPara}</strong>. Abra o
             e-mail e clique no link para ativar sua conta. Confira também a
@@ -97,7 +97,7 @@ export default function PaginaCadastro() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Criar conta</CardTitle>
+        <CardTitle className="text-2xl font-extrabold tracking-tight">Criar conta</CardTitle>
         <CardDescription>
           Comece a encontrar comércios sem site e venda seu primeiro site.
         </CardDescription>

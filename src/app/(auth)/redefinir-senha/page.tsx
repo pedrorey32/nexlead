@@ -53,7 +53,7 @@ export default function PaginaRedefinirSenha() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Criar nova senha</CardTitle>
+        <CardTitle className="text-2xl font-extrabold tracking-tight">Criar nova senha</CardTitle>
         <CardDescription>Escolha uma senha com pelo menos 6 caracteres.</CardDescription>
       </CardHeader>
       <CardContent>

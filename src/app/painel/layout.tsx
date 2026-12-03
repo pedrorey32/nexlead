@@ -1,33 +1,92 @@
-// Layout da área logada: o menu do topo aparece em todas as páginas do /painel.
+// Layout da área logada (/painel e subpáginas).
+// Computador: menu lateral fixo à esquerda. Celular: barra no topo.
 import Link from "next/link";
+import { Coins } from "lucide-react";
 import { BotaoSair } from "@/components/auth/botao-sair";
+import { Logo } from "@/components/marca/logo";
+import { MenuPainel } from "@/components/painel/menu-painel";
+import { criarClienteServidor } from "@/lib/supabase/server";
 
-const LINKS_DO_MENU = [
-  { href: "/painel", texto: "Início" },
-  { href: "/painel/buscar", texto: "Buscar leads" },
-];
+export default async function LayoutPainel({ children }: { children: React.ReactNode }) {
+  // Busca nome e créditos para mostrar no rodapé do menu.
+  const supabase = await criarClienteServidor();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  const { data: perfil } = user
+    ? await supabase
+        .from("perfis")
+        .select("nome, creditos_busca, creditos_site")
+        .eq("id", user.id)
+        .maybeSingle()
+    : { data: null };
 
-export default function LayoutPainel({ children }: { children: React.ReactNode }) {
+  const nome = perfil?.nome || user?.email || "Usuário";
+  const inicial = nome.trim().charAt(0).toUpperCase();
+
   return (
-    <div className="min-h-screen">
-      <header className="border-b">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
-          <div className="flex items-center gap-6">
-            <Link href="/painel" className="text-xl font-bold tracking-tight">
-              NexLead
-            </Link>
-            <nav className="flex gap-4 text-sm text-muted-foreground">
-              {LINKS_DO_MENU.map((link) => (
-                <Link key={link.href} href={link.href} className="hover:text-foreground">
-                  {link.texto}
-                </Link>
-              ))}
-            </nav>
+    <div className="min-h-screen bg-muted/30 lg:grid lg:grid-cols-[16rem_1fr]">
+      {/* ---------- Menu lateral (computador) ---------- */}
+      <aside className="sticky top-0 hidden h-screen flex-col border-r bg-sidebar p-4 lg:flex">
+        <Link href="/painel" className="px-2 py-1">
+          <Logo />
+        </Link>
+
+        <div className="mt-8 flex-1">
+          <MenuPainel orientacao="vertical" />
+        </div>
+
+        {/* Créditos */}
+        {perfil && (
+          <div className="rounded-xl border bg-card p-3 text-sm">
+            <p className="flex items-center gap-1.5 font-semibold">
+              <Coins className="size-4 text-primary" /> Seus créditos
+            </p>
+            <dl className="mt-2 grid grid-cols-2 gap-2 text-center">
+              <div className="rounded-lg bg-muted py-1.5">
+                <dt className="text-[11px] text-muted-foreground">Buscas</dt>
+                <dd className="text-lg font-bold">{perfil.creditos_busca}</dd>
+              </div>
+              <div className="rounded-lg bg-muted py-1.5">
+                <dt className="text-[11px] text-muted-foreground">Sites</dt>
+                <dd className="text-lg font-bold">{perfil.creditos_site}</dd>
+              </div>
+            </dl>
           </div>
+        )}
+
+        {/* Usuário + sair */}
+        <div className="mt-4 flex items-center gap-3 border-t pt-4">
+          <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-secondary font-bold text-secondary-foreground">
+            {inicial}
+          </span>
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-sm font-semibold">{nome}</p>
+            <p className="truncate text-xs text-muted-foreground">{user?.email}</p>
+          </div>
+        </div>
+        <div className="mt-3 [&>button]:w-full">
           <BotaoSair />
         </div>
+      </aside>
+
+      {/* ---------- Barra do topo (celular) ---------- */}
+      <header className="sticky top-0 z-30 border-b bg-background/90 px-4 pt-3 backdrop-blur lg:hidden">
+        <div className="flex items-center justify-between">
+          <Link href="/painel">
+            <Logo className="text-lg" />
+          </Link>
+          <BotaoSair />
+        </div>
+        <div className="mt-3">
+          <MenuPainel orientacao="horizontal" />
+        </div>
       </header>
-      <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">{children}</div>
+
+      {/* ---------- Conteúdo da página ---------- */}
+      <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 lg:px-10 lg:py-10">
+        {children}
+      </div>
     </div>
   );
 }

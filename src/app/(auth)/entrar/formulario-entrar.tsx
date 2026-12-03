@@ -59,7 +59,7 @@ export function FormularioEntrar({
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Entrar</CardTitle>
+        <CardTitle className="text-2xl font-extrabold tracking-tight">Entrar</CardTitle>
         <CardDescription>Acesse sua conta para encontrar leads.</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-4">

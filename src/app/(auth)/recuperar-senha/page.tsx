@@ -46,7 +46,7 @@ export default function PaginaRecuperarSenha() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Recuperar senha</CardTitle>
+        <CardTitle className="text-2xl font-extrabold tracking-tight">Recuperar senha</CardTitle>
         <CardDescription>
           {enviado
             ? "Se existir uma conta com esse e-mail, você vai receber um link para criar uma nova senha. Confira também a caixa de spam."

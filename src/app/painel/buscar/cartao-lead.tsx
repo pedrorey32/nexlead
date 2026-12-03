@@ -1,15 +1,18 @@
 // Cartão com as informações de contato de um comércio encontrado.
-import { Clock, ExternalLink, MapPin, MessageCircle, Phone, Star } from "lucide-react";
+import {
+  Clock,
+  ExternalLink,
+  Flame,
+  MapPin,
+  MessageCircle,
+  Phone,
+  Sparkles,
+  Star,
+} from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card";
+import { Skeleton } from "@/components/ui/skeleton";
 import type { Lead } from "@/lib/google-places";
 
 // Mensagem que já vem escrita quando o usuário clica em "WhatsApp".
@@ -17,51 +20,88 @@ function mensagemDeAbordagem(nome: string) {
   return `Olá, tudo bem? Encontrei o ${nome} no Google Maps e vi que vocês ainda não têm um site. Posso te mostrar uma ideia de site que preparei para vocês?`;
 }
 
+// "Lead quente": comércio bem avaliado e com bastante movimento.
+// Tem clientes e reputação, mas ainda não tem site — ótima oportunidade.
+function ehLeadQuente(lead: Lead) {
+  return (lead.avaliacao ?? 0) >= 4.5 && lead.totalAvaliacoes >= 30;
+}
+
 export function CartaoLead({ lead }: { lead: Lead }) {
+  const quente = ehLeadQuente(lead);
+
   return (
-    <Card>
-      <CardHeader>
-        <div className="flex items-start justify-between gap-2">
-          <CardTitle className="text-lg">{lead.nome}</CardTitle>
+    <Card className="gap-4 transition-shadow hover:shadow-md">
+      <CardHeader className="gap-0">
+        <div className="flex items-start gap-3">
+          {/* "Avatar" com a inicial do comércio */}
+          <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-secondary text-lg font-bold text-secondary-foreground">
+            {lead.nome.charAt(0).toUpperCase()}
+          </span>
+          <div className="min-w-0 flex-1">
+            <h3 className="leading-tight font-bold">{lead.nome}</h3>
+            <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
+              {lead.categoria && <span>{lead.categoria}</span>}
+              {lead.avaliacao !== null && (
+                <span className="flex items-center gap-1">
+                  <Star className="size-3.5 fill-amber-400 text-amber-400" />
+                  <strong className="text-foreground">{lead.avaliacao.toFixed(1)}</strong>(
+                  {lead.totalAvaliacoes})
+                </span>
+              )}
+            </div>
+          </div>
+        </div>
+
+        {/* Selos */}
+        <div className="mt-3 flex flex-wrap gap-1.5">
+          {quente && (
+            <Badge className="gap-1 bg-orange-100 text-orange-700">
+              <Flame /> Lead quente
+            </Badge>
+          )}
           {lead.abertoAgora !== null && (
-            <Badge variant={lead.abertoAgora ? "default" : "secondary"}>
+            <Badge
+              variant="outline"
+              className={lead.abertoAgora ? "border-success/30 text-success" : "text-muted-foreground"}
+            >
+              <span
+                className={`size-1.5 rounded-full ${lead.abertoAgora ? "bg-success" : "bg-muted-foreground"}`}
+              />
               {lead.abertoAgora ? "Aberto agora" : "Fechado agora"}
             </Badge>
           )}
+          {lead.redeSocial ? (
+            <Badge variant="secondary">Só tem {lead.redeSocial.nome}</Badge>
+          ) : (
+            <Badge variant="secondary">Sem site</Badge>
+          )}
         </div>
-        <CardDescription className="flex flex-wrap items-center gap-2">
-          {lead.categoria && <span>{lead.categoria}</span>}
-          {lead.avaliacao !== null && (
-            <span className="flex items-center gap-1">
-              <Star className="size-4 fill-yellow-400 text-yellow-400" />
-              {lead.avaliacao.toFixed(1)} ({lead.totalAvaliacoes} avaliações)
-            </span>
-          )}
-          {lead.redeSocial && (
-            <Badge variant="outline">Só tem {lead.redeSocial.nome}</Badge>
-          )}
-        </CardDescription>
       </CardHeader>
 
       <CardContent className="flex flex-col gap-2 text-sm">
-        <p className="flex items-start gap-2">
-          <Phone className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
+        <p className="flex items-center gap-2">
+          <Phone className="size-4 shrink-0 text-muted-foreground" />
           {lead.telefone ?? <span className="text-muted-foreground">Sem telefone</span>}
-          {lead.whatsapp && <Badge variant="secondary">Celular</Badge>}
+          {lead.whatsapp && (
+            <span className="rounded-full bg-success/10 px-2 py-0.5 text-xs font-medium text-success">
+              Celular
+            </span>
+          )}
         </p>
         {lead.endereco && (
           <p className="flex items-start gap-2">
             <MapPin className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
-            {lead.endereco}
+            <span className="text-muted-foreground">{lead.endereco}</span>
           </p>
         )}
         {lead.horarios.length > 0 && (
           <details className="group">
-            <summary className="flex cursor-pointer items-center gap-2 text-muted-foreground hover:text-foreground">
+            <summary className="flex cursor-pointer list-none items-center gap-2 text-muted-foreground hover:text-foreground">
               <Clock className="size-4 shrink-0" />
               Horários de funcionamento
+              <span className="text-xs transition-transform group-open:rotate-180">▾</span>
             </summary>
-            <ul className="mt-2 ml-6 flex flex-col gap-0.5 text-muted-foreground">
+            <ul className="mt-2 ml-6 flex flex-col gap-0.5 rounded-lg bg-muted/60 p-2 text-xs text-muted-foreground">
               {lead.horarios.map((linha) => (
                 <li key={linha} className="first-letter:uppercase">
                   {linha}
@@ -72,39 +112,79 @@ export function CartaoLead({ lead }: { lead: Lead }) {
         )}
       </CardContent>
 
-      <CardFooter className="flex flex-wrap gap-2">
-        {lead.whatsapp && (
-          <Button size="sm" asChild>
-            <a
-              href={`https://wa.me/${lead.whatsapp}?text=${encodeURIComponent(mensagemDeAbordagem(lead.nome))}`}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <MessageCircle /> WhatsApp
-            </a>
-          </Button>
-        )}
-        {lead.telefone && (
-          <Button size="sm" variant="outline" asChild>
-            <a href={`tel:${lead.telefone.replace(/[^\d+]/g, "")}`}>
-              <Phone /> Ligar
-            </a>
-          </Button>
-        )}
-        {lead.linkMaps && (
-          <Button size="sm" variant="outline" asChild>
-            <a href={lead.linkMaps} target="_blank" rel="noopener noreferrer">
-              <MapPin /> Ver no Maps
-            </a>
-          </Button>
-        )}
-        {lead.redeSocial && (
-          <Button size="sm" variant="ghost" asChild>
-            <a href={lead.redeSocial.url} target="_blank" rel="noopener noreferrer">
-              <ExternalLink /> {lead.redeSocial.nome}
-            </a>
-          </Button>
-        )}
+      <CardFooter className="mt-auto flex flex-col gap-2 border-t pt-4">
+        {/* Botão principal da Fase 4 (ainda desativado) */}
+        <Button className="w-full" disabled title="Disponível em breve">
+          <Sparkles /> Gerar site com IA <span className="text-xs opacity-80">(em breve)</span>
+        </Button>
+        <div className="flex w-full flex-wrap gap-2 [&>*]:flex-1">
+          {lead.whatsapp && (
+            <Button size="sm" variant="outline" asChild className="border-success/40 text-success hover:bg-success/10 hover:text-success">
+              <a
+                href={`https://wa.me/${lead.whatsapp}?text=${encodeURIComponent(mensagemDeAbordagem(lead.nome))}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <MessageCircle /> WhatsApp
+              </a>
+            </Button>
+          )}
+          {lead.telefone && (
+            <Button size="sm" variant="outline" asChild>
+              <a href={`tel:${lead.telefone.replace(/[^\d+]/g, "")}`}>
+                <Phone /> Ligar
+              </a>
+            </Button>
+          )}
+          {lead.linkMaps && (
+            <Button size="sm" variant="outline" asChild>
+              <a href={lead.linkMaps} target="_blank" rel="noopener noreferrer">
+                <MapPin /> Maps
+              </a>
+            </Button>
+          )}
+          {lead.redeSocial && (
+            <Button size="sm" variant="outline" asChild>
+              <a href={lead.redeSocial.url} target="_blank" rel="noopener noreferrer">
+                <ExternalLink /> {lead.redeSocial.nome}
+              </a>
+            </Button>
+          )}
+        </div>
+      </CardFooter>
+    </Card>
+  );
+}
+
+// Versão "esqueleto" do cartão, mostrada enquanto a busca carrega.
+export function CartaoLeadCarregando() {
+  return (
+    <Card className="gap-4">
+      <CardHeader className="gap-0">
+        <div className="flex items-start gap-3">
+          <Skeleton className="size-11 rounded-xl" />
+          <div className="flex-1 space-y-2">
+            <Skeleton className="h-4 w-2/3" />
+            <Skeleton className="h-3 w-1/3" />
+          </div>
+        </div>
+        <div className="mt-3 flex gap-1.5">
+          <Skeleton className="h-5 w-20 rounded-full" />
+          <Skeleton className="h-5 w-24 rounded-full" />
+        </div>
+      </CardHeader>
+      <CardContent className="space-y-2">
+        <Skeleton className="h-4 w-1/2" />
+        <Skeleton className="h-4 w-5/6" />
+        <Skeleton className="h-4 w-2/5" />
+      </CardContent>
+      <CardFooter className="flex flex-col gap-2 border-t pt-4">
+        <Skeleton className="h-9 w-full" />
+        <div className="flex w-full gap-2">
+          <Skeleton className="h-8 flex-1" />
+          <Skeleton className="h-8 flex-1" />
+          <Skeleton className="h-8 flex-1" />
+        </div>
       </CardFooter>
     </Card>
   );

@@ -23,11 +23,11 @@ export default async function PaginaBuscar() {
 
   return (
     <main className="flex flex-col gap-6">
-      <div className="flex flex-col gap-1">
-        <h1 className="text-3xl font-bold tracking-tight">Buscar leads</h1>
-        <p className="text-muted-foreground">
-          Escolha um nicho e uma cidade. Mostramos só os comércios que ainda não
-          têm site próprio.
+      <div>
+        <h1 className="text-3xl font-extrabold tracking-tight">Buscar leads</h1>
+        <p className="mt-1 text-muted-foreground">
+          Escolha um nicho e um bairro. Mostramos só os comércios que ainda não têm
+          site próprio.
         </p>
       </div>
       <FormularioBusca creditosIniciais={perfil?.creditos_busca ?? 0} />
