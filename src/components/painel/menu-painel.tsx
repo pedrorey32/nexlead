@@ -4,7 +4,15 @@
 // precisa saber em qual página o usuário está, para destacar o link atual.
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { CreditCard, Globe, Home, MessageSquareText, Search, Users } from "lucide-react";
+import {
+  CreditCard,
+  Globe,
+  GraduationCap,
+  Home,
+  MessageSquareText,
+  Search,
+  Users,
+} from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const ITENS = [
@@ -13,6 +21,7 @@ const ITENS = [
   // Itens das próximas fases (aparecem desativados com "em breve").
   { href: "/painel/leads", texto: "Meus leads", icone: Users },
   { href: "/painel/mensagens", texto: "Mensagens prontas", icone: MessageSquareText },
+  { href: "/painel/guia", texto: "Como vender sites", icone: GraduationCap },
   { href: "/painel/sites", texto: "Sites gerados", icone: Globe, emBreve: true },
   { href: "/painel/plano", texto: "Meu plano", icone: CreditCard, emBreve: true },
 ];
