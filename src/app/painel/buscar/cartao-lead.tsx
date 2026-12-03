@@ -55,7 +55,7 @@ export function CartaoLead({ lead }: { lead: Lead }) {
         {/* Selos */}
         <div className="mt-3 flex flex-wrap gap-1.5">
           {quente && (
-            <Badge className="gap-1 bg-orange-100 text-orange-700">
+            <Badge className="gap-1 bg-orange-500/15 text-orange-400">
               <Flame /> Lead quente
             </Badge>
           )}

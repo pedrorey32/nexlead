@@ -11,6 +11,7 @@ import {
   Phone,
   Search,
   Send,
+  ShieldCheck,
   Sparkles,
   Target,
   Wand2,
@@ -19,8 +20,8 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/marca/logo";
 import { PreviaProduto } from "@/components/landing/previa-produto";
+import { CartaoPlano } from "@/components/planos/cartao-plano";
 import { PLANOS } from "@/config/planos";
-import { cn } from "@/lib/utils";
 
 const PASSOS = [
   {
@@ -112,7 +113,7 @@ const PERGUNTAS = [
   {
     pergunta: "O que é um crédito?",
     resposta:
-      "Cada busca (até 20 comércios analisados) usa 1 crédito de busca, e cada site gerado usa 1 crédito de site. Os créditos são renovados todo mês nos planos pagos.",
+      "Cada busca (até 20 comércios analisados) usa 1 crédito de busca, e cada site gerado usa 1 crédito de site. Os créditos são renovados todo mês junto com o seu plano.",
   },
   {
     pergunta: "Posso cancelar quando quiser?",
@@ -140,7 +141,7 @@ export default function PaginaInicial() {
               <Link href="/entrar">Entrar</Link>
             </Button>
             <Button size="sm" asChild>
-              <Link href="/cadastro">Começar grátis</Link>
+              <Link href="/cadastro">Assinar agora</Link>
             </Button>
           </div>
         </div>
@@ -150,7 +151,7 @@ export default function PaginaInicial() {
         {/* ---------- Hero (primeira dobra) ---------- */}
         <section className="relative overflow-hidden">
           {/* Fundo com brilho roxo suave */}
-          <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,var(--color-accent),transparent_60%)]" />
+          <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,color-mix(in_oklch,var(--color-primary)_20%,transparent),transparent_65%)]" />
           <div className="mx-auto grid max-w-6xl items-center gap-14 px-4 py-16 sm:px-6 md:py-24 lg:grid-cols-2">
             <div className="flex flex-col items-start gap-6">
               <Badge variant="secondary" className="gap-1.5 px-3 py-1 text-sm">
@@ -167,16 +168,16 @@ export default function PaginaInicial() {
               </p>
               <div className="flex flex-wrap gap-3">
                 <Button size="lg" asChild className="h-12 px-6 text-base">
-                  <Link href="/cadastro">
-                    Criar conta grátis <ArrowRight />
-                  </Link>
+                  <a href="#precos">
+                    Ver planos <ArrowRight />
+                  </a>
                 </Button>
                 <Button size="lg" variant="outline" asChild className="h-12 px-6 text-base">
                   <a href="#como-funciona">Ver como funciona</a>
                 </Button>
               </div>
               <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted-foreground">
-                {["5 buscas grátis", "Sem cartão de crédito", "Tudo em português"].map((item) => (
+                {["Dados oficiais do Google Maps", "Site pronto em minutos", "Tudo em português"].map((item) => (
                   <li key={item} className="flex items-center gap-1.5">
                     <Check className="size-4 text-success" /> {item}
                   </li>
@@ -265,47 +266,31 @@ export default function PaginaInicial() {
                 Um site vendido já paga o plano
               </h2>
               <p className="mt-3 text-muted-foreground">
-                Comece grátis. Escolha um plano quando estiver pronto para escalar.
+                Escolha o plano ideal para você. Sem taxa de adesão.
               </p>
             </div>
-            <div className="mt-12 grid items-start gap-6 lg:grid-cols-3">
+            <div className="mx-auto mt-12 grid max-w-3xl items-start gap-6 md:grid-cols-2">
               {PLANOS.map((plano) => (
-                <div
+                <CartaoPlano
                   key={plano.id}
-                  className={cn(
-                    "relative flex flex-col rounded-2xl border bg-card p-6",
-                    plano.destaque && "border-primary shadow-xl shadow-primary/10 lg:-mt-4 lg:pb-10",
-                  )}
-                >
-                  {plano.destaque && (
-                    <Badge className="absolute -top-3 left-6">Mais popular</Badge>
-                  )}
-                  <h3 className="text-lg font-bold">{plano.nome}</h3>
-                  <p className="mt-1 text-sm text-muted-foreground">{plano.descricao}</p>
-                  <p className="mt-5 flex items-baseline gap-1">
-                    <span className="text-4xl font-extrabold tracking-tight">{plano.preco}</span>
-                    <span className="text-sm text-muted-foreground">{plano.periodo}</span>
-                  </p>
-                  <Button
-                    asChild
-                    variant={plano.destaque ? "default" : "outline"}
-                    className="mt-6 w-full"
-                  >
-                    <Link href="/cadastro">
-                      {plano.id === "gratis" ? "Começar grátis" : `Quero o ${plano.nome}`}
-                    </Link>
-                  </Button>
-                  <ul className="mt-6 flex flex-col gap-3 text-sm">
-                    {plano.recursos.map((recurso) => (
-                      <li key={recurso} className="flex gap-2">
-                        <Check className="mt-0.5 size-4 shrink-0 text-success" />
-                        {recurso}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                  plano={plano}
+                  botao={
+                    <Button
+                      asChild
+                      size="lg"
+                      variant={plano.destaque ? "default" : "outline"}
+                      className="w-full"
+                    >
+                      <Link href="/cadastro">Assinar o {plano.nome}</Link>
+                    </Button>
+                  }
+                />
               ))}
             </div>
+            <p className="mt-8 flex items-center justify-center gap-2 text-sm text-muted-foreground">
+              <ShieldCheck className="size-4 text-success" />
+              Pagamento seguro. O plano Mensal pode ser cancelado quando quiser.
+            </p>
           </div>
         </section>
 
@@ -334,25 +319,19 @@ export default function PaginaInicial() {
 
         {/* ---------- Chamada final ---------- */}
         <section className="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
-          <div className="relative overflow-hidden rounded-3xl bg-primary px-6 py-14 text-center text-primary-foreground sm:px-12">
-            <div className="absolute -top-24 -right-24 size-72 rounded-full bg-white/10 blur-2xl" />
-            <div className="absolute -bottom-24 -left-24 size-72 rounded-full bg-white/10 blur-2xl" />
+          <div className="relative overflow-hidden rounded-3xl border bg-card px-6 py-16 text-center sm:px-12">
+            <div className="absolute -top-32 left-1/2 size-[30rem] -translate-x-1/2 rounded-full bg-primary/25 blur-3xl" />
             <h2 className="relative text-3xl font-extrabold tracking-tight sm:text-4xl">
               Seu primeiro cliente está a uma busca de distância
             </h2>
-            <p className="relative mx-auto mt-3 max-w-xl text-primary-foreground/80">
-              Crie sua conta grátis e veja agora quantos comércios do seu bairro ainda
-              não têm site.
+            <p className="relative mx-auto mt-3 max-w-xl text-muted-foreground">
+              Assine o NexLead e veja agora quantos comércios do seu bairro ainda não têm
+              site.
             </p>
-            <Button
-              size="lg"
-              variant="secondary"
-              asChild
-              className="relative mt-8 h-12 px-6 text-base"
-            >
-              <Link href="/cadastro">
-                Começar grátis <ArrowRight />
-              </Link>
+            <Button size="lg" asChild className="relative mt-8 h-12 px-6 text-base">
+              <a href="#precos">
+                Ver planos <ArrowRight />
+              </a>
             </Button>
           </div>
         </section>

@@ -2,7 +2,7 @@
 // estrela de "brilho" (o site gerado com IA), dentro de um quadrado.
 import { cn } from "@/lib/utils";
 
-// Só o símbolo. Use invertido={true} quando estiver em cima de fundo roxo.
+// Só o símbolo. Use invertido={true} quando estiver em cima de fundo azul.
 export function SimboloNexLead({
   className,
   invertido = false,

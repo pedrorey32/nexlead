@@ -1,14 +1,17 @@
 // Layout da área logada (/painel e subpáginas).
 // Computador: menu lateral fixo à esquerda. Celular: barra no topo.
+// Quem NÃO tem assinatura ativa vê só a tela de escolher plano.
 import Link from "next/link";
 import { Coins } from "lucide-react";
 import { BotaoSair } from "@/components/auth/botao-sair";
 import { Logo } from "@/components/marca/logo";
 import { MenuPainel } from "@/components/painel/menu-painel";
+import { TelaAssinatura } from "@/components/painel/tela-assinatura";
+import { temPlanoAtivo } from "@/config/planos";
 import { criarClienteServidor } from "@/lib/supabase/server";
 
 export default async function LayoutPainel({ children }: { children: React.ReactNode }) {
-  // Busca nome e créditos para mostrar no rodapé do menu.
+  // Busca nome, plano e créditos.
   const supabase = await criarClienteServidor();
   const {
     data: { user },
@@ -16,7 +19,7 @@ export default async function LayoutPainel({ children }: { children: React.React
   const { data: perfil } = user
     ? await supabase
         .from("perfis")
-        .select("nome, creditos_busca, creditos_site")
+        .select("nome, plano, creditos_busca, creditos_site")
         .eq("id", user.id)
         .maybeSingle()
     : { data: null };
@@ -24,8 +27,14 @@ export default async function LayoutPainel({ children }: { children: React.React
   const nome = perfil?.nome || user?.email || "Usuário";
   const inicial = nome.trim().charAt(0).toUpperCase();
 
+  // Sem assinatura ativa: mostra os planos no lugar do painel.
+  if (!temPlanoAtivo(perfil?.plano)) {
+    const primeiroNome = perfil?.nome ? perfil.nome.split(" ")[0] : "";
+    return <TelaAssinatura primeiroNome={primeiroNome} />;
+  }
+
   return (
-    <div className="min-h-screen bg-muted/30 lg:grid lg:grid-cols-[16rem_1fr]">
+    <div className="min-h-screen lg:grid lg:grid-cols-[16rem_1fr]">
       {/* ---------- Menu lateral (computador) ---------- */}
       <aside className="sticky top-0 hidden h-screen flex-col border-r bg-sidebar p-4 lg:flex">
         <Link href="/painel" className="px-2 py-1">

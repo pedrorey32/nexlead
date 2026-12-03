@@ -4,7 +4,9 @@ SaaS que encontra **leads de comércios locais que NÃO têm site** (vários nic
 
 **Público:** iniciantes que querem entrar no mercado digital vendendo sites para pequenos negócios.
 
-**Monetização:** assinatura mensal ou plano vitalício, ambos com **limite de créditos** (ex.: buscas e gerações de site consomem créditos).
+**Monetização:** assinatura mensal ou plano vitalício, ambos com **limite de créditos** (ex.: buscas e gerações de site consomem créditos). **Não existe plano grátis**: quem cria conta fica com `plano = 'inativo'` e 0 créditos, e o `/painel` mostra só a tela de assinatura (`TelaAssinatura`) até o plano ser `mensal` ou `vitalicio`. Preços e créditos ficam em `src/config/planos.ts` (`temPlanoAtivo()` decide o acesso; a API e a função SQL `consumir_credito` também exigem plano ativo).
+
+**Visual:** tema **escuro** por padrão (classe `dark` no `<html>`), cor da marca **azul**. Cores em `src/app/globals.css` (bloco `.dark`). Evite cores fixas claras (ex.: `bg-amber-100`); prefira tokens (`bg-primary/15`, `text-success`) ou cores com transparência (`bg-amber-500/15 text-amber-400`).
 
 ## Sobre o dono do projeto
 

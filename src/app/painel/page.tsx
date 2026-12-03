@@ -16,17 +16,11 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { NOMES_DOS_PLANOS, type IdPlano } from "@/config/planos";
 import { criarClienteServidor } from "@/lib/supabase/server";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = { title: "Painel — NexLead" };
-
-// Nomes dos planos como aparecem para o usuário.
-const NOMES_DOS_PLANOS: Record<string, string> = {
-  gratis: "Grátis",
-  mensal: "Mensal",
-  vitalicio: "Vitalício",
-};
 
 // Cartão de número (plano, créditos...).
 function CartaoNumero({
@@ -83,7 +77,7 @@ export default async function PaginaPainel() {
 
   // Guia de primeiros passos. "feito" muda conforme as fases ficarem prontas.
   const passos = [
-    { titulo: "Criar sua conta", texto: "Você já está aqui!", icone: UserPlus, feito: true },
+    { titulo: "Criar conta e assinar", texto: "Tudo pronto para começar!", icone: UserPlus, feito: true },
     {
       titulo: "Fazer sua primeira busca",
       texto: "Escolha um nicho e um bairro para achar comércios sem site.",
@@ -109,17 +103,17 @@ export default async function PaginaPainel() {
   return (
     <main className="flex flex-col gap-8">
       {/* Boas-vindas */}
-      <section className="relative overflow-hidden rounded-2xl bg-primary p-6 text-primary-foreground sm:p-8">
-        <div className="absolute -top-20 -right-20 size-64 rounded-full bg-white/10 blur-2xl" />
-        <p className="relative text-sm font-medium text-primary-foreground/80">Bem-vindo de volta</p>
+      <section className="relative overflow-hidden rounded-2xl border bg-card p-6 sm:p-8">
+        <div className="absolute -top-24 -right-24 size-72 rounded-full bg-primary/20 blur-3xl" />
+        <p className="relative text-sm font-medium text-primary">Bem-vindo de volta</p>
         <h1 className="relative mt-1 text-3xl font-extrabold tracking-tight">
           Olá, {primeiroNome}! 👋
         </h1>
-        <p className="relative mt-2 max-w-xl text-primary-foreground/80">
+        <p className="relative mt-2 max-w-xl text-muted-foreground">
           Encontre comércios sem site no seu bairro e ofereça um site profissional para
           eles.
         </p>
-        <Button asChild variant="secondary" className="relative mt-5">
+        <Button asChild className="relative mt-5">
           <Link href="/painel/buscar">
             <Search /> Buscar leads agora
           </Link>
@@ -131,24 +125,24 @@ export default async function PaginaPainel() {
         <section className="grid gap-4 sm:grid-cols-3">
           <CartaoNumero
             titulo="Seu plano"
-            valor={NOMES_DOS_PLANOS[perfil.plano] ?? perfil.plano}
-            detalhe={perfil.plano === "gratis" ? "Faça upgrade em breve" : "Ativo"}
+            valor={NOMES_DOS_PLANOS[perfil.plano as IdPlano] ?? perfil.plano}
+            detalhe="Assinatura ativa"
             icone={Crown}
-            cor="bg-amber-100 text-amber-700"
+            cor="bg-amber-500/15 text-amber-400"
           />
           <CartaoNumero
             titulo="Créditos de busca"
             valor={perfil.creditos_busca}
             detalhe="1 crédito = até 20 comércios"
             icone={Search}
-            cor="bg-secondary text-secondary-foreground"
+            cor="bg-primary/15 text-primary"
           />
           <CartaoNumero
             titulo="Créditos de site"
             valor={perfil.creditos_site}
             detalhe="1 crédito = 1 site com IA"
             icone={Sparkles}
-            cor="bg-success/10 text-success"
+            cor="bg-success/15 text-success"
           />
         </section>
       ) : (

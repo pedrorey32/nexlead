@@ -4,6 +4,7 @@
 import { NextResponse } from "next/server";
 import { criarClienteServidor } from "@/lib/supabase/server";
 import { buscarComerciosSemSite, ErroGooglePlaces } from "@/lib/google-places";
+import { temPlanoAtivo } from "@/config/planos";
 
 function erro(mensagem: string, status: number) {
   return NextResponse.json({ erro: mensagem }, { status });
@@ -41,13 +42,16 @@ export async function POST(request: Request) {
     return erro("Pedido inválido.", 400);
   }
 
-  // 3) Tem crédito? (conferido no servidor, nunca no navegador)
+  // 3) Tem assinatura ativa e crédito? (conferido no servidor, nunca no navegador)
   const { data: perfil } = await supabase
     .from("perfis")
-    .select("creditos_busca")
+    .select("plano, creditos_busca")
     .eq("id", user.id)
     .maybeSingle();
   if (!perfil) return erro("Seu perfil não foi encontrado.", 500);
+  if (!temPlanoAtivo(perfil.plano)) {
+    return erro("Assine um plano para buscar leads.", 403);
+  }
   if (perfil.creditos_busca <= 0) {
     return erro("Seus créditos de busca acabaram.", 402);
   }

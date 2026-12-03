@@ -1,10 +1,26 @@
 // Planos do NexLead: preços e créditos.
+// O NexLead NÃO tem plano grátis: só usa quem assina um destes planos.
 // ⚠️ VALORES PROVISÓRIOS — ajuste aqui quando decidir os preços finais.
 // Na Fase 5 (pagamentos) estes valores também serão usados para recarregar
 // os créditos de cada plano.
 
+// Planos guardados no banco (coluna perfis.plano).
+// "inativo" = criou a conta, mas ainda não assinou.
+export type IdPlano = "inativo" | "mensal" | "vitalicio";
+
+// Diz se o usuário pode usar o NexLead (tem plano ativo).
+export function temPlanoAtivo(plano: string | null | undefined) {
+  return plano === "mensal" || plano === "vitalicio";
+}
+
+export const NOMES_DOS_PLANOS: Record<IdPlano, string> = {
+  inativo: "Sem assinatura",
+  mensal: "Mensal",
+  vitalicio: "Vitalício",
+};
+
 export type Plano = {
-  id: "gratis" | "mensal" | "vitalicio";
+  id: "mensal" | "vitalicio";
   nome: string;
   preco: string; // texto exibido, ex.: "R$ 97"
   periodo: string; // ex.: "/mês", "pagamento único"
@@ -17,21 +33,6 @@ export type Plano = {
 
 export const PLANOS: Plano[] = [
   {
-    id: "gratis",
-    nome: "Grátis",
-    preco: "R$ 0",
-    periodo: "para sempre",
-    descricao: "Para conhecer a ferramenta.",
-    creditosBuscaPorMes: 5,
-    creditosSitePorMes: 2,
-    recursos: [
-      "5 buscas de leads",
-      "2 sites gerados com IA",
-      "Telefone, endereço e horários",
-      "Mensagem pronta para WhatsApp",
-    ],
-  },
-  {
     id: "mensal",
     nome: "Mensal",
     preco: "R$ 97",
@@ -41,8 +42,9 @@ export const PLANOS: Plano[] = [
     creditosSitePorMes: 30,
     destaque: true,
     recursos: [
-      "200 buscas por mês",
+      "200 buscas por mês (até 4.000 comércios)",
       "30 sites gerados com IA por mês",
+      "Telefone, WhatsApp, endereço e horários",
       "Lista de leads com status e anotações",
       "Link de demonstração para o cliente",
       "Cancele quando quiser",
@@ -59,7 +61,7 @@ export const PLANOS: Plano[] = [
     recursos: [
       "100 buscas por mês, para sempre",
       "15 sites gerados com IA por mês",
-      "Tudo do plano Mensal",
+      "Todos os recursos do plano Mensal",
       "Sem mensalidade",
     ],
   },

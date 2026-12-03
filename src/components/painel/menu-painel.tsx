@@ -32,7 +32,7 @@ export function MenuPainel({ orientacao }: { orientacao: "vertical" | "horizonta
         const classes = cn(
           "flex shrink-0 items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
           ativo
-            ? "bg-primary text-primary-foreground shadow-sm"
+            ? "bg-primary/15 text-primary ring-1 ring-primary/25"
             : "text-muted-foreground hover:bg-accent hover:text-accent-foreground",
           item.emBreve && "pointer-events-none opacity-50",
         );

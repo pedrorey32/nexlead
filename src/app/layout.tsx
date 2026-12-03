@@ -30,12 +30,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-BR">
+    // "dark" = tema escuro em todo o site (cores em globals.css, bloco .dark).
+    <html lang="pt-BR" className="dark">
       <body
         className={`${jakarta.variable} ${geistMono.variable} font-sans antialiased`}
       >
         {children}
-        <Toaster richColors position="top-right" />
+        <Toaster richColors theme="dark" position="top-right" />
       </body>
     </html>
   );

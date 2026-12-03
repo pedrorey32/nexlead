@@ -243,7 +243,7 @@ export function FormularioBusca({ creditosIniciais }: { creditosIniciais: number
           </div>
           {semCreditos && (
             <p className="mt-3 text-sm text-destructive">
-              Seus créditos de busca acabaram. Em breve você poderá fazer upgrade do plano.
+              Seus créditos de busca deste mês acabaram. Eles são renovados todo mês junto com o seu plano.
             </p>
           )}
           {erro && (
