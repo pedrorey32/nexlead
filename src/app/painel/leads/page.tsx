@@ -2,6 +2,7 @@
 // Aqui (no servidor) buscamos os leads; o quadro interativo fica em QuadroLeads.
 import type { Metadata } from "next";
 import { normalizarLead } from "@/lib/leads";
+import { primeiroNomeDoUsuario } from "@/lib/perfil";
 import { criarClienteServidor } from "@/lib/supabase/server";
 import { QuadroLeads } from "./quadro-leads";
 
@@ -15,6 +16,7 @@ export default async function PaginaLeads() {
     .select("*")
     .order("atualizado_em", { ascending: false })
     .limit(1000);
+  const seuNome = await primeiroNomeDoUsuario(); // assina as mensagens prontas
 
   return (
     <main className="flex flex-col gap-6">
@@ -26,7 +28,7 @@ export default async function PaginaLeads() {
           </p>
         </div>
       ) : (
-        <QuadroLeads leadsIniciais={(leads ?? []).map(normalizarLead)} />
+        <QuadroLeads leadsIniciais={(leads ?? []).map(normalizarLead)} seuNome={seuNome} />
       )}
     </main>
   );

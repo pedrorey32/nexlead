@@ -33,7 +33,13 @@ import { DetalhesLead } from "./detalhes-lead";
 import { JanelaValorFechado } from "./janela-valor-fechado";
 import { NovoLead } from "./novo-lead";
 
-export function QuadroLeads({ leadsIniciais }: { leadsIniciais: LeadSalvo[] }) {
+export function QuadroLeads({
+  leadsIniciais,
+  seuNome,
+}: {
+  leadsIniciais: LeadSalvo[];
+  seuNome: string; // primeiro nome do usuário, para as mensagens prontas
+}) {
   const [leads, setLeads] = useState(leadsIniciais);
   const [pesquisa, setPesquisa] = useState("");
   const [idAberto, setIdAberto] = useState<string | null>(null);
@@ -250,6 +256,7 @@ export function QuadroLeads({ leadsIniciais }: { leadsIniciais: LeadSalvo[] }) {
       {/* ---------- Painel de detalhes ---------- */}
       <DetalhesLead
         lead={leadAberto}
+        seuNome={seuNome}
         aoFechar={() => setIdAberto(null)}
         aoMudarStatus={mover}
         aoAtualizar={(atualizado) =>

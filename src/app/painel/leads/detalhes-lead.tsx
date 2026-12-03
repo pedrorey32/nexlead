@@ -10,13 +10,22 @@ import {
   Loader2,
   MapPin,
   MessageCircle,
+  MessageSquareText,
   Phone,
   Save,
   Star,
   Trash2,
 } from "lucide-react";
 import { toast } from "sonner";
+import { ListaMensagens } from "@/components/mensagens/lista-mensagens";
 import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
@@ -41,12 +50,14 @@ import { atualizarLead, excluirLead } from "./actions";
 
 export function DetalhesLead({
   lead,
+  seuNome,
   aoFechar,
   aoMudarStatus,
   aoAtualizar,
   aoExcluir,
 }: {
   lead: LeadSalvo | null;
+  seuNome: string;
   aoFechar: () => void;
   aoMudarStatus: (id: string, status: StatusLead) => void;
   aoAtualizar: (lead: LeadSalvo) => void;
@@ -60,6 +71,7 @@ export function DetalhesLead({
           <ConteudoDetalhes
             key={lead.id}
             lead={lead}
+            seuNome={seuNome}
             aoMudarStatus={aoMudarStatus}
             aoAtualizar={aoAtualizar}
             aoExcluir={aoExcluir}
@@ -72,11 +84,13 @@ export function DetalhesLead({
 
 function ConteudoDetalhes({
   lead,
+  seuNome,
   aoMudarStatus,
   aoAtualizar,
   aoExcluir,
 }: {
   lead: LeadSalvo;
+  seuNome: string;
   aoMudarStatus: (id: string, status: StatusLead) => void;
   aoAtualizar: (lead: LeadSalvo) => void;
   aoExcluir: (id: string) => void;
@@ -90,6 +104,7 @@ function ConteudoDetalhes({
   const [valor, setValor] = useState(valorComoTexto(lead.valor_fechado));
   const [salvando, setSalvando] = useState(false);
   const [excluindo, setExcluindo] = useState(false);
+  const [mensagensAbertas, setMensagensAbertas] = useState(false);
 
   // Se o valor mudar por fora (ex.: na janela "Quanto você cobrou?"),
   // atualiza o campo aqui também, sem perder as outras edições.
@@ -184,6 +199,9 @@ function ConteudoDetalhes({
               </a>
             </Button>
           )}
+          <Button size="sm" variant="outline" onClick={() => setMensagensAbertas(true)}>
+            <MessageSquareText /> Mensagens prontas
+          </Button>
           {telefone.trim() && (
             <Button size="sm" variant="outline" asChild>
               <a href={`tel:${telefone.replace(/[^\d+]/g, "")}`}>
@@ -371,6 +389,27 @@ function ConteudoDetalhes({
           </Button>
         </div>
       </div>
+
+      {/* Janela com as mensagens prontas, já com o nome deste comércio */}
+      <Dialog open={mensagensAbertas} onOpenChange={setMensagensAbertas}>
+        <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-2xl">
+          <DialogHeader>
+            <DialogTitle>Mensagens prontas para {lead.nome}</DialogTitle>
+            <DialogDescription>
+              {whatsapp
+                ? "\"Enviar no WhatsApp\" abre a conversa com este comércio com o texto já escrito."
+                : "Este lead não tem celular cadastrado: copie a mensagem ou escolha o contato no WhatsApp."}
+            </DialogDescription>
+          </DialogHeader>
+          <ListaMensagens
+            comercio={lead.nome}
+            seuNome={seuNome}
+            nicho={lead.categoria}
+            whatsapp={whatsapp}
+            compacta
+          />
+        </DialogContent>
+      </Dialog>
     </>
   );
 }
