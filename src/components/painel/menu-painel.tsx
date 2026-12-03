@@ -23,7 +23,7 @@ const ITENS = [
   { href: "/painel/mensagens", texto: "Mensagens prontas", icone: MessageSquareText },
   { href: "/painel/guia", texto: "Como vender sites", icone: GraduationCap },
   { href: "/painel/sites", texto: "Sites gerados", icone: Globe, emBreve: true },
-  { href: "/painel/plano", texto: "Meu plano", icone: CreditCard, emBreve: true },
+  { href: "/painel/plano", texto: "Meu plano", icone: CreditCard },
 ];
 
 // orientacao "vertical" = menu lateral (computador); "horizontal" = celular.

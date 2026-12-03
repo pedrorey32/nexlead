@@ -47,7 +47,10 @@ export default async function LayoutPainel({ children }: { children: React.React
 
         {/* Créditos */}
         {perfil && (
-          <div className="rounded-xl border bg-card p-3 text-sm">
+          <Link
+            href="/painel/plano"
+            className="block rounded-xl border bg-card p-3 text-sm transition-colors hover:border-primary/50"
+          >
             <p className="flex items-center gap-1.5 font-semibold">
               <Coins className="size-4 text-primary" /> Seus créditos
             </p>
@@ -61,7 +64,7 @@ export default async function LayoutPainel({ children }: { children: React.React
                 <dd className="text-lg font-bold">{perfil.creditos_site}</dd>
               </div>
             </dl>
-          </div>
+          </Link>
         )}
 
         {/* Usuário + sair */}
