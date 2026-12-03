@@ -194,7 +194,7 @@ export default function PaginaInicial() {
         </section>
 
         {/* ---------- Como funciona ---------- */}
-        <section id="como-funciona" className="scroll-mt-20 border-y bg-muted/40">
+        <section id="como-funciona" className="scroll-mt-20 border-y bg-muted/15">
           <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
             <Revelar className="mx-auto max-w-2xl text-center">
               <p className="font-semibold text-primary">Como funciona</p>
@@ -272,7 +272,7 @@ export default function PaginaInicial() {
         </section>
 
         {/* ---------- Preços ---------- */}
-        <section id="precos" className="scroll-mt-20 border-y bg-muted/40">
+        <section id="precos" className="scroll-mt-20 border-y bg-muted/15">
           <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
             <Revelar className="mx-auto max-w-2xl text-center">
               <p className="font-semibold text-primary">Preços</p>
