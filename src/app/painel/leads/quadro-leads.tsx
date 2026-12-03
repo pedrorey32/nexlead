@@ -30,6 +30,7 @@ import { cn } from "@/lib/utils";
 import { mudarStatus } from "./actions";
 import { CartaoKanban } from "./cartao-kanban";
 import { DetalhesLead } from "./detalhes-lead";
+import { JanelaValorFechado } from "./janela-valor-fechado";
 import { NovoLead } from "./novo-lead";
 
 export function QuadroLeads({ leadsIniciais }: { leadsIniciais: LeadSalvo[] }) {
@@ -38,7 +39,11 @@ export function QuadroLeads({ leadsIniciais }: { leadsIniciais: LeadSalvo[] }) {
   const [idAberto, setIdAberto] = useState<string | null>(null);
   const [colunaAlvo, setColunaAlvo] = useState<StatusLead | null>(null);
 
+  // Lead que está com a janela "Quanto você cobrou?" aberta.
+  const [idValor, setIdValor] = useState<string | null>(null);
+
   const leadAberto = leads.find((lead) => lead.id === idAberto) ?? null;
+  const leadDoValor = leads.find((lead) => lead.id === idValor) ?? null;
 
   // Filtra pela pesquisa (nome, nicho, telefone ou endereço).
   const leadsFiltrados = useMemo(() => {
@@ -79,9 +84,15 @@ export function QuadroLeads({ leadsIniciais }: { leadsIniciais: LeadSalvo[] }) {
       toast.error(resposta.erro);
       return;
     }
-    if (novoStatus === "fechado") {
-      toast.success(`🎉 Parabéns! ${anterior.nome} virou cliente!`);
-    }
+    // Fechou negócio: pergunta na hora quanto o usuário cobrou.
+    if (novoStatus === "fechado") setIdValor(id);
+  }
+
+  // Atualiza o valor do lead na tela depois que a janela salvou.
+  function aplicarValor(id: string, valor: number) {
+    setLeads((lista) =>
+      lista.map((lead) => (lead.id === id ? { ...lead, valor_fechado: valor } : lead)),
+    );
   }
 
   // Baixa a planilha (CSV) com os leads que estão aparecendo.
@@ -215,6 +226,7 @@ export function QuadroLeads({ leadsIniciais }: { leadsIniciais: LeadSalvo[] }) {
                           key={lead.id}
                           lead={lead}
                           aoAbrir={() => setIdAberto(lead.id)}
+                          aoInformarValor={() => setIdValor(lead.id)}
                           aoComecarArrastar={(evento) => {
                             evento.dataTransfer.setData("text/plain", lead.id);
                             evento.dataTransfer.effectAllowed = "move";
@@ -247,6 +259,13 @@ export function QuadroLeads({ leadsIniciais }: { leadsIniciais: LeadSalvo[] }) {
           setLeads((lista) => lista.filter((lead) => lead.id !== id));
           setIdAberto(null);
         }}
+      />
+
+      {/* ---------- Janela "Quanto você cobrou?" ---------- */}
+      <JanelaValorFechado
+        lead={leadDoValor}
+        aoFechar={() => setIdValor(null)}
+        aoSalvar={aplicarValor}
       />
     </>
   );

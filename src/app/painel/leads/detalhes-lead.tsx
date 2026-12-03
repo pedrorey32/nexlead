@@ -28,6 +28,7 @@ import {
 } from "@/components/ui/sheet";
 import { Textarea } from "@/components/ui/textarea";
 import {
+  converterValorEmReais,
   hojeIso,
   linkWhatsapp,
   STATUS_DO_FUNIL,
@@ -84,19 +85,24 @@ function ConteudoDetalhes({
   const [telefone, setTelefone] = useState(lead.telefone ?? "");
   const [anotacoes, setAnotacoes] = useState(lead.anotacoes ?? "");
   const [retorno, setRetorno] = useState(lead.retorno_em ?? "");
-  const [valor, setValor] = useState(
-    lead.valor_fechado !== null ? String(lead.valor_fechado).replace(".", ",") : "",
-  );
+  const valorComoTexto = (numero: number | null) =>
+    numero !== null ? String(numero).replace(".", ",") : "";
+  const [valor, setValor] = useState(valorComoTexto(lead.valor_fechado));
   const [salvando, setSalvando] = useState(false);
   const [excluindo, setExcluindo] = useState(false);
+
+  // Se o valor mudar por fora (ex.: na janela "Quanto você cobrou?"),
+  // atualiza o campo aqui também, sem perder as outras edições.
+  const [valorDoBanco, setValorDoBanco] = useState(lead.valor_fechado);
+  if (lead.valor_fechado !== valorDoBanco) {
+    setValorDoBanco(lead.valor_fechado);
+    setValor(valorComoTexto(lead.valor_fechado));
+  }
 
   const whatsapp = telefoneParaWhatsapp(telefone) ?? lead.whatsapp;
 
   async function salvar() {
-    // "1.500,50" -> 1500.5
-    const valorNumero = valor.trim()
-      ? Number(valor.replace(/\./g, "").replace(",", "."))
-      : null;
+    const valorNumero = converterValorEmReais(valor); // "1.500,50" -> 1500.5
     if (valorNumero !== null && (Number.isNaN(valorNumero) || valorNumero < 0)) {
       toast.error("Valor inválido. Use só números, ex.: 500 ou 1.200,00");
       return;
@@ -301,18 +307,35 @@ function ConteudoDetalhes({
             </div>
           </div>
 
-          {lead.status === "fechado" && (
-            <div className="flex flex-col gap-2">
-              <Label htmlFor="det-valor">Valor fechado (R$)</Label>
-              <Input
-                id="det-valor"
-                inputMode="decimal"
-                value={valor}
-                onChange={(e) => setValor(e.target.value)}
-                placeholder="Ex.: 800,00"
-              />
+          {/* Valor do negócio: "proposta" antes de fechar, "fechado" depois. */}
+          <div
+            className={cn(
+              "flex flex-col gap-2 rounded-xl p-3",
+                lead.status === "fechado" ? "bg-success/10 ring-1 ring-success/30" : "bg-muted/40",
+              )}
+            >
+              <Label htmlFor="det-valor">
+                {lead.status === "fechado" ? "💰 Valor fechado (quanto você cobrou)" : "Valor da proposta"}
+              </Label>
+              <div className="relative">
+                <span className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-sm font-semibold text-muted-foreground">
+                  R$
+                </span>
+                <Input
+                  id="det-valor"
+                  inputMode="decimal"
+                  value={valor}
+                  onChange={(e) => setValor(e.target.value)}
+                  placeholder="0,00"
+                  className="pl-10"
+                />
+              </div>
+              <p className="text-xs text-muted-foreground">
+                {lead.status === "fechado"
+                  ? "Este valor entra no seu total \"Faturado\"."
+                  : "Quanto você ofereceu. Entra no \"Faturado\" quando o lead for para Fechado."}
+              </p>
             </div>
-          )}
 
           <div className="flex flex-col gap-2">
             <Label htmlFor="det-anotacoes">Anotações</Label>

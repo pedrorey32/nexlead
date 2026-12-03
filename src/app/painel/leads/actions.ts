@@ -182,6 +182,23 @@ export async function atualizarLead(
   return { ok: true };
 }
 
+// Salva SÓ o valor do negócio (usado na janela "Quanto você cobrou?").
+export async function definirValorFechado(id: string, valor: number | null): Promise<Resposta> {
+  const sessao = await exigirAssinante();
+  if ("erro" in sessao) return { ok: false, erro: sessao.erro! };
+  if (valor !== null && (!Number.isFinite(valor) || valor < 0 || valor > 99_999_999)) {
+    return { ok: false, erro: "Valor inválido." };
+  }
+
+  const { error } = await sessao.supabase
+    .from("leads")
+    .update({ valor_fechado: valor })
+    .eq("id", id);
+  if (error) return { ok: false, erro: "Não foi possível salvar o valor." };
+  atualizarTelas();
+  return { ok: true };
+}
+
 // Apaga o lead.
 export async function excluirLead(id: string): Promise<Resposta> {
   const sessao = await exigirAssinante();

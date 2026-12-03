@@ -2,17 +2,24 @@
 
 // Cartão pequeno de um lead dentro de uma coluna do quadro.
 // Pode ser arrastado para outra coluna (no computador) ou clicado para abrir os detalhes.
-import { CalendarClock, Hand, MessageCircle, Star } from "lucide-react";
-import { formatarDataCurta, situacaoDoRetorno, type LeadSalvo } from "@/lib/leads";
+import { CalendarClock, CirclePlus, Hand, MessageCircle, Star } from "lucide-react";
+import {
+  formatarDataCurta,
+  formatarReais,
+  situacaoDoRetorno,
+  type LeadSalvo,
+} from "@/lib/leads";
 import { cn } from "@/lib/utils";
 
 export function CartaoKanban({
   lead,
   aoAbrir,
+  aoInformarValor,
   aoComecarArrastar,
 }: {
   lead: LeadSalvo;
   aoAbrir: () => void;
+  aoInformarValor: () => void; // abre a janela "Quanto você cobrou?"
   aoComecarArrastar: (evento: React.DragEvent) => void;
 }) {
   const retorno = situacaoDoRetorno(lead);
@@ -69,8 +76,29 @@ export function CartaoKanban({
           </span>
         )}
         {lead.status === "fechado" && lead.valor_fechado !== null && (
-          <span className="rounded-full bg-success/15 px-2 py-0.5 text-success">
-            {lead.valor_fechado.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}
+          <span className="rounded-full bg-success/15 px-2 py-0.5 font-semibold text-success">
+            💰 {formatarReais(lead.valor_fechado)}
+          </span>
+        )}
+        {lead.status === "fechado" && lead.valor_fechado === null && (
+          // "span" com papel de botão (não dá para pôr um <button> dentro de outro).
+          <span
+            role="button"
+            tabIndex={0}
+            onClick={(evento) => {
+              evento.stopPropagation(); // não abre os detalhes junto
+              aoInformarValor();
+            }}
+            onKeyDown={(evento) => {
+              if (evento.key === "Enter" || evento.key === " ") {
+                evento.preventDefault();
+                evento.stopPropagation();
+                aoInformarValor();
+              }
+            }}
+            className="flex items-center gap-1 rounded-full border border-dashed border-amber-400/60 px-2 py-0.5 text-amber-300 hover:bg-amber-500/10"
+          >
+            <CirclePlus className="size-3" /> Informar valor
           </span>
         )}
         {lead.anotacoes && (

@@ -82,6 +82,19 @@ export function situacaoDoRetorno(lead: Pick<LeadSalvo, "retorno_em" | "status">
   return "futuro";
 }
 
+// Converte o valor digitado em reais para número.
+// "1.500,50" -> 1500.5 | "800" -> 800 | "" -> null | "abc" -> NaN (inválido)
+export function converterValorEmReais(texto: string) {
+  const limpo = texto.replace(/[R$\s]/g, "");
+  if (!limpo) return null;
+  return Number(limpo.replace(/\./g, "").replace(",", "."));
+}
+
+// 1500.5 -> "R$ 1.500,50"
+export function formatarReais(valor: number) {
+  return valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+}
+
 // "2026-12-31" -> "31/12"
 export function formatarDataCurta(dataIso: string) {
   const [, mes, dia] = dataIso.split("-");
