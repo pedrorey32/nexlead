@@ -14,11 +14,8 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { Lead } from "@/lib/google-places";
-
-// Mensagem que já vem escrita quando o usuário clica em "WhatsApp".
-function mensagemDeAbordagem(nome: string) {
-  return `Olá, tudo bem? Encontrei o ${nome} no Google Maps e vi que vocês ainda não têm um site. Posso te mostrar uma ideia de site que preparei para vocês?`;
-}
+import { linkWhatsapp } from "@/lib/leads";
+import { BotaoSalvarLead } from "./botao-salvar-lead";
 
 // "Lead quente": comércio bem avaliado e com bastante movimento.
 // Tem clientes e reputação, mas ainda não tem site — ótima oportunidade.
@@ -26,7 +23,15 @@ function ehLeadQuente(lead: Lead) {
   return (lead.avaliacao ?? 0) >= 4.5 && lead.totalAvaliacoes >= 30;
 }
 
-export function CartaoLead({ lead }: { lead: Lead }) {
+export function CartaoLead({
+  lead,
+  salvo,
+  aoSalvar,
+}: {
+  lead: Lead;
+  salvo: boolean; // já está em "Meus leads"?
+  aoSalvar: (id: string) => void;
+}) {
   const quente = ehLeadQuente(lead);
 
   return (
@@ -114,14 +119,17 @@ export function CartaoLead({ lead }: { lead: Lead }) {
 
       <CardFooter className="mt-auto flex flex-col gap-2 border-t pt-4">
         {/* Botão principal da Fase 4 (ainda desativado) */}
-        <Button className="w-full" disabled title="Disponível em breve">
-          <Sparkles /> Gerar site com IA <span className="text-xs opacity-80">(em breve)</span>
-        </Button>
+        <div className="grid w-full gap-2 sm:grid-cols-2">
+          <Button disabled title="Disponível em breve">
+            <Sparkles /> Gerar site <span className="text-xs opacity-80">(em breve)</span>
+          </Button>
+          <BotaoSalvarLead lead={lead} salvo={salvo} aoSalvar={aoSalvar} />
+        </div>
         <div className="flex w-full flex-wrap gap-2 [&>*]:flex-1">
           {lead.whatsapp && (
             <Button size="sm" variant="outline" asChild className="border-success/40 text-success hover:bg-success/10 hover:text-success">
               <a
-                href={`https://wa.me/${lead.whatsapp}?text=${encodeURIComponent(mensagemDeAbordagem(lead.nome))}`}
+                href={linkWhatsapp(lead.whatsapp, lead.nome)}
                 target="_blank"
                 rel="noopener noreferrer"
               >

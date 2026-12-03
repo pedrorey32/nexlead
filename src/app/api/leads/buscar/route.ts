@@ -82,8 +82,15 @@ export async function POST(request: Request) {
     );
   }
 
+  // Quais desses comércios o usuário já salvou (para mostrar "Salvo ✓").
+  const ids = resultado.leads.map((lead) => lead.id);
+  const { data: salvos } = ids.length
+    ? await supabase.from("leads").select("place_id").in("place_id", ids)
+    : { data: [] };
+
   return NextResponse.json({
     leads: resultado.leads,
+    jaSalvos: (salvos ?? []).map((linha) => linha.place_id),
     totalAnalisados: resultado.totalAnalisados,
     proximaPagina: resultado.proximaPagina,
     creditosRestantes,

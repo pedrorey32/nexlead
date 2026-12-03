@@ -11,7 +11,7 @@ const ITENS = [
   { href: "/painel", texto: "Início", icone: Home },
   { href: "/painel/buscar", texto: "Buscar leads", icone: Search },
   // Itens das próximas fases (aparecem desativados com "em breve").
-  { href: "/painel/leads", texto: "Meus leads", icone: Users, emBreve: true },
+  { href: "/painel/leads", texto: "Meus leads", icone: Users },
   { href: "/painel/sites", texto: "Sites gerados", icone: Globe, emBreve: true },
   { href: "/painel/plano", texto: "Meu plano", icone: CreditCard, emBreve: true },
 ];

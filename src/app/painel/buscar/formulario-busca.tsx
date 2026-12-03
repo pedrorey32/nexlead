@@ -89,6 +89,8 @@ export function FormularioBusca({ creditosIniciais }: { creditosIniciais: number
   const [resultado, setResultado] = useState<Resultado | null>(null);
   const [ordem, setOrdem] = useState<Ordem>("relevancia");
   const [soCelular, setSoCelular] = useState(false);
+  // "place_id" dos comércios que o usuário já salvou em "Meus leads".
+  const [salvos, setSalvos] = useState<Set<string>>(new Set());
 
   // Chama a rota do servidor. Devolve os dados ou null (se deu erro).
   async function chamarBusca(nichoBusca: string, cidadeBusca: string, proximaPagina?: string) {
@@ -108,6 +110,7 @@ export function FormularioBusca({ creditosIniciais }: { creditosIniciais: number
         leads: Lead[];
         totalAnalisados: number;
         proximaPagina: string | null;
+        jaSalvos: string[];
       };
     } catch {
       setErro("Sem conexão com o servidor. Confira se o site está rodando.");
@@ -129,6 +132,7 @@ export function FormularioBusca({ creditosIniciais }: { creditosIniciais: number
     if (!json) return;
 
     setResultado({ nicho: nichoLimpo, cidade: cidadeLimpa, ...json });
+    setSalvos(new Set(json.jaSalvos));
     setOrdem("relevancia");
     setSoCelular(false);
     toast.success(`${json.leads.length} comércios sem site encontrados.`);
@@ -153,6 +157,7 @@ export function FormularioBusca({ creditosIniciais }: { creditosIniciais: number
       totalAnalisados: resultado.totalAnalisados + json.totalAnalisados,
       proximaPagina: json.proximaPagina,
     });
+    setSalvos((anteriores) => new Set([...anteriores, ...json.jaSalvos]));
     toast.success(`+${novos.length} comércios sem site.`);
   }
 
@@ -350,7 +355,12 @@ export function FormularioBusca({ creditosIniciais }: { creditosIniciais: number
           ) : (
             <div className="grid gap-4 md:grid-cols-2">
               {leadsVisiveis.map((lead) => (
-                <CartaoLead key={lead.id} lead={lead} />
+                <CartaoLead
+                  key={lead.id}
+                  lead={lead}
+                  salvo={salvos.has(lead.id)}
+                  aoSalvar={(id) => setSalvos((anteriores) => new Set(anteriores).add(id))}
+                />
               ))}
               {carregandoMais &&
                 Array.from({ length: 2 }).map((_, i) => <CartaoLeadCarregando key={`c${i}`} />)}

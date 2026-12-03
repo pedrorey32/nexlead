@@ -75,14 +75,20 @@ export default async function PaginaPainel() {
     "";
   const primeiroNome = nomeCompleto.split(" ")[0];
 
-  // Guia de primeiros passos. "feito" muda conforme as fases ficarem prontas.
+  // Quantos leads o usuário salvou e quantos já fechou (para o guia abaixo).
+  const [{ count: totalLeads }, { count: totalFechados }] = await Promise.all([
+    supabase.from("leads").select("id", { count: "exact", head: true }),
+    supabase.from("leads").select("id", { count: "exact", head: true }).eq("status", "fechado"),
+  ]);
+
+  // Guia de primeiros passos: cada passo fica "feito" sozinho.
   const passos = [
     { titulo: "Criar conta e assinar", texto: "Tudo pronto para começar!", icone: UserPlus, feito: true },
     {
-      titulo: "Fazer sua primeira busca",
-      texto: "Escolha um nicho e um bairro para achar comércios sem site.",
+      titulo: "Encontrar e salvar um lead",
+      texto: "Busque comércios sem site e clique em Salvar.",
       icone: Search,
-      feito: false,
+      feito: (totalLeads ?? 0) > 0,
       link: "/painel/buscar",
     },
     {
@@ -92,10 +98,11 @@ export default async function PaginaPainel() {
       feito: false,
     },
     {
-      titulo: "Enviar para o cliente",
-      texto: "Mande o link pelo WhatsApp com a mensagem pronta.",
+      titulo: "Fechar seu primeiro cliente",
+      texto: "Chame no WhatsApp e mova o lead para \"Fechado\".",
       icone: MessageCircle,
-      feito: false,
+      feito: (totalFechados ?? 0) > 0,
+      link: "/painel/leads",
     },
   ];
   const concluidos = passos.filter((passo) => passo.feito).length;
