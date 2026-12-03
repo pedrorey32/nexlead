@@ -341,6 +341,14 @@ export default function PaginaInicial() {
       <footer className="border-t">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 py-8 text-sm text-muted-foreground sm:flex-row sm:px-6">
           <Logo className="text-base" />
+          <nav className="flex gap-4">
+            <Link href="/termos" className="hover:text-foreground">
+              Termos de Uso
+            </Link>
+            <Link href="/privacidade" className="hover:text-foreground">
+              Privacidade
+            </Link>
+          </nav>
           <p>© {new Date().getFullYear()} NexLead. Todos os direitos reservados.</p>
         </div>
       </footer>

@@ -140,6 +140,17 @@ export default function PaginaCadastro() {
           <Button type="submit" className="w-full" disabled={carregando}>
             {carregando ? "Criando conta..." : "Criar conta"}
           </Button>
+          <p className="text-center text-xs text-muted-foreground">
+            Ao criar a conta, você concorda com os{" "}
+            <Link href="/termos" target="_blank" className="underline underline-offset-4 hover:text-foreground">
+              Termos de Uso
+            </Link>{" "}
+            e a{" "}
+            <Link href="/privacidade" target="_blank" className="underline underline-offset-4 hover:text-foreground">
+              Política de Privacidade
+            </Link>
+            .
+          </p>
         </form>
       </CardContent>
       <CardFooter className="justify-center text-sm text-muted-foreground">
