@@ -74,7 +74,11 @@ export async function POST(request: Request) {
   //    No modo de demonstração não desconta nada.
   const { data: creditosRestantes, error: erroCredito } = demonstracao
     ? { data: perfil.creditos_busca, error: null }
-    : await supabase.rpc("consumir_credito", { tipo_credito: "busca" });
+    : await supabase.rpc("consumir_credito", {
+        tipo_credito: "busca",
+        // Aparece no "Histórico de uso" (ex.: "barbearia em Santos").
+        descricao: `${nicho} em ${cidade}${proximaPagina ? " (mais resultados)" : ""}`,
+      });
   if (erroCredito) {
     if (erroCredito.message.includes("sem_creditos")) {
       return erro("Seus créditos de busca acabaram.", 402);

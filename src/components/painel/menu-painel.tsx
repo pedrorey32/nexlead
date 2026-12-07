@@ -8,6 +8,7 @@ import {
   CreditCard,
   Globe,
   GraduationCap,
+  History,
   Home,
   MessageSquareText,
   Search,
@@ -25,6 +26,7 @@ const ITENS: { href: string; texto: string; icone: LucideIcon; emBreve?: boolean
   { href: "/painel/guia", texto: "Como vender sites", icone: GraduationCap },
   { href: "/painel/sites", texto: "Sites gerados", icone: Globe },
   { href: "/painel/plano", texto: "Meu plano", icone: CreditCard },
+  { href: "/painel/historico", texto: "Histórico de uso", icone: History },
 ];
 
 // orientacao "vertical" = menu lateral (computador); "horizontal" = celular.

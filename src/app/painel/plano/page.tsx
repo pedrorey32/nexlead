@@ -1,5 +1,6 @@
 // Página /painel/plano: plano atual, créditos e dados da conta.
 import type { Metadata } from "next";
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { CalendarClock, CreditCard, Globe, Mail, Search } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
@@ -127,11 +128,14 @@ export default async function PaginaPlano() {
             />
           </div>
 
-          <p className="flex items-center gap-2 text-sm text-muted-foreground">
+          <p className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
             <CalendarClock className="size-4" />
             {formatarData(perfil?.renova_em)
               ? `Seus créditos são renovados em ${formatarData(perfil?.renova_em)}.`
               : "Seus créditos são renovados todo mês, na data da sua assinatura."}
+            <Link href="/painel/historico" className="ml-auto font-medium text-primary hover:underline">
+              Ver histórico de uso
+            </Link>
           </p>
         </div>
       </section>

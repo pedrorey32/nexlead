@@ -23,13 +23,16 @@ function erro(mensagem: string, status: number) {
 }
 
 // Devolve o crédito de site ao usuário (usa a chave secreta do servidor).
-async function devolverCredito(usuarioId: string) {
+async function devolverCredito(usuarioId: string, nomeComercio: string) {
   const admin = criarClienteAdmin();
   if (!admin) {
     console.error("[gerar site] crédito NÃO devolvido: falta SUPABASE_SERVICE_ROLE_KEY");
     return false;
   }
-  const { error } = await admin.rpc("devolver_credito_site", { usuario: usuarioId });
+  const { error } = await admin.rpc("devolver_credito_site", {
+    usuario: usuarioId,
+    descricao: nomeComercio, // aparece no "Histórico de uso"
+  });
   if (error) console.error("[gerar site] erro ao devolver crédito", error);
   return !error;
 }
@@ -81,6 +84,7 @@ export async function POST(request: Request) {
   if (comIA) {
     const { error: erroCredito } = await supabase.rpc("consumir_credito", {
       tipo_credito: "site",
+      descricao: lead.nome, // aparece no "Histórico de uso"
     });
     if (erroCredito) {
       if (erroCredito.message.includes("sem_creditos")) {
@@ -116,7 +120,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ id: site.id, demonstracao });
   } catch (e) {
     // Deu errado: devolve o crédito (se foi descontado).
-    const devolvido = comIA ? await devolverCredito(user.id) : false;
+    const devolvido = comIA ? await devolverCredito(user.id, lead.nome): false;
     const aviso = devolvido ? " Seu crédito foi devolvido." : "";
     if (e instanceof ErroGeracaoSite) return erro(e.message + aviso, 502);
     console.error("[gerar site] erro inesperado", e);
