@@ -21,6 +21,7 @@ import { Button } from "@/components/ui/button";
 import { Holofote } from "@/components/efeitos/holofote";
 import { Revelar } from "@/components/efeitos/revelar";
 import { Logo } from "@/components/marca/logo";
+import { CalculadoraGanhos } from "@/components/landing/calculadora-ganhos";
 import { PreviaProduto } from "@/components/landing/previa-produto";
 import { CartaoPlano } from "@/components/planos/cartao-plano";
 import { PLANOS } from "@/config/planos";
@@ -269,6 +270,22 @@ export default function PaginaInicial() {
               </Revelar>
             ))}
           </div>
+        </section>
+
+        {/* ---------- Calculadora de ganhos ---------- */}
+        <section id="calculadora" className="mx-auto max-w-6xl scroll-mt-20 px-4 pb-20 sm:px-6">
+          <Revelar className="mx-auto mb-10 max-w-2xl text-center">
+            <p className="font-semibold text-primary">Faça as contas</p>
+            <h2 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">
+              Quanto você pode ganhar vendendo sites?
+            </h2>
+            <p className="mt-3 text-muted-foreground">
+              Mexa nos controles e veja uma simulação do seu faturamento.
+            </p>
+          </Revelar>
+          <Revelar atraso={150}>
+            <CalculadoraGanhos />
+          </Revelar>
         </section>
 
         {/* ---------- Preços ---------- */}
