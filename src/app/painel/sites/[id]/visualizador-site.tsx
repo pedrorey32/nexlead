@@ -24,6 +24,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { excluirSite } from "../actions";
+import { LinkPublico } from "./link-publico";
 
 type Site = {
   id: string;
@@ -32,6 +33,7 @@ type Site = {
   html: string;
   criado_em: string;
   lead_id: string | null;
+  link_publico: string | null;
 };
 
 // Permissões do iframe: roda scripts e abre links (WhatsApp, Maps) em nova aba,
@@ -49,7 +51,15 @@ function nomeDoArquivo(nome: string) {
   return `${base || "site"}.html`;
 }
 
-export function VisualizadorSite({ site }: { site: Site }) {
+export function VisualizadorSite({
+  site,
+  whatsappDoComercio,
+  seuNome,
+}: {
+  site: Site;
+  whatsappDoComercio: string | null; // para enviar o link direto ao comércio
+  seuNome: string; // assina a mensagem com o link
+}) {
   const router = useRouter();
   const [tela, setTela] = useState<"computador" | "celular">("computador");
   const [telaCheia, setTelaCheia] = useState(false);
@@ -169,6 +179,15 @@ export function VisualizadorSite({ site }: { site: Site }) {
           </Button>
         </div>
       </div>
+
+      {/* ---------- Link para enviar ao comércio ---------- */}
+      <LinkPublico
+        idSite={site.id}
+        nomeComercio={site.nome_comercio}
+        codigoInicial={site.link_publico}
+        whatsappDoComercio={whatsappDoComercio}
+        seuNome={seuNome}
+      />
 
       {site.origem === "demonstracao" && (
         <p className="rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-muted-foreground">

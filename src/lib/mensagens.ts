@@ -5,6 +5,7 @@
 //   {comercio}  -> nome do comércio (ex.: "Barbearia do Zé")
 //   {seu_nome}  -> nome de quem está vendendo o site
 //   {beneficio} -> o que o site faz por aquele tipo de negócio (depende do nicho)
+//   {link_site} -> link do site gerado (quando houver)
 
 // Etapas da conversa, na ordem em que costumam acontecer.
 export const ETAPAS_DA_CONVERSA = [
@@ -41,6 +42,15 @@ export const MODELOS_DE_MENSAGEM: ModeloMensagem[] = [
     quandoUsar: "Use quando já tiver gerado um site de exemplo. Desperta curiosidade.",
     texto:
       "Oi! Meu nome é {seu_nome}. Montei um modelo de site para {comercio} e ficou muito bonito 😄\n\nPosso te mandar o link para você ver como ficou? Se não gostar, sem problema nenhum!",
+  },
+  {
+    id: "link-site",
+    etapa: "primeiro-contato",
+    titulo: "Enviando o site pronto (com link)",
+    quandoUsar:
+      "A mais forte! Gere o site, crie o link em \"Sites gerados\" e envie. Mostrar o site pronto convence muito mais do que explicar.",
+    texto:
+      "Oi, tudo bem? Meu nome é {seu_nome}. Vi que {comercio} ainda não tem site e montei um modelo especialmente para vocês 😄\n\nDá uma olhada em como ficou:\n👉 {link_site}\n\nSe gostar, deixo tudo no ar com o nome de vocês. Posso te explicar como funciona?",
   },
   {
     id: "elogio",
@@ -164,16 +174,20 @@ export function beneficioDoNicho(nicho: string | null | undefined) {
   return regra?.beneficio ?? BENEFICIO_PADRAO;
 }
 
-// Troca {comercio}, {seu_nome} e {beneficio} pelos valores de verdade.
+// Troca {comercio}, {seu_nome}, {beneficio} e {link_site} pelos valores de verdade.
 export function preencherMensagem(
   texto: string,
-  dados: { comercio: string; seuNome: string; nicho?: string | null },
+  dados: { comercio: string; seuNome: string; nicho?: string | null; linkSite?: string | null },
 ) {
   return texto
     .replaceAll("{comercio}", dados.comercio.trim() || "o seu comércio")
     .replaceAll("{seu_nome}", dados.seuNome.trim() || "(seu nome)")
-    .replaceAll("{beneficio}", beneficioDoNicho(dados.nicho));
+    .replaceAll("{beneficio}", beneficioDoNicho(dados.nicho))
+    .replaceAll("{link_site}", dados.linkSite || "(gere o site e cole o link aqui)");
 }
+
+// Modelo usado na tela do site gerado para enviar o link ao comércio.
+export const MODELO_ENVIAR_LINK = MODELOS_DE_MENSAGEM.find((m) => m.id === "link-site")!;
 
 // Link que abre o WhatsApp com o texto já escrito.
 // Com número: abre a conversa com o comércio. Sem número: o WhatsApp

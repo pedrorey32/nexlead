@@ -1,6 +1,7 @@
 // Página /painel/sites/[id]: pré-visualização de um site gerado.
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { primeiroNomeDoUsuario } from "@/lib/perfil";
 import { criarClienteServidor } from "@/lib/supabase/server";
 import { VisualizadorSite } from "./visualizador-site";
 
@@ -12,10 +13,32 @@ export default async function PaginaSite({ params }: { params: Promise<{ id: str
   // O RLS garante que só vem se o site for do usuário logado.
   const { data: site } = await supabase
     .from("sites")
-    .select("id, nome_comercio, origem, html, criado_em, lead_id")
+    // "*" (e não a lista de colunas) para continuar funcionando mesmo se o
+    // SQL 0006 (link público) ainda não tiver sido executado.
+    .select("*, leads(whatsapp, nome)")
     .eq("id", id)
     .maybeSingle();
   if (!site) notFound();
 
-  return <VisualizadorSite site={site} />;
+  // WhatsApp do comércio (para enviar o link direto para ele).
+  const relacao = site.leads as { whatsapp: string | null } | { whatsapp: string | null }[] | null;
+  const whatsapp = (Array.isArray(relacao) ? relacao[0]?.whatsapp : relacao?.whatsapp) ?? null;
+
+  const seuNome = await primeiroNomeDoUsuario(); // assina a mensagem com o link
+
+  return (
+    <VisualizadorSite
+      site={{
+        id: site.id,
+        nome_comercio: site.nome_comercio,
+        origem: site.origem,
+        html: site.html,
+        criado_em: site.criado_em,
+        lead_id: site.lead_id,
+        link_publico: site.link_publico ?? null,
+      }}
+      whatsappDoComercio={whatsapp}
+      seuNome={seuNome}
+    />
+  );
 }
