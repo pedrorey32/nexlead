@@ -12,17 +12,18 @@ import {
   MessageSquareText,
   Search,
   Users,
+  type LucideIcon,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-const ITENS = [
+// "emBreve: true" mostra o item desativado com a etiqueta "em breve".
+const ITENS: { href: string; texto: string; icone: LucideIcon; emBreve?: boolean }[] = [
   { href: "/painel", texto: "Início", icone: Home },
   { href: "/painel/buscar", texto: "Buscar leads", icone: Search },
-  // Itens das próximas fases (aparecem desativados com "em breve").
   { href: "/painel/leads", texto: "Meus leads", icone: Users },
   { href: "/painel/mensagens", texto: "Mensagens prontas", icone: MessageSquareText },
   { href: "/painel/guia", texto: "Como vender sites", icone: GraduationCap },
-  { href: "/painel/sites", texto: "Sites gerados", icone: Globe, emBreve: true },
+  { href: "/painel/sites", texto: "Sites gerados", icone: Globe },
   { href: "/painel/plano", texto: "Meu plano", icone: CreditCard },
 ];
 
@@ -38,7 +39,9 @@ export function MenuPainel({ orientacao }: { orientacao: "vertical" | "horizonta
       )}
     >
       {ITENS.map((item) => {
-        const ativo = caminho === item.href;
+        // "Início" só fica ativo na própria página; os outros também nas subpáginas.
+        const ativo =
+          item.href === "/painel" ? caminho === item.href : caminho.startsWith(item.href);
         const classes = cn(
           "flex shrink-0 items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
           ativo

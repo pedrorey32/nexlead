@@ -6,15 +6,17 @@ import {
   MapPin,
   MessageCircle,
   Phone,
-  Sparkles,
   Star,
 } from "lucide-react";
+import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card";
+import { BotaoGerarSite } from "@/components/sites/botao-gerar-site";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { Lead } from "@/lib/google-places";
 import { linkWhatsapp } from "@/lib/leads";
+import { salvarLeadDaBusca } from "../leads/actions";
 import { BotaoSalvarLead } from "./botao-salvar-lead";
 
 // "Lead quente": comércio bem avaliado e com bastante movimento.
@@ -118,11 +120,22 @@ export function CartaoLead({
       </CardContent>
 
       <CardFooter className="mt-auto flex flex-col gap-2 border-t pt-4">
-        {/* Botão principal da Fase 4 (ainda desativado) */}
+        {/* Gerar site: salva o lead (se ainda não estiver salvo) e cria o site */}
         <div className="grid w-full gap-2 sm:grid-cols-2">
-          <Button disabled title="Disponível em breve">
-            <Sparkles /> Gerar site <span className="text-xs opacity-80">(em breve)</span>
-          </Button>
+          <BotaoGerarSite
+            nomeComercio={lead.nome}
+            placeId={lead.id}
+            antesDeGerar={async () => {
+              if (salvo) return true;
+              const resposta = await salvarLeadDaBusca(lead);
+              if (!resposta.ok) {
+                toast.error(resposta.erro);
+                return false;
+              }
+              aoSalvar(lead.id);
+              return true;
+            }}
+          />
           <BotaoSalvarLead lead={lead} salvo={salvo} aoSalvar={aoSalvar} />
         </div>
         <div className="flex w-full flex-wrap gap-2 [&>*]:flex-1">

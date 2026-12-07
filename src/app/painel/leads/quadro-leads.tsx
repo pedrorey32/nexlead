@@ -36,9 +36,11 @@ import { NovoLead } from "./novo-lead";
 export function QuadroLeads({
   leadsIniciais,
   seuNome,
+  sitePorLead,
 }: {
   leadsIniciais: LeadSalvo[];
   seuNome: string; // primeiro nome do usuário, para as mensagens prontas
+  sitePorLead: Record<string, string>; // id do lead -> id do último site gerado
 }) {
   const [leads, setLeads] = useState(leadsIniciais);
   const [pesquisa, setPesquisa] = useState("");
@@ -257,6 +259,7 @@ export function QuadroLeads({
       <DetalhesLead
         lead={leadAberto}
         seuNome={seuNome}
+        siteId={leadAberto ? sitePorLead[leadAberto.id] : undefined}
         aoFechar={() => setIdAberto(null)}
         aoMudarStatus={mover}
         aoAtualizar={(atualizado) =>

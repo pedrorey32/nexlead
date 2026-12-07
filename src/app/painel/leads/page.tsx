@@ -18,6 +18,19 @@ export default async function PaginaLeads() {
     .limit(1000);
   const seuNome = await primeiroNomeDoUsuario(); // assina as mensagens prontas
 
+  // Site mais recente de cada lead (para mostrar "Ver site" nos detalhes).
+  // Se a tabela "sites" ainda não existir, simplesmente não mostra.
+  const { data: sites } = await supabase
+    .from("sites")
+    .select("id, lead_id")
+    .not("lead_id", "is", null)
+    .order("criado_em", { ascending: false })
+    .limit(1000);
+  const sitePorLead: Record<string, string> = {};
+  for (const site of sites ?? []) {
+    if (site.lead_id && !sitePorLead[site.lead_id]) sitePorLead[site.lead_id] = site.id;
+  }
+
   return (
     <main className="flex flex-col gap-6">
       {error ? (
@@ -28,7 +41,10 @@ export default async function PaginaLeads() {
           </p>
         </div>
       ) : (
-        <QuadroLeads leadsIniciais={(leads ?? []).map(normalizarLead)} seuNome={seuNome} />
+        <QuadroLeads
+          leadsIniciais={(leads ?? []).map(normalizarLead)} seuNome={seuNome}
+          sitePorLead={sitePorLead}
+        />
       )}
     </main>
   );

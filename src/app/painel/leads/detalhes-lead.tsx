@@ -7,6 +7,7 @@ import {
   CalendarClock,
   Clock,
   ExternalLink,
+  Globe,
   Loader2,
   MapPin,
   MessageCircle,
@@ -16,8 +17,10 @@ import {
   Star,
   Trash2,
 } from "lucide-react";
+import Link from "next/link";
 import { toast } from "sonner";
 import { ListaMensagens } from "@/components/mensagens/lista-mensagens";
+import { BotaoGerarSite } from "@/components/sites/botao-gerar-site";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -51,6 +54,7 @@ import { atualizarLead, excluirLead } from "./actions";
 export function DetalhesLead({
   lead,
   seuNome,
+  siteId,
   aoFechar,
   aoMudarStatus,
   aoAtualizar,
@@ -58,6 +62,7 @@ export function DetalhesLead({
 }: {
   lead: LeadSalvo | null;
   seuNome: string;
+  siteId?: string; // último site gerado para este lead
   aoFechar: () => void;
   aoMudarStatus: (id: string, status: StatusLead) => void;
   aoAtualizar: (lead: LeadSalvo) => void;
@@ -71,6 +76,7 @@ export function DetalhesLead({
           <ConteudoDetalhes
             key={lead.id}
             lead={lead}
+            siteId={siteId}
             seuNome={seuNome}
             aoMudarStatus={aoMudarStatus}
             aoAtualizar={aoAtualizar}
@@ -85,12 +91,14 @@ export function DetalhesLead({
 function ConteudoDetalhes({
   lead,
   seuNome,
+  siteId,
   aoMudarStatus,
   aoAtualizar,
   aoExcluir,
 }: {
   lead: LeadSalvo;
   seuNome: string;
+  siteId?: string;
   aoMudarStatus: (id: string, status: StatusLead) => void;
   aoAtualizar: (lead: LeadSalvo) => void;
   aoExcluir: (id: string) => void;
@@ -190,8 +198,26 @@ function ConteudoDetalhes({
           </div>
         </div>
 
+        {/* Site com IA: ver o último gerado e/ou gerar um novo */}
+        <div className="mt-4 grid gap-2 sm:grid-cols-2">
+          {siteId && (
+            <Button variant="secondary" asChild>
+              <Link href={`/painel/sites/${siteId}`}>
+                <Globe /> Ver site gerado
+              </Link>
+            </Button>
+          )}
+          <BotaoGerarSite
+            nomeComercio={lead.nome}
+            leadId={lead.id}
+            texto={siteId ? "Gerar outro site" : "Gerar site com IA"}
+            variant={siteId ? "outline" : "default"}
+            className={siteId ? "" : "sm:col-span-2"}
+          />
+        </div>
+
         {/* Ações de contato */}
-        <div className="mt-4 flex flex-wrap gap-2">
+        <div className="mt-3 flex flex-wrap gap-2">
           {whatsapp && (
             <Button size="sm" asChild className="bg-success text-success-foreground hover:bg-success/90">
               <a href={linkWhatsapp(whatsapp, lead.nome)} target="_blank" rel="noopener noreferrer">
