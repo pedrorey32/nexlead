@@ -8,6 +8,7 @@ import { Logo } from "@/components/marca/logo";
 import { MenuPainel } from "@/components/painel/menu-painel";
 import { TelaAssinatura } from "@/components/painel/tela-assinatura";
 import { temPlanoAtivo } from "@/config/planos";
+import { ehAdmin } from "@/lib/admin";
 import { criarClienteServidor } from "@/lib/supabase/server";
 
 export default async function LayoutPainel({ children }: { children: React.ReactNode }) {
@@ -26,9 +27,11 @@ export default async function LayoutPainel({ children }: { children: React.React
 
   const nome = perfil?.nome || user?.email || "Usuário";
   const inicial = nome.trim().charAt(0).toUpperCase();
+  const admin = ehAdmin(user); // mostra o item "Administração" no menu
 
   // Sem assinatura ativa: mostra os planos no lugar do painel.
-  if (!temPlanoAtivo(perfil?.plano)) {
+  // (o administrador sempre entra, para conseguir abrir a Administração)
+  if (!temPlanoAtivo(perfil?.plano) && !admin) {
     const primeiroNome = perfil?.nome ? perfil.nome.split(" ")[0] : "";
     return <TelaAssinatura primeiroNome={primeiroNome} />;
   }
@@ -42,7 +45,7 @@ export default async function LayoutPainel({ children }: { children: React.React
         </Link>
 
         <div className="mt-8 flex-1">
-          <MenuPainel orientacao="vertical" />
+          <MenuPainel orientacao="vertical" mostrarAdmin={admin} />
         </div>
 
         {/* Créditos */}
@@ -91,7 +94,7 @@ export default async function LayoutPainel({ children }: { children: React.React
           <BotaoSair />
         </div>
         <div className="mt-3">
-          <MenuPainel orientacao="horizontal" />
+          <MenuPainel orientacao="horizontal" mostrarAdmin={admin} />
         </div>
       </header>
 

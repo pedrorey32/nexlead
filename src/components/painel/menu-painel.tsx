@@ -12,13 +12,16 @@ import {
   Home,
   MessageSquareText,
   Search,
+  ShieldCheck,
   Users,
   type LucideIcon,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 // "emBreve: true" mostra o item desativado com a etiqueta "em breve".
-const ITENS: { href: string; texto: string; icone: LucideIcon; emBreve?: boolean }[] = [
+type ItemMenu = { href: string; texto: string; icone: LucideIcon; emBreve?: boolean };
+
+const ITENS: ItemMenu[] = [
   { href: "/painel", texto: "Início", icone: Home },
   { href: "/painel/buscar", texto: "Buscar clientes", icone: Search },
   { href: "/painel/leads", texto: "Meus clientes", icone: Users },
@@ -30,8 +33,18 @@ const ITENS: { href: string; texto: string; icone: LucideIcon; emBreve?: boolean
 ];
 
 // orientacao "vertical" = menu lateral (computador); "horizontal" = celular.
-export function MenuPainel({ orientacao }: { orientacao: "vertical" | "horizontal" }) {
+// Item extra que só aparece para o administrador.
+const ITEM_ADMIN: ItemMenu = { href: "/painel/admin", texto: "Administração", icone: ShieldCheck };
+
+export function MenuPainel({
+  orientacao,
+  mostrarAdmin = false,
+}: {
+  orientacao: "vertical" | "horizontal";
+  mostrarAdmin?: boolean; // decidido no servidor (ADMIN_EMAILS)
+}) {
   const caminho = usePathname();
+  const itens = mostrarAdmin ? [...ITENS, ITEM_ADMIN] : ITENS;
 
   return (
     <nav
@@ -40,7 +53,7 @@ export function MenuPainel({ orientacao }: { orientacao: "vertical" | "horizonta
         orientacao === "vertical" ? "flex-col" : "overflow-x-auto pb-1",
       )}
     >
-      {ITENS.map((item) => {
+      {itens.map((item) => {
         // "Início" só fica ativo na própria página; os outros também nas subpáginas.
         const ativo =
           item.href === "/painel" ? caminho === item.href : caminho.startsWith(item.href);
