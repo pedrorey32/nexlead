@@ -85,7 +85,7 @@ export default async function PaginaPainel() {
   const passos = [
     { titulo: "Criar conta e assinar", texto: "Tudo pronto para começar!", icone: UserPlus, feito: true },
     {
-      titulo: "Encontrar e salvar um lead",
+      titulo: "Encontrar e salvar um cliente",
       texto: "Busque comércios sem site e clique em Salvar.",
       icone: Search,
       feito: (totalLeads ?? 0) > 0,
@@ -99,7 +99,7 @@ export default async function PaginaPainel() {
     },
     {
       titulo: "Fechar seu primeiro cliente",
-      texto: "Chame no WhatsApp e mova o lead para \"Fechado\".",
+      texto: "Chame no WhatsApp e mova o cliente para \"Fechado\".",
       icone: MessageCircle,
       feito: (totalFechados ?? 0) > 0,
       link: "/painel/leads",
@@ -122,7 +122,7 @@ export default async function PaginaPainel() {
         </p>
         <Button asChild className="relative mt-5">
           <Link href="/painel/buscar">
-            <Search /> Buscar leads agora
+            <Search /> Buscar clientes agora
           </Link>
         </Button>
       </section>

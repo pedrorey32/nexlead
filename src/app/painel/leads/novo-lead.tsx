@@ -43,7 +43,7 @@ export function NovoLead({ aoCriar }: { aoCriar: (lead: LeadSalvo) => void }) {
       return;
     }
     if (resposta.dados) aoCriar(resposta.dados);
-    toast.success("Lead adicionado!");
+    toast.success("Cliente adicionado!");
     setAberto(false);
   }
 
@@ -51,12 +51,12 @@ export function NovoLead({ aoCriar }: { aoCriar: (lead: LeadSalvo) => void }) {
     <Dialog open={aberto} onOpenChange={setAberto}>
       <DialogTrigger asChild>
         <Button>
-          <Plus /> Adicionar lead
+          <Plus /> Adicionar cliente
         </Button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>Adicionar lead</DialogTitle>
+          <DialogTitle>Adicionar cliente</DialogTitle>
           <DialogDescription>
             Cadastre um comércio que você encontrou por fora do NexLead.
           </DialogDescription>

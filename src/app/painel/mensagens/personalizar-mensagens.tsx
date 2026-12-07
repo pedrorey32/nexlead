@@ -59,7 +59,7 @@ export function PersonalizarMensagens({ seuNomeInicial }: { seuNomeInicial: stri
         <Lightbulb className="mt-0.5 size-4 shrink-0 text-amber-400" />
         <p className="text-muted-foreground">
           <strong className="text-foreground">Dica:</strong> mande mensagem em horário comercial,
-          de preferência quando o comércio estiver mais tranquilo (veja os horários no lead).
+          de preferência quando o comércio estiver mais tranquilo (veja os horários nos detalhes do cliente).
           Envie uma mensagem por vez, sem textão, e nunca mande para o mesmo número várias vezes
           seguidas: o WhatsApp pode bloquear números que parecem spam.
         </p>

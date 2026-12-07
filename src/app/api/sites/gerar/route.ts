@@ -51,7 +51,7 @@ export async function POST(request: Request) {
   }
   const leadId = typeof corpo.leadId === "string" ? corpo.leadId.slice(0, 64) : "";
   const placeId = typeof corpo.placeId === "string" ? corpo.placeId.slice(0, 300) : "";
-  if (!leadId && !placeId) return erro("Escolha um lead para gerar o site.", 400);
+  if (!leadId && !placeId) return erro("Escolha um cliente para gerar o site.", 400);
 
   // 3) Assinatura ativa (conferida no servidor, nunca no navegador).
   const { data: perfil } = await supabase
@@ -74,7 +74,7 @@ export async function POST(request: Request) {
     ? consulta.eq("id", leadId)
     : consulta.eq("place_id", placeId)
   ).maybeSingle();
-  if (!linha) return erro("Lead não encontrado. Salve o lead antes de gerar o site.", 404);
+  if (!linha) return erro("Cliente não encontrado. Salve o cliente antes de gerar o site.", 404);
   const lead = normalizarLead(linha);
 
   // 5) Com IA: desconta 1 crédito ANTES de gerar.

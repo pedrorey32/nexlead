@@ -110,10 +110,10 @@ export function QuadroLeads({
     const url = URL.createObjectURL(arquivo);
     const link = document.createElement("a");
     link.href = url;
-    link.download = `leads-nexlead-${hojeIso()}.csv`;
+    link.download = `clientes-nexlead-${hojeIso()}.csv`;
     link.click();
     URL.revokeObjectURL(url);
-    toast.success(`${leadsFiltrados.length} leads exportados.`);
+    toast.success(`${leadsFiltrados.length} clientes exportados.`);
   }
 
   return (
@@ -121,7 +121,7 @@ export function QuadroLeads({
       {/* ---------- Título e ações ---------- */}
       <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div>
-          <h1 className="text-3xl font-extrabold tracking-tight">Meus leads</h1>
+          <h1 className="text-3xl font-extrabold tracking-tight">Meus clientes</h1>
           <p className="mt-1 text-muted-foreground">
             Acompanhe cada comércio até ele virar seu cliente.
           </p>
@@ -137,7 +137,7 @@ export function QuadroLeads({
       {/* ---------- Resumo ---------- */}
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         {[
-          { titulo: "Leads salvos", valor: resumo.total, icone: Users, cor: "text-primary bg-primary/15" },
+          { titulo: "Clientes salvos", valor: resumo.total, icone: Users, cor: "text-primary bg-primary/15" },
           {
             titulo: "Retornos pendentes",
             valor: resumo.retornos,
@@ -170,14 +170,14 @@ export function QuadroLeads({
           <span className="flex size-14 items-center justify-center rounded-2xl bg-primary/15 text-primary">
             <Users className="size-7" />
           </span>
-          <h2 className="mt-4 text-lg font-bold">Você ainda não salvou nenhum lead</h2>
+          <h2 className="mt-4 text-lg font-bold">Você ainda não salvou nenhum cliente</h2>
           <p className="mt-1 max-w-md text-sm text-muted-foreground">
             Busque comércios sem site e clique em <strong>Salvar</strong>, ou adicione à mão um
             comércio que você já conhece.
           </p>
           <Button asChild className="mt-5">
             <Link href="/painel/buscar">
-              <Search /> Buscar leads
+              <Search /> Buscar clientes
             </Link>
           </Button>
         </div>

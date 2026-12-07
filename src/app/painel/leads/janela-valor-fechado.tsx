@@ -86,7 +86,7 @@ function Conteudo({
         <DialogTitle className="text-xl">Parabéns! {lead.nome} virou cliente 🎉</DialogTitle>
         <DialogDescription>
           Quanto você cobrou por este site? O valor entra no seu total
-          &quot;Faturado&quot; em Meus leads.
+          &quot;Faturado&quot; em Meus clientes.
         </DialogDescription>
       </DialogHeader>
 

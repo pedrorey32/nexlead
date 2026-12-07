@@ -31,7 +31,7 @@ async function exigirAssinante() {
     .eq("id", user.id)
     .maybeSingle();
   if (!temPlanoAtivo(perfil?.plano)) {
-    return { erro: "Assine um plano para usar seus leads." } as const;
+    return { erro: "Assine um plano para usar seus clientes." } as const;
   }
   return { supabase, user } as const;
 }
@@ -62,7 +62,7 @@ export async function salvarLeadDaBusca(lead: Lead): Promise<Resposta> {
 
   const nome = texto(lead?.nome, 120);
   const placeId = texto(lead?.id, 300);
-  if (!nome || !placeId) return { ok: false, erro: "Dados do lead inválidos." };
+  if (!nome || !placeId) return { ok: false, erro: "Dados do cliente inválidos." };
 
   const { error } = await sessao.supabase.from("leads").insert({
     origem: "google",
@@ -85,7 +85,7 @@ export async function salvarLeadDaBusca(lead: Lead): Promise<Resposta> {
   // 23505 = já existe (o usuário já tinha salvo esse comércio). Tudo bem.
   if (error && error.code !== "23505") {
     console.error("[salvar lead]", error);
-    return { ok: false, erro: "Não foi possível salvar o lead." };
+    return { ok: false, erro: "Não foi possível salvar o cliente." };
   }
   atualizarTelas();
   return { ok: true };
@@ -122,7 +122,7 @@ export async function criarLeadManual(dados: {
 
   if (error) {
     console.error("[criar lead]", error);
-    return { ok: false, erro: "Não foi possível adicionar o lead." };
+    return { ok: false, erro: "Não foi possível adicionar o cliente." };
   }
   atualizarTelas();
   return { ok: true, dados: normalizarLead(data) };
@@ -205,7 +205,7 @@ export async function excluirLead(id: string): Promise<Resposta> {
   if ("erro" in sessao) return { ok: false, erro: sessao.erro! };
 
   const { error } = await sessao.supabase.from("leads").delete().eq("id", id);
-  if (error) return { ok: false, erro: "Não foi possível excluir o lead." };
+  if (error) return { ok: false, erro: "Não foi possível excluir o cliente." };
   atualizarTelas();
   return { ok: true };
 }

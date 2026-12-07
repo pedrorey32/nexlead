@@ -60,7 +60,7 @@ export function FormularioEntrar({
     <Card>
       <CardHeader>
         <CardTitle className="text-2xl font-extrabold tracking-tight">Entrar</CardTitle>
-        <CardDescription>Acesse sua conta para encontrar leads.</CardDescription>
+        <CardDescription>Acesse sua conta para encontrar clientes.</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
         <BotaoGoogle voltar={voltar} />

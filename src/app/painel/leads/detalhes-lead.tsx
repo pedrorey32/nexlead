@@ -156,7 +156,7 @@ function ConteudoDetalhes({
   }
 
   async function excluir() {
-    if (!window.confirm(`Excluir "${lead.nome}" dos seus leads? Isso não pode ser desfeito.`)) {
+    if (!window.confirm(`Excluir "${lead.nome}" dos seus clientes? Isso não pode ser desfeito.`)) {
       return;
     }
     setExcluindo(true);
@@ -167,7 +167,7 @@ function ConteudoDetalhes({
       return;
     }
     aoExcluir(lead.id);
-    toast.success("Lead excluído.");
+    toast.success("Cliente excluído.");
   }
 
   // Atalhos de data para o retorno.
@@ -377,7 +377,7 @@ function ConteudoDetalhes({
               <p className="text-xs text-muted-foreground">
                 {lead.status === "fechado"
                   ? "Este valor entra no seu total \"Faturado\"."
-                  : "Quanto você ofereceu. Entra no \"Faturado\" quando o lead for para Fechado."}
+                  : "Quanto você ofereceu. Entra no \"Faturado\" quando o cliente for para Fechado."}
               </p>
             </div>
 
@@ -424,7 +424,7 @@ function ConteudoDetalhes({
             <DialogDescription>
               {whatsapp
                 ? "\"Enviar no WhatsApp\" abre a conversa com este comércio com o texto já escrito."
-                : "Este lead não tem celular cadastrado: copie a mensagem ou escolha o contato no WhatsApp."}
+                : "Este cliente não tem celular cadastrado: copie a mensagem ou escolha o contato no WhatsApp."}
             </DialogDescription>
           </DialogHeader>
           <ListaMensagens

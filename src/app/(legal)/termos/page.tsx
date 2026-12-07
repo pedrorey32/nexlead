@@ -67,7 +67,7 @@ export default function PaginaTermos() {
             créditos mensais descrita no plano.
           </li>
           <li>
-            Cada plano tem um <strong>limite de créditos por mês</strong>. Uma busca de leads (uma
+            Cada plano tem um <strong>limite de créditos por mês</strong>. Uma busca de clientes (uma
             página com até 20 comércios) usa 1 crédito de busca, e cada site gerado com IA usa 1
             crédito de site. Os créditos são renovados a cada mês e{" "}
             <strong>não se acumulam</strong> para o mês seguinte.

@@ -6,7 +6,7 @@ import { primeiroNomeDoUsuario } from "@/lib/perfil";
 import { criarClienteServidor } from "@/lib/supabase/server";
 import { QuadroLeads } from "./quadro-leads";
 
-export const metadata: Metadata = { title: "Meus leads — NexLead" };
+export const metadata: Metadata = { title: "Meus clientes — NexLead" };
 
 export default async function PaginaLeads() {
   const supabase = await criarClienteServidor();
@@ -35,7 +35,7 @@ export default async function PaginaLeads() {
     <main className="flex flex-col gap-6">
       {error ? (
         <div className="rounded-2xl border border-destructive/40 bg-destructive/10 p-6 text-sm">
-          <p className="font-semibold text-destructive">Não foi possível carregar seus leads.</p>
+          <p className="font-semibold text-destructive">Não foi possível carregar seus clientes.</p>
           <p className="mt-1 text-muted-foreground">
             Confira se o SQL supabase/migrations/0004_leads.sql foi executado no Supabase.
           </p>

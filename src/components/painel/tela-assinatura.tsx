@@ -28,7 +28,7 @@ export function TelaAssinatura({ primeiroNome }: { primeiroNome: string }) {
             {primeiroNome ? `${primeiroNome}, falta só um passo` : "Falta só um passo"}
           </h1>
           <p className="mt-3 text-muted-foreground">
-            Sua conta foi criada. Escolha um plano para liberar a busca de leads e a
+            Sua conta foi criada. Escolha um plano para liberar a busca de clientes e a
             geração de sites com IA.
           </p>
         </div>

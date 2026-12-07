@@ -45,7 +45,7 @@ export const PLANOS: Plano[] = [
       "200 buscas por mês (até 4.000 comércios)",
       "30 sites gerados com IA por mês",
       "Telefone, WhatsApp, endereço e horários",
-      "Lista de leads com status e anotações",
+      "Lista de clientes com status e anotações",
       "Link de demonstração para o cliente",
       "Cancele quando quiser",
     ],

@@ -19,8 +19,8 @@ import { cn } from "@/lib/utils";
 // "emBreve: true" mostra o item desativado com a etiqueta "em breve".
 const ITENS: { href: string; texto: string; icone: LucideIcon; emBreve?: boolean }[] = [
   { href: "/painel", texto: "Início", icone: Home },
-  { href: "/painel/buscar", texto: "Buscar leads", icone: Search },
-  { href: "/painel/leads", texto: "Meus leads", icone: Users },
+  { href: "/painel/buscar", texto: "Buscar clientes", icone: Search },
+  { href: "/painel/leads", texto: "Meus clientes", icone: Users },
   { href: "/painel/mensagens", texto: "Mensagens prontas", icone: MessageSquareText },
   { href: "/painel/guia", texto: "Como vender sites", icone: GraduationCap },
   { href: "/painel/sites", texto: "Sites gerados", icone: Globe },

@@ -17,7 +17,7 @@ export async function POST(request: Request) {
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) return erro("Faça login para buscar leads.", 401);
+  if (!user) return erro("Faça login para buscar clientes.", 401);
 
   // 2) Lê e valida o que foi digitado.
   let corpo: { nicho?: unknown; cidade?: unknown; proximaPagina?: unknown };
@@ -51,7 +51,7 @@ export async function POST(request: Request) {
     .maybeSingle();
   if (!perfil) return erro("Seu perfil não foi encontrado.", 500);
   if (!temPlanoAtivo(perfil.plano)) {
-    return erro("Assine um plano para buscar leads.", 403);
+    return erro("Assine um plano para buscar clientes.", 403);
   }
   if (perfil.creditos_busca <= 0) {
     return erro("Seus créditos de busca acabaram.", 402);

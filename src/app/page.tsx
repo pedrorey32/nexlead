@@ -66,7 +66,7 @@ const NICHOS = [
 const BENEFICIOS = [
   {
     icone: Target,
-    titulo: "Só leads que precisam de você",
+    titulo: "Só clientes que precisam de você",
     texto: "Filtramos quem já tem site. Quem só tem Instagram ou iFood também aparece.",
   },
   {

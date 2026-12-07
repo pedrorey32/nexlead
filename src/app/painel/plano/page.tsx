@@ -112,7 +112,7 @@ export default async function PaginaPlano() {
 
           <div className="grid gap-4 md:grid-cols-2">
             <BarraCreditos
-              titulo="Buscas de leads"
+              titulo="Buscas de clientes"
               detalhe="1 crédito = 1 busca com até 20 comércios."
               restantes={perfil?.creditos_busca ?? 0}
               doPlano={plano?.creditosBuscaPorMes ?? 0}

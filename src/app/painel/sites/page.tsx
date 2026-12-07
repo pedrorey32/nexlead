@@ -41,13 +41,13 @@ export default async function PaginaSites() {
           </span>
           <h2 className="mt-4 text-lg font-bold">Você ainda não gerou nenhum site</h2>
           <p className="mt-1 max-w-md text-sm text-muted-foreground">
-            Abra um lead em <strong>Meus leads</strong> (ou na busca) e clique em{" "}
+            Abra um cliente em <strong>Meus clientes</strong> (ou na busca) e clique em{" "}
             <strong>Gerar site</strong>. Em instantes o site fica pronto para você mostrar ao
             comércio.
           </p>
           <Button asChild className="mt-5">
             <Link href="/painel/leads">
-              <Users /> Abrir Meus leads
+              <Users /> Abrir Meus clientes
             </Link>
           </Button>
         </div>

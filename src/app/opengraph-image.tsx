@@ -45,7 +45,7 @@ export default function ImagemDePrevia() {
             Encontre comércios sem site e&nbsp;<span style={{ color: azul }}>venda sites com IA</span>
           </div>
           <div style={{ fontSize: 30, color: "#94a3b8" }}>
-            Leads do Google Maps com telefone, WhatsApp e horários.
+            Comércios do Google Maps com telefone, WhatsApp e horários.
           </div>
         </div>
 

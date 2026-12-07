@@ -25,7 +25,7 @@ export function BotaoSalvarLead({
     return (
       <Button variant="secondary" asChild className="w-full">
         <Link href="/painel/leads">
-          <BookmarkCheck /> Salvo em Meus leads
+          <BookmarkCheck /> Salvo em Meus clientes
         </Link>
       </Button>
     );
@@ -40,13 +40,13 @@ export function BotaoSalvarLead({
       return;
     }
     aoSalvar(lead.id);
-    toast.success(`${lead.nome} salvo em Meus leads.`);
+    toast.success(`${lead.nome} salvo em Meus clientes.`);
   }
 
   return (
     <Button variant="outline" onClick={salvar} disabled={salvando} className="w-full">
       {salvando ? <Loader2 className="animate-spin" /> : <BookmarkPlus />}
-      Salvar lead
+      Salvar cliente
     </Button>
   );
 }

@@ -10,7 +10,7 @@ export default function PaginaGuia() {
       <div>
         <h1 className="text-3xl font-extrabold tracking-tight">Como vender sites</h1>
         <p className="mt-1 text-muted-foreground">
-          O caminho completo, do primeiro lead ao primeiro pagamento. Siga na ordem e marque cada
+          O caminho completo, da primeira busca ao primeiro pagamento. Siga na ordem e marque cada
           etapa quando terminar.
         </p>
       </div>

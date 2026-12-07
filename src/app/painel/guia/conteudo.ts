@@ -25,15 +25,15 @@ export const ETAPAS_DO_GUIA: EtapaGuia[] = [
   },
   {
     id: "leads",
-    titulo: "Encontre os leads certos",
+    titulo: "Encontre os clientes certos",
     resumo: "Nem todo comércio sem site é um bom cliente. Escolha os mais promissores.",
     passos: [
-      "Em \"Buscar leads\", pesquise o nicho + a cidade. O NexLead só mostra comércios sem site.",
-      "Dê prioridade aos marcados como \"Lead quente\": muitas avaliações e nota alta mostram que o negócio tem movimento e cuida da reputação.",
+      "Em \"Buscar clientes\", pesquise o nicho + a cidade. O NexLead só mostra comércios sem site.",
+      "Dê prioridade aos marcados como \"Cliente quente\": muitas avaliações e nota alta mostram que o negócio tem movimento e cuida da reputação.",
       "Use o filtro \"Só celular\" para ficar só com quem você pode chamar no WhatsApp.",
-      "Clique em \"Salvar\" nos que você vai abordar. Eles vão para \"Meus leads\", onde você acompanha cada conversa.",
+      "Clique em \"Salvar\" nos que você vai abordar. Eles vão para \"Meus clientes\", onde você acompanha cada conversa.",
     ],
-    atalho: { texto: "Buscar leads", href: "/painel/buscar" },
+    atalho: { texto: "Buscar clientes", href: "/painel/buscar" },
   },
   {
     id: "preparar",
@@ -45,7 +45,7 @@ export const ETAPAS_DO_GUIA: EtapaGuia[] = [
       "Confira os horários de funcionamento e planeje mandar mensagem num horário mais tranquilo (ex.: barbearia no meio da manhã, restaurante fora do almoço).",
       "Se possível, já tenha um modelo de site pronto para mostrar: mostrar algo pronto vende muito mais do que explicar.",
     ],
-    dica: "Anote o que descobriu nas \"Anotações\" do lead. Na hora da conversa você vai lembrar de tudo.",
+    dica: "Anote o que descobriu nas \"Anotações\" do cliente. Na hora da conversa você vai lembrar de tudo.",
   },
   {
     id: "contato",
@@ -54,7 +54,7 @@ export const ETAPAS_DO_GUIA: EtapaGuia[] = [
     passos: [
       "Use uma das mensagens de \"Primeiro contato\" (o nome do comércio já vem preenchido).",
       "Não mande textão nem áudio longo no primeiro contato. O objetivo é só conseguir uma resposta.",
-      "Depois de enviar, mova o lead para \"Contatado\" e marque uma data de retorno (ex.: \"Em 3 dias\").",
+      "Depois de enviar, mova o cliente para \"Contatado\" e marque uma data de retorno (ex.: \"Em 3 dias\").",
       "Faça poucos contatos por dia e com calma. Mandar a mesma mensagem para muita gente de uma vez faz o WhatsApp bloquear seu número.",
     ],
     atalho: { texto: "Ver mensagens prontas", href: "/painel/mensagens" },
@@ -67,9 +67,9 @@ export const ETAPAS_DO_GUIA: EtapaGuia[] = [
       "Sem resposta em 2 ou 3 dias? Mande o \"Lembrete gentil\".",
       "Ainda sem resposta depois de 1 semana? Mande a \"Última tentativa\" e mova para \"Perdido\". Dá para tentar de novo daqui a alguns meses.",
       "Respondeu com interesse? Mova para \"Negociando\" e mostre o modelo do site.",
-      "Todo dia, confira em \"Meus leads\" os cartões marcados com \"Retornar hoje\" ou \"Atrasado\".",
+      "Todo dia, confira em \"Meus clientes\" os cartões marcados com \"Retornar hoje\" ou \"Atrasado\".",
     ],
-    atalho: { texto: "Abrir Meus leads", href: "/painel/leads" },
+    atalho: { texto: "Abrir Meus clientes", href: "/painel/leads" },
   },
   {
     id: "preco",
@@ -91,7 +91,7 @@ export const ETAPAS_DO_GUIA: EtapaGuia[] = [
       "Mande a proposta por escrito (use a mensagem \"Enviar a proposta\"): o que está incluso, valor, forma de pagamento e prazo.",
       "Peça uma entrada antes de começar (ex.: 50% no Pix) e o restante na entrega.",
       "Peça ao cliente as fotos, a lista de serviços/preços e a logo (se tiver).",
-      "Ao fechar, mova o lead para \"Fechado\" e informe o valor: ele entra no seu \"Faturado\".",
+      "Ao fechar, mova o cliente para \"Fechado\" e informe o valor: ele entra no seu \"Faturado\".",
     ],
   },
   {
@@ -115,6 +115,6 @@ export const ETAPAS_DO_GUIA: EtapaGuia[] = [
       "Peça indicação de outros comerciantes (use a mensagem \"Entrega e pedido de indicação\").",
       "Guarde os sites entregues como portfólio: \"olha o site que fiz para a barbearia aqui do lado\" convence muito.",
     ],
-    atalho: { texto: "Buscar mais leads", href: "/painel/buscar" },
+    atalho: { texto: "Buscar mais clientes", href: "/painel/buscar" },
   },
 ];

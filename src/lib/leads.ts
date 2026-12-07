@@ -5,7 +5,7 @@ export const STATUS_DO_FUNIL = [
   { id: "novo", nome: "Novo", cor: "bg-sky-400", descricao: "Ainda não falou com ele" },
   { id: "contatado", nome: "Contatado", cor: "bg-primary", descricao: "Já mandou mensagem" },
   { id: "negociando", nome: "Negociando", cor: "bg-amber-400", descricao: "Está conversando" },
-  { id: "fechado", nome: "Fechado", cor: "bg-success", descricao: "Virou cliente 🎉" },
+  { id: "fechado", nome: "Fechado", cor: "bg-success", descricao: "Negócio fechado 🎉" },
   { id: "perdido", nome: "Perdido", cor: "bg-muted-foreground", descricao: "Não quis agora" },
 ] as const;
 

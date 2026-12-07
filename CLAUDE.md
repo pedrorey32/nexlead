@@ -28,7 +28,7 @@ O dono tem pouca experiência com programação. Sempre:
 
 1. **Código simples e comentado.** Prefira soluções diretas a abstrações. Comente em pt-BR o que cada parte faz.
 2. **Nunca expor chaves de API no frontend.** Chaves secretas (`GOOGLE_PLACES_API_KEY`, `ANTHROPIC_API_KEY`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `SUPABASE_SERVICE_ROLE_KEY`) só podem ser lidas em código de servidor (Route Handlers, Server Actions, Server Components). Nunca use prefixo `NEXT_PUBLIC_` em segredos. Arquivos que usam segredos devem importar `server-only`.
-3. **Tudo em pt-BR**: textos da interface, mensagens de erro, comentários e nomes de rotas visíveis ao usuário.
+3. **Tudo em pt-BR**: textos da interface, mensagens de erro, comentários e nomes de rotas visíveis ao usuário. **Na interface, nunca use a palavra "lead"**: o público é iniciante, então use "cliente(s)" (ex.: "Meus clientes", "Buscar clientes", "Cliente quente"). No código interno (variáveis, tabela `leads`, rota `/painel/leads`) o nome "lead" continua.
 4. **Créditos são verificados no servidor**, nunca confiando no navegador.
 5. Ative **RLS (Row Level Security)** em todas as tabelas do Supabase.
 6. Nunca commitar `.env.local`. Toda variável nova deve ser adicionada ao `.env.example` com comentário.

@@ -35,7 +35,7 @@ export default function PaginaPrivacidade() {
             guardamos o número do seu cartão.
           </li>
           <li>
-            <strong>Dados de uso:</strong> buscas realizadas, créditos usados, leads que você salvou,
+            <strong>Dados de uso:</strong> buscas realizadas, créditos usados, clientes que você salvou,
             anotações, etapas do funil, valores informados e sites gerados.
           </li>
           <li>
@@ -48,7 +48,7 @@ export default function PaginaPrivacidade() {
       <Secao titulo="3. Para que usamos e com qual base legal">
         <ul>
           <li>
-            <strong>Prestar o serviço</strong> (criar sua conta, fazer as buscas, salvar seus leads,
+            <strong>Prestar o serviço</strong> (criar sua conta, fazer as buscas, salvar seus clientes,
             gerar sites, controlar créditos): execução do contrato.
           </li>
           <li>
@@ -74,7 +74,7 @@ export default function PaginaPrivacidade() {
         <p>
           As informações dos comércios mostradas nas buscas (nome, telefone comercial, endereço,
           avaliações e horários) são informações públicas, obtidas pela API oficial do Google Maps.
-          Ao salvar um lead e entrar em contato com ele, <strong>você</strong> passa a ser
+          Ao salvar um comércio e entrar em contato com ele, <strong>você</strong> passa a ser
           responsável pelo uso que faz desses dados, devendo respeitar a LGPD e abordar o comércio
           de forma respeitosa.
         </p>
@@ -92,7 +92,7 @@ export default function PaginaPrivacidade() {
         <ul>
           <li>
             <strong>Supabase:</strong> banco de dados e sistema de login (onde ficam sua conta e
-            seus leads).
+            seus clientes salvos).
           </li>
           <li>
             <strong>Stripe:</strong> processamento dos pagamentos.
@@ -128,7 +128,7 @@ export default function PaginaPrivacidade() {
 
       <Secao titulo="7. Por quanto tempo guardamos">
         <ul>
-          <li>Os dados da conta e os seus leads ficam guardados enquanto a sua conta existir.</li>
+          <li>Os dados da conta e os seus clientes salvos ficam guardados enquanto a sua conta existir.</li>
           <li>
             Ao excluir a conta, apagamos os seus dados em até 30 dias, exceto o que a lei nos obriga
             a guardar (por exemplo, registros de acesso por 6 meses, pelo Marco Civil da Internet,
@@ -152,7 +152,7 @@ export default function PaginaPrivacidade() {
           <li>Confirmação de que tratamos seus dados e acesso a eles;</li>
           <li>Correção de dados incompletos ou errados (o nome você também altera em &quot;Meu plano&quot;);</li>
           <li>Anonimização, bloqueio ou eliminação de dados desnecessários;</li>
-          <li>Portabilidade dos seus dados (seus leads podem ser exportados em planilha no painel);</li>
+          <li>Portabilidade dos seus dados (seus clientes podem ser exportados em planilha no painel);</li>
           <li>Eliminação dos seus dados e exclusão da conta;</li>
           <li>Informação sobre com quem compartilhamos seus dados;</li>
           <li>Revogação do consentimento, quando ele for a base do tratamento.</li>
