@@ -2,6 +2,7 @@
 
 // Ações da página "Meu plano". Rodam NO SERVIDOR.
 import { revalidatePath } from "next/cache";
+import { traduzirErro } from "@/lib/supabase/erros";
 import { criarClienteServidor } from "@/lib/supabase/server";
 
 type Resposta = { ok: true } | { ok: false; erro: string };
@@ -26,5 +27,24 @@ export async function atualizarNome(nome: string): Promise<Resposta> {
 
   // Atualiza o nome que aparece no menu lateral e nas outras páginas.
   revalidatePath("/painel", "layout");
+  return { ok: true };
+}
+
+// Troca (ou cria) a senha de quem está logado.
+// Roda no servidor, com a sessão do próprio usuário (cookies do login).
+export async function trocarSenha(senha: string): Promise<Resposta> {
+  const nova = String(senha ?? "");
+  if (nova.length < 6 || nova.length > 72) {
+    return { ok: false, erro: "A senha precisa ter entre 6 e 72 caracteres." };
+  }
+
+  const supabase = await criarClienteServidor();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) return { ok: false, erro: "Faça login novamente." };
+
+  const { error } = await supabase.auth.updateUser({ password: nova });
+  if (error) return { ok: false, erro: traduzirErro(error.message) };
   return { ok: true };
 }

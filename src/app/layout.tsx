@@ -2,7 +2,7 @@
 // Aqui definimos fontes, idioma (pt-BR), título padrão e o "Toaster"
 // (componente que mostra notificações rápidas no canto da tela).
 import type { Metadata, Viewport } from "next";
-import { Geist_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import { FundoAnimado } from "@/components/efeitos/fundo-animado";
 import { Toaster } from "@/components/ui/sonner";
 import "./globals.css";
@@ -13,10 +13,6 @@ const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
 
 const DESCRICAO =
   "Encontre comércios locais sem site e gere um site com IA para oferecer a eles.";
@@ -58,7 +54,7 @@ export default function RootLayout({
     // "dark" = tema escuro em todo o site (cores em globals.css, bloco .dark).
     <html lang="pt-BR" className="dark">
       <body
-        className={`${jakarta.variable} ${geistMono.variable} font-sans antialiased`}
+        className={`${jakarta.variable} font-sans antialiased`}
       >
         {/* Gradiente que se mexe bem devagar atrás de todas as páginas */}
         <FundoAnimado />

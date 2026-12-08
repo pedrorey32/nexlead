@@ -1,15 +1,14 @@
 "use client";
 
 // Formulário para trocar (ou criar) a senha.
-// A troca é feita direto no Supabase Auth com a sessão do próprio usuário.
+// A troca é feita no servidor (actions.ts), com a sessão do próprio usuário.
 import { useRef, useState } from "react";
 import { KeyRound, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { criarClienteNavegador } from "@/lib/supabase/client";
-import { traduzirErro } from "@/lib/supabase/erros";
+import { trocarSenha } from "./actions";
 
 export function FormularioSenha() {
   const formulario = useRef<HTMLFormElement>(null);
@@ -32,11 +31,11 @@ export function FormularioSenha() {
     }
 
     setSalvando(true);
-    const { error } = await criarClienteNavegador().auth.updateUser({ password: senha });
+    const resposta = await trocarSenha(senha);
     setSalvando(false);
 
-    if (error) {
-      setErro(traduzirErro(error.message));
+    if (!resposta.ok) {
+      setErro(resposta.erro);
       return;
     }
     formulario.current?.reset();
