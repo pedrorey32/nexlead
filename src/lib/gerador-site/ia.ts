@@ -15,28 +15,6 @@ export function iaConfigurada() {
 // Erro com mensagem amigável (em pt-BR) para mostrar ao usuário.
 export class ErroGeracaoSite extends Error {}
 
-// Transforma um erro da API da Anthropic numa mensagem amigável.
-// (usado ao gerar e ao alterar sites)
-export function erroAmigavelDaIA(erro: unknown, mensagemPadrao: string) {
-  if (erro instanceof ErroGeracaoSite) return erro;
-  if (erro instanceof Anthropic.AuthenticationError) {
-    return new ErroGeracaoSite("A chave da Anthropic é inválida. Confira o ANTHROPIC_API_KEY.");
-  }
-  if (erro instanceof Anthropic.RateLimitError) {
-    return new ErroGeracaoSite("Muitos pedidos ao mesmo tempo. Espere um minuto e tente de novo.");
-  }
-  // Sem saldo: a Anthropic pode responder 402 ou 400 com "credit balance" na mensagem.
-  if (
-    erro instanceof Anthropic.APIError &&
-    (erro.status === 402 || /credit balance/i.test(erro.message))
-  ) {
-    return new ErroGeracaoSite(
-      "A conta da Anthropic está sem saldo. Adicione créditos no painel da Anthropic.",
-    );
-  }
-  return new ErroGeracaoSite(mensagemPadrao);
-}
-
 // Instruções fixas para a IA (iguais em toda geração).
 const INSTRUCOES = `Você é um web designer brasileiro especialista em sites para pequenos comércios locais.
 Crie um site de UMA página (landing page) bonito, moderno e profissional para o comércio descrito pelo usuário.
@@ -98,7 +76,20 @@ export async function gerarSiteComIA(dados: DadosComercio): Promise<string> {
     resposta = await stream.finalMessage();
   } catch (erro) {
     console.error("[gerar site com IA]", erro);
-    throw erroAmigavelDaIA(erro, "A IA não conseguiu criar o site agora. Tente de novo em instantes.");
+    if (erro instanceof Anthropic.AuthenticationError) {
+      throw new ErroGeracaoSite("A chave da Anthropic é inválida. Confira o ANTHROPIC_API_KEY.");
+    }
+    if (erro instanceof Anthropic.RateLimitError) {
+      throw new ErroGeracaoSite("Muitas gerações ao mesmo tempo. Espere um minuto e tente de novo.");
+    }
+    // Sem saldo: a Anthropic pode responder 402 ou 400 com "credit balance" na mensagem.
+    if (
+      erro instanceof Anthropic.APIError &&
+      (erro.status === 402 || /credit balance/i.test(erro.message))
+    ) {
+      throw new ErroGeracaoSite("A conta da Anthropic está sem saldo. Adicione créditos no painel da Anthropic.");
+    }
+    throw new ErroGeracaoSite("A IA não conseguiu criar o site agora. Tente de novo em instantes.");
   }
 
   if (resposta.stop_reason === "refusal") {
