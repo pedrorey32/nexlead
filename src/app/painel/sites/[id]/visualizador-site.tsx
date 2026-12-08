@@ -1,7 +1,7 @@
 "use client";
 
 // Mostra o site gerado dentro de uma "moldura" (computador ou celular),
-// com botões para baixar, ver em tela cheia e excluir.
+// com botões para editar, baixar, ver em tela cheia e excluir.
 //
 // Segurança: o site roda dentro de um <iframe sandbox> SEM "allow-same-origin".
 // Assim, mesmo que o HTML tenha algum código, ele não consegue acessar a
@@ -16,14 +16,17 @@ import {
   Maximize2,
   Minimize2,
   Monitor,
+  Pencil,
   Smartphone,
   Trash2,
+  Undo2,
 } from "lucide-react";
 import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { excluirSite } from "../actions";
+import { desfazerEdicao, excluirSite } from "../actions";
+import { EditorSite } from "./editor-site";
 import { LinkPublico } from "./link-publico";
 
 type Site = {
@@ -34,6 +37,7 @@ type Site = {
   criado_em: string;
   lead_id: string | null;
   link_publico: string | null;
+  tem_versao_anterior: boolean; // já foi editado (dá para desfazer)
 };
 
 // Permissões do iframe: roda scripts e abre links (WhatsApp, Maps) em nova aba,
@@ -64,6 +68,8 @@ export function VisualizadorSite({
   const [tela, setTela] = useState<"computador" | "celular">("computador");
   const [telaCheia, setTelaCheia] = useState(false);
   const [excluindo, setExcluindo] = useState(false);
+  const [editando, setEditando] = useState(false);
+  const [desfazendo, setDesfazendo] = useState(false);
 
   // Baixa o site como um arquivo .html (pronto para hospedar).
   function baixar() {
@@ -90,6 +96,25 @@ export function VisualizadorSite({
     }
     toast.success("Site excluído.");
     router.push("/painel/sites");
+  }
+
+  // Volta para a versão de antes da última edição.
+  async function desfazer() {
+    if (!window.confirm("Voltar o site para a versão de antes da última edição?")) return;
+    setDesfazendo(true);
+    const resposta = await desfazerEdicao(site.id);
+    setDesfazendo(false);
+    if (!resposta.ok) {
+      toast.error(resposta.erro);
+      return;
+    }
+    toast.success("Pronto! O site voltou para a versão anterior.");
+    router.refresh();
+  }
+
+  // Modo de edição: o editor ocupa o lugar da pré-visualização.
+  if (editando) {
+    return <EditorSite site={site} aoSair={() => setEditando(false)} />;
   }
 
   // Modo tela cheia: o site ocupa a janela inteira.
@@ -162,10 +187,19 @@ export function VisualizadorSite({
               </button>
             ))}
           </div>
+          <Button onClick={() => setEditando(true)}>
+            <Pencil /> Editar site
+          </Button>
+          {site.tem_versao_anterior && (
+            <Button variant="outline" onClick={desfazer} disabled={desfazendo}>
+              {desfazendo ? <Loader2 className="animate-spin" /> : <Undo2 />}
+              Desfazer última edição
+            </Button>
+          )}
           <Button variant="outline" onClick={() => setTelaCheia(true)}>
             <Maximize2 /> Tela cheia
           </Button>
-          <Button onClick={baixar}>
+          <Button variant="outline" onClick={baixar}>
             <Download /> Baixar site
           </Button>
           <Button

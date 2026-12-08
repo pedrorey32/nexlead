@@ -36,6 +36,7 @@ export default async function PaginaSite({ params }: { params: Promise<{ id: str
         criado_em: site.criado_em,
         lead_id: site.lead_id,
         link_publico: site.link_publico ?? null,
+        tem_versao_anterior: Boolean(site.html_anterior),
       }}
       whatsappDoComercio={whatsapp}
       seuNome={seuNome}
