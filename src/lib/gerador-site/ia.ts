@@ -82,7 +82,11 @@ export async function gerarSiteComIA(dados: DadosComercio): Promise<string> {
     if (erro instanceof Anthropic.RateLimitError) {
       throw new ErroGeracaoSite("Muitas gerações ao mesmo tempo. Espere um minuto e tente de novo.");
     }
-    if (erro instanceof Anthropic.APIError && erro.status === 402) {
+    // Sem saldo: a Anthropic pode responder 402 ou 400 com "credit balance" na mensagem.
+    if (
+      erro instanceof Anthropic.APIError &&
+      (erro.status === 402 || /credit balance/i.test(erro.message))
+    ) {
       throw new ErroGeracaoSite("A conta da Anthropic está sem saldo. Adicione créditos no painel da Anthropic.");
     }
     throw new ErroGeracaoSite("A IA não conseguiu criar o site agora. Tente de novo em instantes.");
