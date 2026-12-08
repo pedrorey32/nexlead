@@ -10,22 +10,22 @@ export const metadata: Metadata = { title: "Meus clientes — NexLead" };
 
 export default async function PaginaLeads() {
   const supabase = await criarClienteServidor();
-  // O RLS garante que só vêm os leads do usuário logado.
-  const { data: leads, error } = await supabase
-    .from("leads")
-    .select("*")
-    .order("atualizado_em", { ascending: false })
-    .limit(1000);
-  const seuNome = await primeiroNomeDoUsuario(); // assina as mensagens prontas
 
-  // Site mais recente de cada lead (para mostrar "Ver site" nos detalhes).
-  // Se a tabela "sites" ainda não existir, simplesmente não mostra.
-  const { data: sites } = await supabase
-    .from("sites")
-    .select("id, lead_id")
-    .not("lead_id", "is", null)
-    .order("criado_em", { ascending: false })
-    .limit(1000);
+  // As 3 buscas vão AO MESMO TEMPO (bem mais rápido do que uma depois da outra).
+  const [{ data: leads, error }, seuNome, { data: sites }] = await Promise.all([
+    // Os leads. O RLS garante que só vêm os do usuário logado.
+    supabase.from("leads").select("*").order("atualizado_em", { ascending: false }).limit(1000),
+    // Primeiro nome do usuário (assina as mensagens prontas).
+    primeiroNomeDoUsuario(),
+    // Site mais recente de cada lead (para mostrar "Ver site" nos detalhes).
+    // Se a tabela "sites" ainda não existir, simplesmente não mostra.
+    supabase
+      .from("sites")
+      .select("id, lead_id")
+      .not("lead_id", "is", null)
+      .order("criado_em", { ascending: false })
+      .limit(1000),
+  ]);
   const sitePorLead: Record<string, string> = {};
   for (const site of sites ?? []) {
     if (site.lead_id && !sitePorLead[site.lead_id]) sitePorLead[site.lead_id] = site.id;

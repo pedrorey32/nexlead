@@ -10,21 +10,20 @@ export const metadata: Metadata = { title: "Site gerado — NexLead" };
 export default async function PaginaSite({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const supabase = await criarClienteServidor();
-  // O RLS garante que só vem se o site for do usuário logado.
-  const { data: site } = await supabase
-    .from("sites")
-    // "*" (e não a lista de colunas) para continuar funcionando mesmo se o
-    // SQL 0006 (link público) ainda não tiver sido executado.
-    .select("*, leads(whatsapp, nome)")
-    .eq("id", id)
-    .maybeSingle();
+  // As 2 buscas vão AO MESMO TEMPO (mais rápido do que uma depois da outra):
+  // - o site (o RLS garante que só vem se for do usuário logado). "*" (e não a
+  //   lista de colunas) para continuar funcionando se algum SQL novo ainda não
+  //   tiver sido executado;
+  // - o primeiro nome do usuário (assina a mensagem com o link).
+  const [{ data: site }, seuNome] = await Promise.all([
+    supabase.from("sites").select("*, leads(whatsapp, nome)").eq("id", id).maybeSingle(),
+    primeiroNomeDoUsuario(),
+  ]);
   if (!site) notFound();
 
   // WhatsApp do comércio (para enviar o link direto para ele).
   const relacao = site.leads as { whatsapp: string | null } | { whatsapp: string | null }[] | null;
   const whatsapp = (Array.isArray(relacao) ? relacao[0]?.whatsapp : relacao?.whatsapp) ?? null;
-
-  const seuNome = await primeiroNomeDoUsuario(); // assina a mensagem com o link
 
   return (
     <VisualizadorSite
