@@ -24,6 +24,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { excluirSite } from "../actions";
+import { AlterarSite } from "./alterar-site";
 import { LinkPublico } from "./link-publico";
 
 type Site = {
@@ -34,6 +35,8 @@ type Site = {
   criado_em: string;
   lead_id: string | null;
   link_publico: string | null;
+  alteracoes_usadas: number;
+  tem_versao_anterior: boolean; // existe versão para o botão "Desfazer"
 };
 
 // Permissões do iframe: roda scripts e abre links (WhatsApp, Maps) em nova aba,
@@ -187,6 +190,13 @@ export function VisualizadorSite({
         codigoInicial={site.link_publico}
         whatsappDoComercio={whatsappDoComercio}
         seuNome={seuNome}
+      />
+
+      {/* ---------- Alterações com IA (textos, cores, fotos) ---------- */}
+      <AlterarSite
+        idSite={site.id}
+        alteracoesUsadas={site.alteracoes_usadas}
+        temVersaoAnterior={site.tem_versao_anterior}
       />
 
       {site.origem === "demonstracao" && (

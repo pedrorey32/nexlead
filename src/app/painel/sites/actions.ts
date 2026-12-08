@@ -57,6 +57,30 @@ export async function criarLinkPublico(id: string): Promise<Resposta<string>> {
   return { ok: true, dados: codigo };
 }
 
+// Desfaz a última alteração: volta para a versão anterior do site.
+// (troca a versão atual pela anterior, então dá para "refazer" clicando de novo)
+export async function desfazerAlteracao(id: string): Promise<Resposta> {
+  const supabase = await exigirLogin();
+  if (!supabase) return { ok: false, erro: "Faça login novamente." };
+  const idSite = String(id).slice(0, 64);
+
+  const { data: site } = await supabase
+    .from("sites")
+    .select("html, html_anterior")
+    .eq("id", idSite)
+    .maybeSingle();
+  if (!site?.html_anterior) return { ok: false, erro: "Não há alteração para desfazer." };
+
+  const { error } = await supabase
+    .from("sites")
+    .update({ html: site.html_anterior, html_anterior: site.html })
+    .eq("id", idSite);
+  if (error) return { ok: false, erro: "Não foi possível desfazer. Tente novamente." };
+
+  revalidatePath(`/painel/sites/${idSite}`);
+  return { ok: true };
+}
+
 // Desativa o link: quem tinha o link antigo não consegue mais abrir o site.
 export async function desativarLinkPublico(id: string): Promise<Resposta> {
   const supabase = await exigirLogin();

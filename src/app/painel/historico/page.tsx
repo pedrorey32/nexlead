@@ -3,7 +3,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { Globe, History, RotateCcw, Search, type LucideIcon } from "lucide-react";
+import { Globe, History, RotateCcw, Search, Wand2, type LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { criarClienteServidor, obterUsuarioLogado } from "@/lib/supabase/server";
 
@@ -18,7 +18,7 @@ const FUSO = "America/Sao_Paulo";
 
 type Registro = {
   id: number;
-  tipo: "busca" | "site" | "devolucao_site";
+  tipo: "busca" | "site" | "alteracao_site" | "devolucao_site";
   descricao: string | null;
   criado_em: string;
 };
@@ -37,8 +37,14 @@ const TIPOS: Record<Registro["tipo"], { texto: string; icone: LucideIcon; classe
     classes: "bg-violet-500/15 text-violet-400",
     valor: "−1 site",
   },
+  alteracao_site: {
+    texto: "Alteração no site com IA",
+    icone: Wand2,
+    classes: "bg-violet-500/15 text-violet-400",
+    valor: "−1 site",
+  },
   devolucao_site: {
-    texto: "Crédito devolvido (o site não foi gerado)",
+    texto: "Crédito devolvido (a IA não concluiu)",
     icone: RotateCcw,
     classes: "bg-success/15 text-success",
     valor: "+1 site",
