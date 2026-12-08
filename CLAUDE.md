@@ -18,7 +18,7 @@ O dono tem pouca experiência com programação. Sempre:
 
 - **Next.js 15** (App Router, TypeScript, pasta `src/`)
 - **Tailwind CSS v4** + **shadcn/ui** (componentes em `src/components/ui`)
-- **Supabase**: autenticação + banco Postgres (`@supabase/supabase-js`, `@supabase/ssr`)
+- **Supabase**: autenticação + banco Postgres (`@supabase/supabase-js`, `@supabase/ssr`). O projeto usa chaves JWT ES256, então o login pode ser conferido localmente: **middleware e páginas (Server Components) usam `getClaims()` / `obterUsuarioLogado()`** (`src/lib/supabase/server.ts`, sem ida ao Supabase); **Route Handlers e Server Actions que gastam crédito ou mudam dados sensíveis (e a Administração) usam `supabase.auth.getUser()`**. Nas páginas, faça as consultas independentes em paralelo (`Promise.all`).
 - **Stripe**: assinaturas e pagamento único (`stripe`)
 - **Anthropic SDK** (`@anthropic-ai/sdk`): geração de sites com Claude
 - **Google Places API (New)**: busca de comércios

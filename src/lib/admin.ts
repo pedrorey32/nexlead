@@ -4,11 +4,19 @@
 import "server-only";
 import type { User } from "@supabase/supabase-js";
 
-export function ehAdmin(user: User | null | undefined) {
-  if (!user?.email || !user.email_confirmed_at) return false;
+// Só confere se o e-mail está na lista. Usado para MOSTRAR o item no menu.
+export function emailEhAdmin(email: string | null | undefined) {
+  if (!email) return false;
   const lista = (process.env.ADMIN_EMAILS ?? "")
     .split(",")
-    .map((email) => email.trim().toLowerCase())
+    .map((item) => item.trim().toLowerCase())
     .filter(Boolean);
-  return lista.includes(user.email.toLowerCase());
+  return lista.includes(email.toLowerCase());
+}
+
+// Conferência completa (e-mail confirmado + na lista). Usada na página e nas
+// ações da Administração, com o usuário vindo de supabase.auth.getUser().
+export function ehAdmin(user: User | null | undefined) {
+  if (!user?.email_confirmed_at) return false;
+  return emailEhAdmin(user.email);
 }

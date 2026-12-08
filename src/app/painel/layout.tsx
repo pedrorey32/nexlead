@@ -8,15 +8,14 @@ import { Logo } from "@/components/marca/logo";
 import { MenuPainel } from "@/components/painel/menu-painel";
 import { TelaAssinatura } from "@/components/painel/tela-assinatura";
 import { temPlanoAtivo } from "@/config/planos";
-import { ehAdmin } from "@/lib/admin";
-import { criarClienteServidor } from "@/lib/supabase/server";
+import { emailEhAdmin } from "@/lib/admin";
+import { criarClienteServidor, obterUsuarioLogado } from "@/lib/supabase/server";
 
 export default async function LayoutPainel({ children }: { children: React.ReactNode }) {
   // Busca nome, plano e créditos.
+  // (o login é conferido rápido, sem ir até o Supabase; veja obterUsuarioLogado)
   const supabase = await criarClienteServidor();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await obterUsuarioLogado();
   const { data: perfil } = user
     ? await supabase
         .from("perfis")
@@ -27,7 +26,7 @@ export default async function LayoutPainel({ children }: { children: React.React
 
   const nome = perfil?.nome || user?.email || "Usuário";
   const inicial = nome.trim().charAt(0).toUpperCase();
-  const admin = ehAdmin(user); // mostra o item "Administração" no menu
+  const admin = emailEhAdmin(user?.email); // mostra o item "Administração" no menu
 
   // Sem assinatura ativa: mostra os planos no lugar do painel.
   // (o administrador sempre entra, para conseguir abrir a Administração)

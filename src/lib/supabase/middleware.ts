@@ -46,10 +46,11 @@ export async function atualizarSessao(request: NextRequest) {
     },
   });
 
-  // getUser() confere o login com o servidor do Supabase (seguro).
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  // getClaims() confere a assinatura digital do login aqui mesmo, sem ir até
+  // o Supabase (rápido e seguro, pois o projeto usa chaves ES256). Se o login
+  // estiver perto de vencer, ele também renova a sessão.
+  const { data } = await supabase.auth.getClaims();
+  const user = data?.claims?.sub ? data.claims : null;
 
   const caminho = request.nextUrl.pathname;
 

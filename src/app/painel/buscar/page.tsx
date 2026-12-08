@@ -2,16 +2,14 @@
 // Aqui (no servidor) só lemos o saldo de créditos; a busca em si
 // acontece no componente FormularioBusca, que chama /api/leads/buscar.
 import type { Metadata } from "next";
-import { criarClienteServidor } from "@/lib/supabase/server";
+import { criarClienteServidor, obterUsuarioLogado } from "@/lib/supabase/server";
 import { FormularioBusca } from "./formulario-busca";
 
 export const metadata: Metadata = { title: "Buscar clientes — NexLead" };
 
 export default async function PaginaBuscar() {
   const supabase = await criarClienteServidor();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await obterUsuarioLogado();
 
   const { data: perfil } = user
     ? await supabase

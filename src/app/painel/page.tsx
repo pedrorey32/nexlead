@@ -17,7 +17,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { NOMES_DOS_PLANOS, type IdPlano } from "@/config/planos";
-import { criarClienteServidor } from "@/lib/supabase/server";
+import { criarClienteServidor, obterUsuarioLogado } from "@/lib/supabase/server";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = { title: "Painel — NexLead" };
@@ -54,32 +54,25 @@ function CartaoNumero({
 
 export default async function PaginaPainel() {
   const supabase = await criarClienteServidor();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await obterUsuarioLogado();
 
   if (!user) redirect("/entrar");
 
-  // Busca o perfil (plano e créditos). O RLS garante que só vem o do próprio usuário.
-  const { data: perfil } = await supabase
-    .from("perfis")
-    .select("nome, plano, creditos_busca, creditos_site")
-    .eq("id", user.id)
-    .maybeSingle();
-
-  const nomeCompleto =
-    perfil?.nome ||
-    (user.user_metadata?.nome as string | undefined) ||
-    (user.user_metadata?.full_name as string | undefined) ||
-    user.email ||
-    "";
-  const primeiroNome = nomeCompleto.split(" ")[0];
-
-  // Quantos leads o usuário salvou e quantos já fechou (para o guia abaixo).
-  const [{ count: totalLeads }, { count: totalFechados }] = await Promise.all([
+  // Busca tudo AO MESMO TEMPO (mais rápido do que um depois do outro):
+  // - o perfil (plano e créditos). O RLS garante que só vem o do próprio usuário.
+  // - quantos leads o usuário salvou e quantos já fechou (para o guia abaixo).
+  const [{ data: perfil }, { count: totalLeads }, { count: totalFechados }] = await Promise.all([
+    supabase
+      .from("perfis")
+      .select("nome, plano, creditos_busca, creditos_site")
+      .eq("id", user.id)
+      .maybeSingle(),
     supabase.from("leads").select("id", { count: "exact", head: true }),
     supabase.from("leads").select("id", { count: "exact", head: true }).eq("status", "fechado"),
   ]);
+
+  const nomeCompleto = perfil?.nome || user.nomeDoCadastro || user.email || "";
+  const primeiroNome = nomeCompleto.split(" ")[0];
 
   // Guia de primeiros passos: cada passo fica "feito" sozinho.
   const passos = [

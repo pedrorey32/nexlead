@@ -6,7 +6,7 @@ import { CalendarClock, CreditCard, Globe, Mail, Search } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { NOMES_DOS_PLANOS, PLANOS, type IdPlano } from "@/config/planos";
-import { criarClienteServidor } from "@/lib/supabase/server";
+import { criarClienteServidor, obterUsuarioLogado } from "@/lib/supabase/server";
 import { FormularioNome } from "./formulario-nome";
 import { FormularioSenha } from "./formulario-senha";
 
@@ -50,9 +50,7 @@ function BarraCreditos({
 
 export default async function PaginaPlano() {
   const supabase = await criarClienteServidor();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await obterUsuarioLogado();
   if (!user) redirect("/entrar");
 
   const { data: perfil } = await supabase
@@ -65,7 +63,7 @@ export default async function PaginaPlano() {
   const plano = PLANOS.find((p) => p.id === idPlano);
 
   // Formas de entrar que esta conta usa (e-mail e senha, Google...).
-  const provedores = new Set((user.identities ?? []).map((identidade) => identidade.provider));
+  const provedores = new Set(user.provedores);
   const temSenha = provedores.has("email");
 
   const formatarData = (data: string | null | undefined) =>

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Globe, History, RotateCcw, Search, type LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { criarClienteServidor } from "@/lib/supabase/server";
+import { criarClienteServidor, obterUsuarioLogado } from "@/lib/supabase/server";
 
 export const metadata: Metadata = { title: "Histórico de uso — NexLead" };
 
@@ -87,9 +87,7 @@ function CartaoResumo({ titulo, valor, icone: Icone }: { titulo: string; valor: 
 
 export default async function PaginaHistorico() {
   const supabase = await criarClienteServidor();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await obterUsuarioLogado();
   if (!user) redirect("/entrar");
 
   // O RLS garante que só vêm os registros do próprio usuário.
