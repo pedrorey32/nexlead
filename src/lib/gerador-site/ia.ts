@@ -4,8 +4,9 @@ import "server-only";
 import Anthropic from "@anthropic-ai/sdk";
 import { infoDoNicho, type DadosComercio } from "./dados";
 
-// Modelo usado (pode trocar no .env.local em ANTHROPIC_MODEL).
-const MODELO = process.env.ANTHROPIC_MODEL || "claude-opus-5-5";
+// Modelo usado (pode trocar no .env.local em ANTHROPIC_MODEL). O Haiku 5.5 sai
+// ~R$ 0,10 por site; se a qualidade cair, use claude-sonnet-5-5 (~R$ 1).
+const MODELO = process.env.ANTHROPIC_MODEL || "claude-haiku-5-5";
 
 // A IA está disponível quando a chave foi configurada.
 export function iaConfigurada() {
