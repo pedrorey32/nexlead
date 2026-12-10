@@ -4,7 +4,8 @@
 // Cada busca traz 1 página (até 20 comércios) e gasta 1 crédito.
 // O botão "Carregar mais 20" busca a próxima página e gasta mais 1 crédito.
 // Filtros e ordenação acontecem só na tela (não gastam crédito).
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import {
   ArrowDownWideNarrow,
   Coins,
@@ -79,7 +80,18 @@ type Resultado = {
   proximaPagina: string | null; // null = não há mais resultados
 };
 
+// A última busca fica guardada na ABA do navegador (sessionStorage) para não
+// sumir quando o usuário troca de página — ele já pagou 1 crédito por ela.
+// Some sozinha ao fechar a aba e é apagada ao clicar em "Sair".
+const CHAVE_ULTIMA_BUSCA = "nexlead:ultima-busca";
+type BuscaGuardada = {
+  resultado: Resultado;
+  salvos: string[];
+  demonstracao: boolean;
+};
+
 export function FormularioBusca({ creditosIniciais }: { creditosIniciais: number }) {
+  const router = useRouter();
   const [nicho, setNicho] = useState("");
   const [cidade, setCidade] = useState("");
   const [creditos, setCreditos] = useState(creditosIniciais);
@@ -93,6 +105,37 @@ export function FormularioBusca({ creditosIniciais }: { creditosIniciais: number
   const [salvos, setSalvos] = useState<Set<string>>(new Set());
   // true = a busca devolveu dados fictícios (modo de demonstração, sem chave do Google).
   const [demonstracao, setDemonstracao] = useState(false);
+  // Evita gravar antes de ler a busca guardada (senão apagaria ela).
+  const jaLeuGuardada = useRef(false);
+
+  // Ao abrir a página: recupera a última busca desta aba (se houver).
+  useEffect(() => {
+    try {
+      const texto = sessionStorage.getItem(CHAVE_ULTIMA_BUSCA);
+      if (texto) {
+        const guardada = JSON.parse(texto) as BuscaGuardada;
+        setResultado(guardada.resultado);
+        setSalvos(new Set(guardada.salvos));
+        setDemonstracao(guardada.demonstracao);
+        setNicho(guardada.resultado.nicho);
+        setCidade(guardada.resultado.cidade);
+      }
+    } catch {
+      sessionStorage.removeItem(CHAVE_ULTIMA_BUSCA); // dado estragado: descarta
+    }
+    jaLeuGuardada.current = true;
+  }, []);
+
+  // Sempre que o resultado muda, guarda de novo na aba.
+  useEffect(() => {
+    if (!jaLeuGuardada.current || !resultado) return;
+    const guardada: BuscaGuardada = { resultado, salvos: [...salvos], demonstracao };
+    try {
+      sessionStorage.setItem(CHAVE_ULTIMA_BUSCA, JSON.stringify(guardada));
+    } catch {
+      // Navegador sem espaço ou bloqueado: só não guarda (a busca continua na tela).
+    }
+  }, [resultado, salvos, demonstracao]);
 
   // Chama a rota do servidor. Devolve os dados ou null (se deu erro).
   async function chamarBusca(nichoBusca: string, cidadeBusca: string, proximaPagina?: string) {
@@ -108,6 +151,8 @@ export function FormularioBusca({ creditosIniciais }: { creditosIniciais: number
         return null;
       }
       setCreditos(json.creditosRestantes);
+      // Atualiza o "Seus créditos" do menu lateral (vem do servidor).
+      if (!json.demonstracao) router.refresh();
       return json as {
         leads: Lead[];
         totalAnalisados: number;

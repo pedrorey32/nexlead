@@ -20,6 +20,10 @@ export function BotaoSair() {
       return;
     }
 
+    // Apaga o que ficou guardado nesta aba (ex.: a última busca de clientes),
+    // para a próxima pessoa que entrar neste navegador não ver.
+    sessionStorage.clear();
+
     // Recarregamento completo: garante que nenhuma tela logada fique na memória.
     window.location.assign("/entrar");
   }

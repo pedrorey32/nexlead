@@ -10,13 +10,23 @@ export const metadata: Metadata = { title: "Site gerado — NexLead" };
 export default async function PaginaSite({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const supabase = await criarClienteServidor();
-  // As 2 buscas vão AO MESMO TEMPO (mais rápido do que uma depois da outra):
-  // - o site (o RLS garante que só vem se for do usuário logado). "*" (e não a
-  //   lista de colunas) para continuar funcionando se algum SQL novo ainda não
-  //   tiver sido executado;
+  // As 3 buscas vão AO MESMO TEMPO (mais rápido do que uma depois da outra):
+  // - o site (o RLS garante que só vem se for do usuário logado), só com as
+  //   colunas usadas na tela;
+  // - se existe uma versão anterior (para o botão "Desfazer"). Só CONTA, sem
+  //   trazer o HTML antigo inteiro (pode ter centenas de KB);
   // - o primeiro nome do usuário (assina a mensagem com o link).
-  const [{ data: site }, seuNome] = await Promise.all([
-    supabase.from("sites").select("*, leads(whatsapp, nome)").eq("id", id).maybeSingle(),
+  const [{ data: site }, { count: versoesAnteriores }, seuNome] = await Promise.all([
+    supabase
+      .from("sites")
+      .select("id, nome_comercio, origem, html, criado_em, lead_id, link_publico, leads(whatsapp, nome)")
+      .eq("id", id)
+      .maybeSingle(),
+    supabase
+      .from("sites")
+      .select("id", { count: "exact", head: true })
+      .eq("id", id)
+      .not("html_anterior", "is", null),
     primeiroNomeDoUsuario(),
   ]);
   if (!site) notFound();
@@ -35,7 +45,7 @@ export default async function PaginaSite({ params }: { params: Promise<{ id: str
         criado_em: site.criado_em,
         lead_id: site.lead_id,
         link_publico: site.link_publico ?? null,
-        tem_versao_anterior: Boolean(site.html_anterior),
+        tem_versao_anterior: (versoesAnteriores ?? 0) > 0,
       }}
       whatsappDoComercio={whatsapp}
       seuNome={seuNome}

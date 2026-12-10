@@ -9,8 +9,8 @@
 
 update public.perfis
    set plano = 'mensal',
-       creditos_busca = 200,
-       creditos_site = 30
+       creditos_busca = 150,
+       creditos_site = 20
  where email = 'SEU-EMAIL-AQUI@exemplo.com';
 
 -- Para voltar a conta para "sem assinatura", rode:
