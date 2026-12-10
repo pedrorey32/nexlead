@@ -99,11 +99,12 @@ export const ETAPAS_DO_GUIA: EtapaGuia[] = [
     titulo: "Entregue o site",
     resumo: "Coloque o site no ar e mostre para o cliente como ele ajuda o negócio.",
     passos: [
-      "Coloque o site no ar com um endereço próprio. Um domínio \".com.br\" é registrado no Registro.br e custa cerca de R$ 40 por ano (o cliente pode pagar, em nome dele).",
+      "Coloque o site no ar com um endereço próprio: hospedagem grátis na Netlify + domínio \".com.br\" no Registro.br (cerca de R$ 40 por ano, pago pelo cliente, no nome dele). O passo a passo completo está no botão abaixo.",
       "Teste o site no celular: botão do WhatsApp, telefone, mapa e horários.",
       "Adicione o link do site no Perfil da Empresa do Google (Google Maps) e na bio do Instagram do cliente. Assim ele já começa a receber visitas.",
       "Combine com o cliente como ele vai pedir alterações no futuro (é aí que entra a manutenção mensal).",
     ],
+    atalho: { texto: "Como colocar o site no ar", href: "/painel/guia/publicar" },
   },
   {
     id: "indicacao",

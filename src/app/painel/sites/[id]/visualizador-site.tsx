@@ -12,6 +12,7 @@ import { useRouter } from "next/navigation";
 import {
   ArrowLeft,
   Download,
+  Rocket,
   Loader2,
   Maximize2,
   Minimize2,
@@ -80,7 +81,7 @@ export function VisualizadorSite({
     link.download = nomeDoArquivo(site.nome_comercio);
     link.click();
     URL.revokeObjectURL(url);
-    toast.success("Site baixado! Procure o arquivo na pasta Downloads.");
+    toast.success("Site baixado! Procure o arquivo na pasta Downloads. Para publicar, veja \"Como colocar no ar\".");
   }
 
   async function excluir() {
@@ -201,6 +202,12 @@ export function VisualizadorSite({
           </Button>
           <Button variant="outline" onClick={baixar}>
             <Download /> Baixar site
+          </Button>
+          {/* Tutorial: hospedar na Netlify + domínio no Registro.br */}
+          <Button variant="outline" asChild>
+            <Link href="/painel/guia/publicar">
+              <Rocket /> Como colocar no ar
+            </Link>
           </Button>
           <Button
             variant="ghost"
