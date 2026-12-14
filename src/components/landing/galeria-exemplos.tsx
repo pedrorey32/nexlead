@@ -4,14 +4,16 @@
 // Arquivos em public/exemplos/: NOME.html (site completo) e NOME.webp (miniatura ~20 KB).
 // Para trocar um exemplo: gere um site novo, salve como NOME.html e tire um print
 // de 1440x960 reduzido para 800 px de largura em .webp.
+// Cada exemplo usa um dos 4 estilos (esqueletos) que o assinante pode escolher,
+// com o nome igual ao de src/lib/gerador-site/estilos.ts.
 import Image from "next/image";
 import { ExternalLink } from "lucide-react";
 
 const EXEMPLOS = [
-  { arquivo: "barbearia", nome: "Barbearia Navalha de Ouro", nicho: "Barbearia" },
-  { arquivo: "salao", nome: "Studio Bella Flor", nicho: "Salão de beleza" },
-  { arquivo: "padaria", nome: "Padaria Trigo Dourado", nicho: "Padaria" },
-  { arquivo: "oficina", nome: "Auto Center Pista Livre", nicho: "Oficina mecânica" },
+  { arquivo: "barbearia", nome: "Barbearia Navalha de Ouro", nicho: "Barbearia", estilo: "Editorial" },
+  { arquivo: "salao", nome: "Studio Bella Flor", nicho: "Salão de beleza", estilo: "Bloco de cor" },
+  { arquivo: "padaria", nome: "Padaria Trigo Dourado", nicho: "Padaria", estilo: "Clássico" },
+  { arquivo: "oficina", nome: "Auto Center Pista Livre", nicho: "Oficina mecânica", estilo: "Imersivo" },
 ];
 
 export function GaleriaExemplos() {
@@ -44,7 +46,9 @@ export function GaleriaExemplos() {
             <div className="flex items-center justify-between gap-3 px-5 py-4">
               <div>
                 <p className="font-semibold">{exemplo.nome}</p>
-                <p className="text-sm text-muted-foreground">{exemplo.nicho}</p>
+                <p className="text-sm text-muted-foreground">
+                  {exemplo.nicho} · Estilo {exemplo.estilo}
+                </p>
               </div>
               <span className="flex items-center gap-1.5 text-sm font-medium text-primary">
                 Ver site <ExternalLink className="size-4" />

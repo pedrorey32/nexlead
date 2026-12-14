@@ -236,7 +236,8 @@ export default function PaginaInicial() {
             </h2>
             <p className="mt-3 text-muted-foreground">
               Estes sites foram criados pela IA do NexLead em poucos minutos, só com os dados do
-              Google. Clique para ver cada um funcionando.
+              Google. São 4 estilos de layout, e você escolhe um antes de gerar cada site. Clique
+              para ver cada um funcionando.
             </p>
           </Revelar>
           <Revelar atraso={150} className="mt-12">

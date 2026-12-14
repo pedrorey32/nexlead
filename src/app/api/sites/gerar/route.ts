@@ -1,5 +1,6 @@
 // Rota POST /api/sites/gerar
-// Recebe { leadId } ou { placeId } (de um lead já salvo), confere login,
+// Recebe { leadId } ou { placeId } (de um lead já salvo) e o { estilo } escolhido
+// (id de um esqueleto em src/lib/gerador-site/esqueletos.ts), confere login,
 // assinatura e créditos, gera o site e guarda na tabela "sites".
 // - Com ANTHROPIC_API_KEY: gera com IA e usa 1 crédito de site.
 //   O crédito é descontado ANTES de gerar (assim ninguém gera vários sites
@@ -9,6 +10,7 @@
 import { NextResponse } from "next/server";
 import { temPlanoAtivo } from "@/config/planos";
 import { dadosDoLead } from "@/lib/gerador-site/dados";
+import { ESQUELETOS } from "@/lib/gerador-site/esqueletos";
 import { ErroGeracaoSite, gerarSiteComIA, iaConfigurada } from "@/lib/gerador-site/ia";
 import { gerarSiteDemonstracao } from "@/lib/gerador-site/modelo-demonstracao";
 import { normalizarLead } from "@/lib/leads";
@@ -46,7 +48,7 @@ export async function POST(request: Request) {
   if (!user) return erro("Faça login para gerar sites.", 401);
 
   // 2) Qual lead? (pelo id do lead salvo ou pelo id do Google)
-  let corpo: { leadId?: unknown; placeId?: unknown };
+  let corpo: { leadId?: unknown; placeId?: unknown; estilo?: unknown };
   try {
     corpo = await request.json();
   } catch {
@@ -55,6 +57,8 @@ export async function POST(request: Request) {
   const leadId = typeof corpo.leadId === "string" ? corpo.leadId.slice(0, 64) : "";
   const placeId = typeof corpo.placeId === "string" ? corpo.placeId.slice(0, 300) : "";
   if (!leadId && !placeId) return erro("Escolha um cliente para gerar o site.", 400);
+  // Estilo escolhido: só vale se for um dos esqueletos existentes (senão, sorteia).
+  const estilo = ESQUELETOS.some((e) => e.id === corpo.estilo) ? (corpo.estilo as string) : undefined;
 
   // 3) Assinatura ativa (conferida no servidor, nunca no navegador).
   const { data: perfil } = await supabase
@@ -98,7 +102,7 @@ export async function POST(request: Request) {
   // 6) Gera o site e guarda no banco.
   try {
     const html = comIA
-      ? await gerarSiteComIA(dadosDoLead(lead))
+      ? await gerarSiteComIA(dadosDoLead(lead), estilo)
       : gerarSiteDemonstracao(dadosDoLead(lead));
 
     const { data: site, error: erroSalvar } = await supabase
