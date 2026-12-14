@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Barbearia Navalha de Ouro | Vila Mariana, São Paulo</title>
+<meta name="description" content="Barbearia Navalha de Ouro na Vila Mariana, São Paulo. Corte masculino, barba e sobrancelha. Agende pelo WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f0f10;
+  --surface:#17171a;
+  --surface-2:#121215;
+  --line:rgba(255,255,255,.08);
+  --text:#f3efe7;
+  --muted:#a8a49c;
+  --accent:#c8a165;
+  --accent-soft:rgba(200,161,101,.14);
+  --wa:#25d366;
+  --r:16px;
+  --font-title:'Oswald', 'Arial Narrow', sans-serif;
+  --font-text:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --sp-1:8px; --sp-2:16px; --sp-3:24px; --sp-4:32px; --sp-6:48px; --sp-8:64px;
+  --shadow:0 20px 60px -20px rgba(0,0,0,.6);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-text);font-size:1rem;line-height:1.65;-webkit-font-smoothing:antialiased}
+img,svg{display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:var(--font-title);font-weight:600;margin:0;line-height:1.1}
+p{margin:0}
+ul{margin:0;padding:0;list-style:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+.container{width:100%;max-width:1140px;margin:0 auto;padding:0 24px}
+
+/* Cabeçalho */
+.site-header{position:fixed;top:0;left:0;right:0;z-index:50;height:76px;border-bottom:1px solid transparent;transition:background .2s ease,border-color .2s ease}
+.site-header.scrolled{background:rgba(15,15,16,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom-color:var(--line)}
+.header-inner{height:100%;display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3)}
+.brand{display:inline-flex;align-items:center;gap:12px}
+.monogram{width:40px;height:40px;border-radius:var(--r);border:1px solid rgba(200,161,101,.5);background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-family:var(--font-title);font-weight:600;font-size:1rem;letter-spacing:.06em;flex-shrink:0}
+.brand-name{font-family:var(--font-title);font-weight:600;font-size:1.1rem;letter-spacing:.02em;white-space:nowrap}
+.nav{margin:0 auto;display:flex;gap:var(--sp-4)}
+.nav a{font-size:.9375rem;color:var(--muted);transition:color .2s ease}
+.nav a:hover{color:var(--text)}
+.menu-btn{display:none;width:44px;height:44px;border:0;border-radius:var(--r);background:transparent;color:var(--text);cursor:pointer;place-items:center}
+.menu-btn .i-close{display:none}
+.menu-btn.is-open .i-menu{display:none}
+.menu-btn.is-open .i-close{display:block}
+
+/* Botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 28px;border-radius:var(--r);font-family:var(--font-text);font-weight:600;font-size:1rem;border:1px solid transparent;cursor:pointer;white-space:nowrap;transition:transform .2s ease,background-color .2s ease,color .2s ease,border-color .2s ease,box-shadow .2s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--accent);color:#0f0f10;box-shadow:0 12px 30px -14px rgba(200,161,101,.6)}
+.btn-primary:hover{background:#d6b07a}
+.btn-ghost{background:transparent;color:var(--text);border-color:rgba(255,255,255,.16)}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+.btn-dark{background:#0f0f10;color:var(--text)}
+.btn-dark:hover{background:#1c1c20}
+.btn-sm{height:44px;padding:0 20px;font-size:.9375rem}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;padding:168px 0 112px}
+.hero-bg{position:absolute;inset:0;pointer-events:none}
+.hero-bg .shape{position:absolute;border-radius:50%;background:var(--accent);filter:blur(90px)}
+.hero-bg .s1{width:520px;height:520px;top:-140px;right:-120px;opacity:.16}
+.hero-bg .s2{width:380px;height:380px;bottom:-160px;left:-140px;opacity:.08}
+.hero-bg .grid{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:24px 24px;-webkit-mask-image:linear-gradient(to bottom,#000 30%,transparent 85%);mask-image:linear-gradient(to bottom,#000 30%,transparent 85%)}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.25fr .75fr;gap:var(--sp-8);align-items:center}
+.eyebrow{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:var(--sp-3)}
+h1{font-size:clamp(2.4rem,6vw,4.5rem);letter-spacing:-.02em;line-height:1.05;font-weight:600}
+h1 .accent{color:var(--accent)}
+.lead{margin-top:var(--sp-3);font-size:clamp(1rem,1.5vw,1.125rem);line-height:1.7;color:var(--muted);max-width:52ch}
+.hero-actions{margin-top:var(--sp-4);display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+.hero-meta{margin-top:var(--sp-6);display:flex;flex-wrap:wrap;gap:var(--sp-3) var(--sp-4);font-size:.9375rem;color:var(--muted)}
+.hero-meta li{display:flex;align-items:center;gap:10px}
+.hero-meta svg{width:20px;height:20px;color:var(--accent);flex-shrink:0}
+.hero-meta strong{color:var(--text);font-weight:600}
+.hero-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:var(--sp-4);box-shadow:var(--shadow)}
+.card-top{display:flex;align-items:center;gap:var(--sp-2)}
+.card-top .monogram{width:64px;height:64px;font-size:1.5rem}
+.card-name{font-family:var(--font-title);font-weight:600;font-size:1.375rem;line-height:1.2}
+.card-sub{font-size:.875rem;color:var(--muted)}
+.card-divider{height:1px;background:var(--line);margin:var(--sp-3) 0}
+.info-list{display:flex;flex-direction:column;gap:var(--sp-3)}
+.info-row{display:flex;gap:var(--sp-2);align-items:flex-start}
+.info-row .ic{width:40px;height:40px;border-radius:12px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;flex-shrink:0}
+.info-row .ic svg{width:20px;height:20px}
+.info-row small{display:block;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.info-row span.v{font-size:.9375rem;color:var(--text)}
+
+/* Seções */
+.section{padding:112px 0}
+.section-alt{background:var(--surface-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.section-head{max-width:640px;margin-bottom:var(--sp-6)}
+h2{font-size:clamp(2rem,4vw,3rem);letter-spacing:-.01em;line-height:1.1}
+.section-head p{margin-top:var(--sp-2);color:var(--muted);font-size:1.0625rem;max-width:56ch}
+
+/* Serviços */
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--sp-3)}
+.card{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:var(--sp-4);transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.card:hover{transform:translateY(-4px);border-color:rgba(200,161,101,.35);box-shadow:0 20px 60px -30px rgba(0,0,0,.7)}
+.card .num{position:absolute;top:var(--sp-4);right:var(--sp-4);font-family:var(--font-title);font-size:.875rem;color:var(--muted);letter-spacing:.08em}
+.icon-box{width:52px;height:52px;border-radius:var(--r);background:var(--accent-soft);border:1px solid rgba(200,161,101,.25);color:var(--accent);display:grid;place-items:center;margin-bottom:var(--sp-3)}
+.card h3{font-size:1.5rem;letter-spacing:.01em;margin-bottom:var(--sp-1)}
+.card p{color:var(--muted);font-size:.9375rem;max-width:40ch}
+
+/* Diferenciais */
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp-4)}
+.feature{padding-top:var(--sp-4);border-top:1px solid rgba(200,161,101,.35)}
+.feature .icon-box{margin-bottom:var(--sp-3)}
+.feature h3{font-size:1.375rem;margin-bottom:var(--sp-1)}
+.feature p{color:var(--muted);font-size:.9375rem}
+
+/* Avaliação */
+.rating{display:grid;grid-template-columns:auto 1fr;gap:var(--sp-6);align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:var(--sp-6)}
+.rating-score{font-family:var(--font-title);font-weight:600;font-size:clamp(4.5rem,10vw,7rem);line-height:.9;color:var(--accent);letter-spacing:-.02em}
+.stars{position:relative;display:inline-flex;gap:6px;margin-bottom:var(--sp-3)}
+.stars svg{width:28px;height:28px;fill:none;stroke:var(--accent);stroke-width:1.5}
+.stars-fill{position:absolute;left:0;top:0;height:100%;overflow:hidden;display:flex;gap:6px}
+.stars-fill svg{fill:var(--accent)}
+.rating-text{color:var(--muted);font-size:1.0625rem;max-width:44ch}
+.rating-text strong{color:var(--text);font-weight:600}
+.link-arrow{margin-top:var(--sp-3);display:inline-flex;align-items:center;gap:10px;color:var(--accent);font-weight:600;transition:gap .2s ease}
+.link-arrow svg{width:18px;height:18px}
+.link-arrow:hover{gap:14px}
+
+/* Horários */
+.hours-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:var(--sp-8);align-items:start}
+.hours-grid p.note{margin-top:var(--sp-3);color:var(--muted);max-width:36ch}
+.badge{margin-top:var(--sp-4);display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border-radius:var(--r);border:1px solid var(--line);background:var(--surface);font-weight:600;font-size:.9375rem}
+.badge::before{content:"";width:8px;height:8px;border-radius:50%;background:#7c7c84}
+.badge.is-open::before{background:#6fcf97;box-shadow:0 0 0 4px rgba(111,207,151,.18)}
+.hours-table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.hours-table th,.hours-table td{padding:18px 24px;border-bottom:1px solid var(--line);text-align:left;font-size:.9375rem}
+.hours-table tr:last-child th,.hours-table tr:last-child td{border-bottom:0}
+.hours-table th{font-weight:500;color:var(--text)}
+.hours-table td{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+.hours-table tr.hoje th,.hours-table tr.hoje td{background:var(--accent-soft)}
+.hours-table tr.hoje th{color:var(--accent)}
+.hours-table tr.hoje td{color:var(--text)}
+.tag{margin-left:12px;display:inline-block;font-size:.6875rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600;padding:4px 8px;border-radius:8px;background:var(--accent);color:#0f0f10;vertical-align:middle}
+
+/* Localização */
+.loc-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:var(--sp-8);align-items:center}
+.loc-grid p.addr{margin-top:var(--sp-3);font-size:1.125rem;line-height:1.6}
+.loc-grid p.addr-sub{color:var(--muted);margin-top:var(--sp-1)}
+.loc-grid .btn{margin-top:var(--sp-4)}
+.map{width:100%;height:380px;border:0;border-radius:var(--r);display:block;border:1px solid var(--line)}
+
+/* CTA */
+.cta{background:var(--accent);color:#0f0f10;padding:96px 0}
+.cta-inner{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-4);flex-wrap:wrap}
+.cta .eyebrow{color:rgba(15,15,16,.72)}
+.cta h2{max-width:20ch;color:#0f0f10}
+.cta .btn-dark{height:56px;padding:0 32px}
+
+/* Rodapé */
+.footer{padding:80px 0 0;border-top:1px solid var(--line);background:var(--bg)}
+.footer-inner{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:var(--sp-4);align-items:start;padding-bottom:var(--sp-6)}
+.footer p,.footer a.lnk{color:var(--muted);font-size:.9375rem}
+.footer a.lnk{transition:color .2s ease}
+.footer a.lnk:hover{color:var(--accent)}
+.footer .social{display:inline-flex;align-items:center;gap:10px;color:var(--text);font-weight:600;font-size:.9375rem;transition:color .2s ease}
+.footer .social:hover{color:var(--accent)}
+.footer .social svg{width:20px;height:20px}
+.footer .brand-name{font-size:1.25rem}
+.copy{border-top:1px solid var(--line);padding:var(--sp-3) 0 var(--sp-4);font-size:.875rem;color:var(--muted)}
+
+/* WhatsApp flutuante */
+.wa-float{position:fixed;right:24px;bottom:24px;z-index:60;width:56px;height:56px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;box-shadow:0 14px 34px -12px rgba(37,211,102,.6);transition:transform .2s ease}
+.wa-float:hover{transform:translateY(-3px)}
+.wa-float svg{width:26px;height:26px}
+
+/* Animação de entrada */
+.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.in{opacity:1;transform:none}
+
+/* Responsivo */
+@media (max-width:960px){
+  .hero-grid,.hours-grid,.loc-grid{grid-template-columns:1fr;gap:var(--sp-6)}
+  .features{grid-template-columns:1fr;gap:var(--sp-6)}
+  .footer-inner{grid-template-columns:1fr;gap:var(--sp-4)}
+}
+@media (max-width:720px){
+  .section{padding:72px 0}
+  .hero{padding:132px 0 80px}
+  .header-cta{display:none}
+  .menu-btn{display:grid}
+  .nav{display:none;position:absolute;top:76px;left:0;right:0;flex-direction:column;gap:0;margin:0;padding:var(--sp-2) 24px var(--sp-3);background:rgba(15,15,16,.97);border-bottom:1px solid var(--line)}
+  .nav.open{display:flex}
+  .nav a{padding:14px 0;border-bottom:1px solid var(--line);font-size:1rem;color:var(--text)}
+  .nav a:last-child{border-bottom:0}
+  .cards{grid-template-columns:1fr}
+  .rating{grid-template-columns:1fr;gap:var(--sp-3);padding:var(--sp-4)}
+  .hours-table th,.hours-table td{padding:16px 18px}
+  .map{height:320px}
+  .cta{padding:72px 0}
+  .btn{width:100%}
+  .hero-actions .btn{width:auto;flex:1 1 auto}
+  .loc-grid .btn{width:100%}
+  .wa-float{right:18px;bottom:18px}
+}
+@media (max-width:420px){
+  .hero-actions .btn{width:100%}
+  .tag{margin-left:8px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+  .js .reveal{opacity:1;transform:none}
+  .btn:hover,.card:hover,.wa-float:hover{transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header" id="topo">
+  <div class="container header-inner">
+    <a href="#topo" class="brand" aria-label="Barbearia Navalha de Ouro, início">
+      <span class="monogram" aria-hidden="true">NO</span>
+      <span class="brand-name">Navalha de Ouro</span>
+    </a>
+    <nav class="nav" id="menu" aria-label="Principal">
+      <a href="#servicos">Serviços</a>
+      <a href="#diferenciais">Diferenciais</a>
+      <a href="#avaliacao">Avaliações</a>
+      <a href="#horarios">Horários</a>
+      <a href="#localizacao">Localização</a>
+    </nav>
+    <a class="btn btn-primary btn-sm header-cta" href="https://wa.me/?text=Ol%C3%A1%2C%20vi%20o%20site%20de%20voc%C3%AAs%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg>
+      Agendar
+    </a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
+      <svg class="i-menu" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
+      <svg class="i-close" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-bg" aria-hidden="true">
+      <span class="shape s1"></span>
+      <span class="shape s2"></span>
+      <span class="grid"></span>
+    </div>
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Barbearia na Vila Mariana</p>
+        <h1>Corte alinhado e barba no ponto, <span class="accent">sem perder tempo.</span></h1>
+        <p class="lead">Cortes masculinos, barba e sobrancelha na Vila Mariana. Fale com a gente pelo WhatsApp e escolha o horário que melhor encaixa na sua rotina.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://wa.me/?text=Ol%C3%A1%2C%20vi%20o%20site%20de%20voc%C3%AAs%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg>
+            Agendar pelo WhatsApp
+          </a>
+          <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Rua%20das%20Palmeiras%2C%20120%20-%20Vila%20Mariana%2C%20S%C3%A3o%20Paulo%20-%20SP" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+            Como chegar
+          </a>
+        </div>
+        <ul class="hero-meta">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>
+            <span><strong>4,8</strong> no Google, com 126 avaliações</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            <span id="statusHero">Confira os horários abaixo</span>
+          </li>
+        </ul>
+      </div>
+
+      <aside class="hero-card" aria-label="Resumo da barbearia">
+        <div class="card-top">
+          <span class="monogram" aria-hidden="true">NO</span>
+          <div>
+            <p class="card-name">Navalha de Ouro</p>
+            <p class="card-sub">Barbearia · Vila Mariana</p>
+          </div>
+        </div>
+        <div class="card-divider"></div>
+        <ul class="info-list">
+          <li class="info-row">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg></span>
+            <div><small>Endereço</small><span class="v">Rua das Palmeiras, 120<br>Vila Mariana, São Paulo - SP</span></div>
+          </li>
+          <li class="info-row">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg></span>
+            <div><small>Telefone</small><span class="v">(11) 0000-0000</span></div>
+          </li>
+          <li class="info-row">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></svg></span>
+            <div><small>Atendimento</small><span class="v">Terça a sábado</span></div>
+          </li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section" id="servicos">
+    <div class="container">
+      <header class="section-head reveal">
+        <p class="eyebrow">Serviços</p>
+        <h2>Do corte à barba, tudo em um só lugar.</h2>
+        <p>Cada serviço é feito com calma, do jeito que você costuma usar no dia a dia.</p>
+      </header>
+      <div class="cards">
+        <article class="card reveal">
+          <span class="num">01</span>
+          <div class="icon-box"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/></svg></div>
+          <h3>Corte masculino</h3>
+          <p>Do clássico ao moderno, com acabamento limpo e o formato que combina com o seu rosto.</p>
+        </article>
+        <article class="card reveal">
+          <span class="num">02</span>
+          <div class="icon-box"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/></svg></div>
+          <h3>Barba</h3>
+          <p>Modelagem, toalha quente e acabamento na navalha para um contorno limpo e firme.</p>
+        </article>
+        <article class="card reveal">
+          <span class="num">03</span>
+          <div class="icon-box"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/></svg></div>
+          <h3>Corte + barba</h3>
+          <p>O combo completo para sair renovado, da nuca ao contorno da barba.</p>
+        </article>
+        <article class="card reveal">
+          <span class="num">04</span>
+          <div class="icon-box"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div>
+          <h3>Sobrancelha</h3>
+          <p>Acabamento rápido e natural, sem perder a expressão do rosto.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="diferenciais">
+    <div class="container">
+      <header class="section-head reveal">
+        <p class="eyebrow">Diferenciais</p>
+        <h2>Uma visita sem complicação.</h2>
+        <p>Do primeiro contato à saída da cadeira, a ideia é deixar tudo simples para você.</p>
+      </header>
+      <div class="features">
+        <article class="feature reveal">
+          <div class="icon-box"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></svg></div>
+          <h3>Agendamento simples</h3>
+          <p>Escolha o dia e o horário pelo WhatsApp, sem precisar ligar.</p>
+        </article>
+        <article class="feature reveal">
+          <div class="icon-box"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <h3>Na Vila Mariana</h3>
+          <p>Fica na Rua das Palmeiras, 120, em um ponto fácil de achar no bairro.</p>
+        </article>
+        <article class="feature reveal">
+          <div class="icon-box"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></div>
+          <h3>Cuidado em cada etapa</h3>
+          <p>Da lavagem ao acabamento, cada detalhe recebe a atenção que o seu corte merece.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="avaliacao">
+    <div class="container">
+      <div class="rating reveal">
+        <div class="rating-score" aria-label="Nota 4,8">4,8</div>
+        <div>
+          <div class="stars" role="img" aria-label="4,8 de 5 estrelas">
+            <div class="stars-base" style="display:flex;gap:6px">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>
+            </div>
+            <div class="stars-fill" style="width:calc(4*34px + 0.8*28px)" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>
+            </div>
+          </div>
+          <p class="rating-text">Nota média de <strong>4,8</strong> com base em <strong>126 avaliações</strong> no Google.</p>
+          <a class="link-arrow" href="https://www.google.com/maps/search/?api=1&amp;query=Rua%20das%20Palmeiras%2C%20120%20-%20Vila%20Mariana%2C%20S%C3%A3o%20Paulo%20-%20SP" target="_blank" rel="noopener">
+            Ver no Google Maps
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="horarios">
+    <div class="container hours-grid">
+      <div class="reveal">
+        <p class="eyebrow">Horários</p>
+        <h2>Quando você pode passar aqui.</h2>
+        <p class="note">Confira os dias e horários de atendimento. A barbearia não abre às segundas e aos domingos.</p>
+        <span class="badge" id="badge">Verificando horário</span>
+      </div>
+      <div class="reveal">
+        <table class="hours-table">
+          <caption class="sr-only">Horários de atendimento da Barbearia Navalha de Ouro</caption>
+          <tbody>
+            <tr data-dia="1"><th scope="row">Segunda-feira</th><td>Fechado</td></tr>
+            <tr data-dia="2"><th scope="row">Terça-feira</th><td>09:00 – 19:00</td></tr>
+            <tr data-dia="3"><th scope="row">Quarta-feira</th><td>09:00 – 19:00</td></tr>
+            <tr data-dia="4"><th scope="row">Quinta-feira</th><td>09:00 – 19:00</td></tr>
+            <tr data-dia="5"><th scope="row">Sexta-feira</th><td>09:00 – 20:00</td></tr>
+            <tr data-dia="6"><th scope="row">Sábado</th><td>08:00 – 17:00</td></tr>
+            <tr data-dia="0"><th scope="row">Domingo</th><td>Fechado</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="localizacao">
+    <div class="container loc-grid">
+      <div class="reveal">
+        <p class="eyebrow">Localização</p>
+        <h2>Encontre a barbearia na Vila Mariana.</h2>
+        <p class="addr">Rua das Palmeiras, 120<br>Vila Mariana, São Paulo - SP</p>
+        <p class="addr-sub">Use o mapa ao lado ou abra a rota no Google Maps.</p>
+        <a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&amp;query=Rua%20das%20Palmeiras%2C%20120%20-%20Vila%20Mariana%2C%20S%C3%A3o%20Paulo%20-%20SP" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+          Como chegar
+        </a>
+      </div>
+      <div class="reveal">
+        <iframe class="map" src="https://maps.google.com/maps?q=Rua%20das%20Palmeiras%2C%20120%20-%20Vila%20Mariana%2C%20S%C3%A3o%20Paulo%20-%20SP&amp;output=embed" loading="lazy" title="Mapa" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="container cta-inner reveal">
+      <div>
+        <p class="eyebrow">Agendamento</p>
+        <h2>Escolha o horário e saia com o visual que você quer.</h2>
+      </div>
+      <a class="btn btn-dark" href="https://wa.me/?text=Ol%C3%A1%2C%20vi%20o%20site%20de%20voc%C3%AAs%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg>
+        Chamar no WhatsApp
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div>
+      <a href="#topo" class="brand" aria-label="Voltar ao topo">
+        <span class="monogram" aria-hidden="true">NO</span>
+        <span class="brand-name">Navalha de Ouro</span>
+      </a>
+      <p style="margin-top:16px">Barbearia na Vila Mariana, São Paulo.</p>
+    </div>
+    <div>
+      <p>Rua das Palmeiras, 120<br>Vila Mariana, São Paulo - SP</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <a class="lnk" href="tel:+551100000000">(11) 0000-0000</a>
+      <a class="social" href="https://instagram.com/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/></svg>
+        Instagram
+      </a>
+    </div>
+  </div>
+  <div class="container copy">
+    <p>© <span id="ano">2025</span> Barbearia Navalha de Ouro</p>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/?text=Ol%C3%A1%2C%20vi%20o%20site%20de%20voc%C3%AAs%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg>
+</a>
+
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+
+  var ano = document.getElementById('ano');
+  if (ano) ano.textContent = new Date().getFullYear();
+
+  var nomesDia = ['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
+  var horas = {0:null,1:null,2:['09:00','19:00'],3:['09:00','19:00'],4:['09:00','19:00'],5:['09:00','20:00'],6:['08:00','17:00']};
+  var mapaDias = {Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};
+  var minutos = function(s){ var a = s.split(':'); return parseInt(a[0],10)*60 + parseInt(a[1],10); };
+
+  var hoje = new Date().getDay();
+  var agora = null;
+  try {
+    var p = new Intl.DateTimeFormat('en-US', {timeZone:'America/Sao_Paulo', weekday:'short', hour:'2-digit', minute:'2-digit', hourCycle:'h23'}).formatToParts(new Date());
+    var g = function(t){ var x = p.find(function(q){ return q.type === t; }); return x ? x.value : ''; };
+    hoje = mapaDias[g('weekday')];
+    agora = parseInt(g('hour'),10)*60 + parseInt(g('minute'),10);
+  } catch (e) {
+    var d = new Date();
+    agora = d.getHours()*60 + d.getMinutes();
+  }
+
+  var h = horas[hoje];
+  var aberto = !!h && agora >= minutos(h[0]) && agora < minutos(h[1]);
+  var texto;
+  if (aberto) {
+    texto = 'Aberto agora · fecha às ' + h[1];
+  } else if (h && agora < minutos(h[0])) {
+    texto = 'Fechado agora · abre hoje às ' + h[0];
+  } else {
+    texto = 'Fechado agora';
+    for (var k = 1; k <= 7; k++) {
+      var n = (hoje + k) % 7;
+      if (horas[n]) {
+        texto += ' · abre ' + (k === 1 ? 'amanhã' : nomesDia[n]) + ' às ' + horas[n][0];
+        break;
+      }
+    }
+  }
+
+  var hero = document.getElementById('statusHero');
+  if (hero) hero.textContent = texto;
+
+  var badge = document.getElementById('badge');
+  if (badge) {
+    badge.textContent = aberto ? 'Aberto agora' : 'Fechado agora';
+    badge.classList.toggle('is-open', aberto);
+  }
+
+  document.querySelectorAll('tr[data-dia]').forEach(function(tr){
+    if (parseInt(tr.getAttribute('data-dia'),10) === hoje) {
+      tr.classList.add('hoje');
+      var tag = document.createElement('span');
+      tag.className = 'tag';
+      tag.textContent = 'Hoje';
+      tr.querySelector('th').appendChild(tag);
+    }
+  });
+
+  var header = document.querySelector('.site-header');
+  var onScroll = function(){ header.classList.toggle('scrolled', window.scrollY > 10); };
+  onScroll();
+  window.addEventListener('scroll', onScroll, {passive:true});
+
+  var btn = document.getElementById('menuBtn');
+  var nav = document.getElementById('menu');
+  btn.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    btn.classList.toggle('is-open', open);
+    btn.setAttribute('aria-expanded', String(open));
+    btn.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+  });
+  nav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      nav.classList.remove('open');
+      btn.classList.remove('is-open');
+      btn.setAttribute('aria-expanded', 'false');
+      btn.setAttribute('aria-label', 'Abrir menu');
+    });
+  });
+
+  var els = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    }, {threshold: 0.12});
+    els.forEach(function(el){ io.observe(el); });
+  } else {
+    els.forEach(function(el){ el.classList.add('in'); });
+  }
+})();
+</script>
+<div style="position:fixed;left:16px;bottom:16px;z-index:2147483647;font:500 12px/1.2 system-ui,-apple-system,sans-serif;background:rgba(17,17,20,.82);color:#fff;padding:8px 12px;border-radius:999px;pointer-events:none">Exemplo criado com o NexLead · dados fictícios</div>
+</body>
+</html>

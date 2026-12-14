@@ -1,5 +1,5 @@
 // Página inicial (rota "/"): página de vendas do NexLead.
-// Seções: topo, como funciona, nichos, benefícios, preços, dúvidas e chamada final.
+// Seções: topo, como funciona, exemplos de sites, nichos, benefícios, preços, dúvidas e chamada final.
 // Os preços vêm de src/config/planos.ts.
 import Link from "next/link";
 import {
@@ -22,6 +22,7 @@ import { Holofote } from "@/components/efeitos/holofote";
 import { Revelar } from "@/components/efeitos/revelar";
 import { Logo } from "@/components/marca/logo";
 import { CalculadoraGanhos } from "@/components/landing/calculadora-ganhos";
+import { GaleriaExemplos } from "@/components/landing/galeria-exemplos";
 import { PreviaProduto } from "@/components/landing/previa-produto";
 import { CartaoPlano } from "@/components/planos/cartao-plano";
 import { PLANOS } from "@/config/planos";
@@ -136,6 +137,7 @@ export default function PaginaInicial() {
           </Link>
           <nav className="hidden gap-6 text-sm font-medium text-muted-foreground md:flex">
             <a href="#como-funciona" className="hover:text-foreground">Como funciona</a>
+            <a href="#exemplos" className="hover:text-foreground">Exemplos</a>
             <a href="#precos" className="hover:text-foreground">Preços</a>
             <a href="#duvidas" className="hover:text-foreground">Dúvidas</a>
           </nav>
@@ -223,6 +225,26 @@ export default function PaginaInicial() {
               ))}
             </ol>
           </div>
+        </section>
+
+        {/* ---------- Exemplos de sites gerados ---------- */}
+        <section id="exemplos" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-20 sm:px-6">
+          <Revelar className="mx-auto max-w-2xl text-center">
+            <p className="font-semibold text-primary">Exemplos reais</p>
+            <h2 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">
+              Sites que você vai entregar
+            </h2>
+            <p className="mt-3 text-muted-foreground">
+              Estes sites foram criados pela IA do NexLead em poucos minutos, só com os dados do
+              Google. Clique para ver cada um funcionando.
+            </p>
+          </Revelar>
+          <Revelar atraso={150} className="mt-12">
+            <GaleriaExemplos />
+          </Revelar>
+          <p className="mt-6 text-center text-xs text-muted-foreground">
+            Comércios e dados fictícios, criados para demonstração.
+          </p>
         </section>
 
         {/* ---------- Nichos ---------- */}

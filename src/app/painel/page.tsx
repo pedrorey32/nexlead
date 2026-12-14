@@ -60,8 +60,9 @@ export default async function PaginaPainel() {
 
   // Busca tudo AO MESMO TEMPO (mais rápido do que um depois do outro):
   // - o perfil (plano e créditos). O RLS garante que só vem o do próprio usuário.
-  // - quantos leads o usuário salvou e quantos já fechou (para o guia abaixo).
-  const [{ data: perfil }, { count: totalLeads }, { count: totalFechados }] = await Promise.all([
+  // - quantos leads o usuário salvou, quantos já fechou e quantos sites gerou (para o guia abaixo).
+  const [{ data: perfil }, { count: totalLeads }, { count: totalFechados }, { count: totalSites }] =
+    await Promise.all([
     supabase
       .from("perfis")
       .select("nome, plano, creditos_busca, creditos_site")
@@ -69,6 +70,7 @@ export default async function PaginaPainel() {
       .maybeSingle(),
     supabase.from("leads").select("id", { count: "exact", head: true }),
     supabase.from("leads").select("id", { count: "exact", head: true }).eq("status", "fechado"),
+    supabase.from("sites").select("id", { count: "exact", head: true }),
   ]);
 
   const nomeCompleto = perfil?.nome || user.nomeDoCadastro || user.email || "";
@@ -86,9 +88,10 @@ export default async function PaginaPainel() {
     },
     {
       titulo: "Gerar um site com IA",
-      texto: "Crie um site para o comércio escolhido. (em breve)",
+      texto: "Em Meus clientes, abra o comércio e clique em \"Gerar site com IA\".",
       icone: Sparkles,
-      feito: false,
+      feito: (totalSites ?? 0) > 0,
+      link: "/painel/leads",
     },
     {
       titulo: "Fechar seu primeiro cliente",

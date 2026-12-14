@@ -10,6 +10,6 @@ export async function middleware(request: NextRequest) {
 export const config = {
   // Roda em todas as rotas, menos arquivos estáticos e imagens.
   matcher: [
-    "/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)",
+    "/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|html)$).*)",
   ],
 };
