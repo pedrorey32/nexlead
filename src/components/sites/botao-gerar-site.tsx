@@ -114,7 +114,7 @@ export function BotaoGerarSite({
             </span>
             <DialogTitle className="text-xl">Criando o site de {nomeComercio}</DialogTitle>
             <DialogDescription>
-              Isso pode levar até 2 minutos. Não feche esta página.
+              Isso pode levar até 3 minutos. Não feche esta página.
             </DialogDescription>
           </DialogHeader>
           <ul className="flex flex-col gap-2 text-sm">

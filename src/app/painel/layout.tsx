@@ -4,6 +4,7 @@
 import Link from "next/link";
 import { Coins } from "lucide-react";
 import { BotaoSair } from "@/components/auth/botao-sair";
+import { PlanetaTerra } from "@/components/efeitos/planeta-terra";
 import { Logo } from "@/components/marca/logo";
 import { MenuPainel } from "@/components/painel/menu-painel";
 import { TelaAssinatura } from "@/components/painel/tela-assinatura";
@@ -96,6 +97,18 @@ export default async function LayoutPainel({ children }: { children: React.React
           <MenuPainel orientacao="horizontal" mostrarAdmin={admin} />
         </div>
       </header>
+
+      {/* ---------- Planeta Terra girando no FUNDO do painel ----------
+          Fica no canto inferior direito, grande e com parte "saindo" da tela
+          (translate 18%), atrás de tudo (-z-10). Um pouco transparente (opacity-70)
+          para não atrapalhar a leitura. Não recebe cliques
+          (pointer-events-none). Para mudar: w-[...] = tamanho, opacity-[...] = força. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed right-0 bottom-0 -z-10 w-[min(130vw,58rem)] translate-x-[18%] translate-y-[18%] opacity-70"
+      >
+        <PlanetaTerra />
+      </div>
 
       {/* ---------- Conteúdo da página ---------- */}
       <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 lg:px-10 lg:py-10">
