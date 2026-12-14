@@ -16,8 +16,15 @@ export default function PaginaTermos() {
     <DocumentoLegal titulo="Termos de Uso">
       <Secao titulo="1. Aceitação">
         <p>
-          Estes Termos de Uso regulam o uso do {EMPRESA.nomeFantasia}, oferecido por{" "}
-          <strong>{EMPRESA.razaoSocial}</strong>, inscrita sob o nº {EMPRESA.documento}. Ao criar
+          Estes Termos de Uso regulam o uso do {EMPRESA.nomeFantasia}
+          {/* Razão social e CNPJ só aparecem quando preenchidos em src/config/empresa.ts */}
+          {EMPRESA.razaoSocial && (
+            <>
+              , oferecido por <strong>{EMPRESA.razaoSocial}</strong>
+              {EMPRESA.documento && <>, inscrita sob o nº {EMPRESA.documento}</>}
+            </>
+          )}
+          . Ao criar
           uma conta ou usar o {EMPRESA.nomeFantasia}, você confirma que leu e concorda com estes
           Termos e com a nossa <Link href="/privacidade" className="text-primary hover:underline">Política de Privacidade</Link>.
           Se não concordar, não use o serviço.

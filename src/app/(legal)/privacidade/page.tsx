@@ -15,8 +15,15 @@ export default function PaginaPrivacidade() {
     <DocumentoLegal titulo="Política de Privacidade">
       <Secao titulo="1. Quem cuida dos seus dados">
         <p>
-          Esta Política explica como o {EMPRESA.nomeFantasia}, oferecido por{" "}
-          <strong>{EMPRESA.razaoSocial}</strong> (nº {EMPRESA.documento}), coleta, usa, compartilha
+          Esta Política explica como o {EMPRESA.nomeFantasia}
+          {/* Razão social e CNPJ só aparecem quando preenchidos em src/config/empresa.ts */}
+          {EMPRESA.razaoSocial && (
+            <>
+              , oferecido por <strong>{EMPRESA.razaoSocial}</strong>
+              {EMPRESA.documento && <> (nº {EMPRESA.documento})</>}
+            </>
+          )}
+          , coleta, usa, compartilha
           e protege os seus dados pessoais, conforme a Lei Geral de Proteção de Dados (Lei nº
           13.709/2018 — LGPD). Somos o <strong>controlador</strong> dos dados da sua conta.
         </p>

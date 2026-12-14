@@ -1,18 +1,19 @@
 // Dados da empresa responsável pelo NexLead.
 // Aparecem nos Termos de Uso e na Política de Privacidade.
-// ⚠️ PREENCHA ANTES DE LANÇAR: troque cada texto "[PREENCHER ...]".
+// Quando tiver MEI/CNPJ, preencher
+// a razão social e o documento. Campos vazios ("") somem do texto.
 
 export const EMPRESA = {
   // Nome que aparece para o público.
   nomeFantasia: "NexLead",
-  // Nome oficial da empresa (ou o seu nome completo, se for pessoa física/MEI).
-  razaoSocial: "[PREENCHER: razão social ou nome completo]",
-  // CNPJ (ou CPF, se ainda não tiver empresa).
-  documento: "[PREENCHER: CNPJ]",
+  // Nome oficial da empresa (razão social do CNPJ/MEI). Vazio = não aparece.
+  razaoSocial: "",
+  // CNPJ (ou MEI). Vazio = não aparece. Evite colocar CPF: fica público no site.
+  documento: "",
   // E-mail para dúvidas, suporte e pedidos de privacidade (LGPD).
-  emailContato: "[PREENCHER: e-mail de contato]",
+  emailContato: "contato.nexlead@gmail.com",
   // Cidade/estado do foro (onde eventuais processos seriam resolvidos).
-  foro: "[PREENCHER: cidade/UF]",
+  foro: "Santo André/SP",
   // Data da última atualização dos documentos.
-  atualizadoEm: "03/12/2026",
+  atualizadoEm: "14/12/2026",
 };
