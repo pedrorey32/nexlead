@@ -1,6 +1,7 @@
 // Dados que o gerador de sites usa sobre o comércio, e informações por nicho
 // (cores, serviços sugeridos e frase de destaque).
 // Pode ser usado no servidor e no navegador (não tem nada secreto aqui).
+import type { PerfilInstagram } from "@/lib/instagram";
 import type { LeadSalvo } from "@/lib/leads";
 
 export type DadosComercio = {
@@ -15,6 +16,7 @@ export type DadosComercio = {
   linkMaps: string | null;
   redeSocialNome: string | null;
   redeSocialUrl: string | null;
+  perfilInstagram?: PerfilInstagram | null; // lido do print do perfil
 };
 
 // Converte um lead salvo no formato que o gerador entende.
@@ -31,6 +33,7 @@ export function dadosDoLead(lead: LeadSalvo): DadosComercio {
     linkMaps: lead.link_maps,
     redeSocialNome: lead.rede_social_nome,
     redeSocialUrl: lead.rede_social_url,
+    perfilInstagram: lead.perfil_instagram,
   };
 }
 
@@ -64,6 +67,51 @@ export type InfoNicho = {
 
 // A primeira regra cujas palavras aparecerem na categoria é usada.
 const NICHOS: { palavras: string[]; info: InfoNicho }[] = [
+  {
+    palavras: ["advog", "advoc", "juríd", "jurid"],
+    info: {
+      emoji: "⚖️",
+      corPrincipal: "#a8874f",
+      corEscura: "#12161f",
+      frase: "Orientação jurídica clara, do começo ao fim.",
+      servicos: [
+        { nome: "Consultoria jurídica", descricao: "Orientação para entender o seu caso." },
+        { nome: "Análise de documentos", descricao: "Leitura cuidadosa de contratos e papéis." },
+        { nome: "Acompanhamento de processos", descricao: "Informações sobre cada etapa." },
+        { nome: "Atendimento com hora marcada", descricao: "Presencial ou à distância." },
+      ],
+    },
+  },
+  {
+    palavras: ["personal", "treinador"],
+    info: {
+      emoji: "🏋️",
+      corPrincipal: "#e8622c",
+      corEscura: "#14100e",
+      frase: "Treino pensado para a sua rotina.",
+      servicos: [
+        { nome: "Treino individual", descricao: "Acompanhamento de perto em cada exercício." },
+        { nome: "Plano de treino", descricao: "Montado para o seu objetivo e o seu nível." },
+        { nome: "Avaliação física", descricao: "Ponto de partida para acompanhar a evolução." },
+        { nome: "Aula de apresentação", descricao: "Converse e tire suas dúvidas antes." },
+      ],
+    },
+  },
+  {
+    palavras: ["nail", "unha", "manicure", "pedicure"],
+    info: {
+      emoji: "💅",
+      corPrincipal: "#c9587f",
+      corEscura: "#1f0f17",
+      frase: "Unhas bem cuidadas, do seu jeito.",
+      servicos: [
+        { nome: "Manicure e pedicure", descricao: "Cuidado completo para mãos e pés." },
+        { nome: "Alongamento", descricao: "Comprimento e formato que combinam com você." },
+        { nome: "Esmaltação em gel", descricao: "Brilho e acabamento por mais tempo." },
+        { nome: "Nail art", descricao: "Desenhos e detalhes personalizados." },
+      ],
+    },
+  },
   {
     palavras: ["barbear"],
     info: {

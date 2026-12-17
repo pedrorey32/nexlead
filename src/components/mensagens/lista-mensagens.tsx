@@ -23,17 +23,24 @@ export function ListaMensagens({
   nicho,
   whatsapp,
   compacta = false,
+  veioDoInstagram = false,
 }: {
   comercio: string;
   seuNome: string;
   nicho?: string | null;
   whatsapp?: string | null; // se tiver, "Enviar" abre a conversa direto com o comércio
   compacta?: boolean; // true = uma coluna só (para caber numa janela)
+  veioDoInstagram?: boolean; // cliente adicionado pelo print do Instagram
 }) {
   const [etapa, setEtapa] = useState<EtapaConversa>("primeiro-contato");
   const [copiado, setCopiado] = useState<string | null>(null);
 
-  const modelos = MODELOS_DE_MENSAGEM.filter((modelo) => modelo.etapa === etapa);
+  const modelos = MODELOS_DE_MENSAGEM.filter(
+    (modelo) =>
+      modelo.etapa === etapa &&
+      // O "elogio" fala da nota no Google, que não temos para quem veio do Instagram.
+      !(veioDoInstagram && modelo.id === "elogio"),
+  );
 
   async function copiar(id: string, texto: string) {
     try {
@@ -70,7 +77,7 @@ export function ListaMensagens({
       {/* Cartões das mensagens */}
       <div className={cn("grid gap-4", !compacta && "lg:grid-cols-2")}>
         {modelos.map((modelo) => {
-          const texto = preencherMensagem(modelo.texto, { comercio, seuNome, nicho });
+          const texto = preencherMensagem(modelo.texto, { comercio, seuNome, nicho, veioDoInstagram });
           return (
             <article key={modelo.id} className="flex flex-col rounded-xl border bg-card p-4">
               <h3 className="font-bold">{modelo.titulo}</h3>

@@ -29,6 +29,7 @@ import {
 import { cn } from "@/lib/utils";
 import { mudarStatus } from "./actions";
 import { CartaoKanban } from "./cartao-kanban";
+import { ClienteInstagram } from "./cliente-instagram";
 import { DetalhesLead } from "./detalhes-lead";
 import { JanelaValorFechado } from "./janela-valor-fechado";
 import { NovoLead } from "./novo-lead";
@@ -130,6 +131,13 @@ export function QuadroLeads({
           <Button variant="outline" onClick={exportar} disabled={leadsFiltrados.length === 0}>
             <Download /> Exportar planilha
           </Button>
+          {/* Depois de salvar, já abre os detalhes, onde fica "Gerar prévia do site" */}
+          <ClienteInstagram
+            aoCriar={(lead) => {
+              setLeads((lista) => [lead, ...lista]);
+              setIdAberto(lead.id);
+            }}
+          />
           <NovoLead aoCriar={(lead) => setLeads((lista) => [lead, ...lista])} />
         </div>
       </div>
@@ -172,8 +180,8 @@ export function QuadroLeads({
           </span>
           <h2 className="mt-4 text-lg font-bold">Você ainda não salvou nenhum cliente</h2>
           <p className="mt-1 max-w-md text-sm text-muted-foreground">
-            Busque comércios sem site e clique em <strong>Salvar</strong>, ou adicione à mão um
-            comércio que você já conhece.
+            Busque comércios sem site e clique em <strong>Salvar</strong>, ou envie o
+            print de um perfil em <strong>Adicionar pelo Instagram</strong>.
           </p>
           <Button asChild className="mt-5">
             <Link href="/painel/buscar">

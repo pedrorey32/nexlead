@@ -111,7 +111,9 @@ export default function PaginaPrivacidade() {
           </li>
           <li>
             <strong>Anthropic:</strong> inteligência artificial que gera os sites (enviamos os dados
-            do comércio, não os seus dados pessoais).
+            do comércio, não os seus dados pessoais). Quando você envia o print de um perfil do
+            Instagram, a imagem é enviada só para a leitura dos dados e não fica guardada no nosso
+            banco.
           </li>
           <li>
             <strong>Vercel:</strong> hospedagem do site e do painel.

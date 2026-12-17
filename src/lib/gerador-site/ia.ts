@@ -7,6 +7,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { agruparHorarios, infoDoNicho, type DadosComercio } from "./dados";
 import { escolherEsqueleto } from "./esqueletos";
 import { LISTA_DE_ICONES } from "./icones";
+import { linkDirect } from "@/lib/instagram";
 
 // Modelo usado (pode trocar no .env.local em ANTHROPIC_MODEL).
 const MODELO = process.env.ANTHROPIC_MODEL || "claude-haiku-5-5";
@@ -80,14 +81,20 @@ O usuário vai mandar um ESQUELETO entre as tags <esqueleto>. Ele define a compo
 # Conteúdo (em qualquer esqueleto)
 - Cabeçalho: monograma + nome do comércio, 2 links para as seções (Serviços e Contato; escondidos no celular, sem botão de menu) e um botão de contato.
 - Topo: título curto e marcante que fale do BENEFÍCIO para o cliente, específico do nicho (ex. para barbearia: "Seu corte no ponto, sem perder tempo"); subtítulo de 1-2 frases citando o bairro/cidade; 2 botões (principal: WhatsApp ou ligar; secundário: "Como chegar"); informações reais (avaliação do Google SOMENTE se vier nos dados, com o ícone estrela; endereço resumido).
-- Serviços: exatamente 4 serviços com ícone, nome e descrição de 1 linha. Use as sugestões de serviços dos dados como base, reescritas com mais qualidade. Não coloque preços.
+- Serviços: cada um com ícone, nome e descrição de 1 linha, sem preços. Se vier "servicos_reais", mostre SÓ esses (no máximo 4, os principais) e não acrescente nenhum outro, mesmo que sejam menos de 4: adapte a grade à quantidade. Se não vier, mostre exatamente 4, usando "sugestoes_de_servicos" como base, reescritas com mais qualidade.
 - Informações: horários (se vierem nos dados) em uma lista com exatamente as linhas recebidas, que já vêm agrupadas: copie os dias e os horários sem mudar nem resumir. NÃO cite horários nem dias de funcionamento em nenhum outro lugar da página. Ao lado, o endereço completo com o botão "Como chegar" (link_google_maps; se não houver, https://www.google.com/maps/search/?api=1&query=ENDERECO_CODIFICADO). Telefone e rede social, se houver.
 - Rodapé: uma linha com o nome e "© ANO_ATUAL" (ano calculado em JavaScript).
 - Botão flutuante de WhatsApp (canto inferior direito, círculo de 56px na cor verde #25d366 com o ícone whatsapp_mensagem branco), só se houver WhatsApp.
 
 # Contato
 - WhatsApp: https://wa.me/NUMERO?text=MENSAGEM_CODIFICADA (mensagem educada e natural, ex.: "Olá! Vi o site de vocês e gostaria de mais informações."). Links externos com target="_blank" rel="noopener".
-- Sem WhatsApp: use o telefone (tel:+55...). Sem nenhum dos dois: o botão principal leva para a seção de localização.
+- Sem WhatsApp: use o telefone (tel:+55...). Sem nenhum dos dois: se houver link_direct_instagram, o botão principal é "Chamar no Direct" com esse link e o ícone instagram; senão, leva para a seção de informações.
+- Sem endereço, ou só com bairro ou cidade (sem rua e número): não mostre "Como chegar" nem link de mapa. O botão secundário vira "Ver Instagram" (se houver) ou "Ver serviços".
+- Informação que não veio nos dados (horários, endereço, telefone) simplesmente não aparece: nunca escreva "a confirmar" nem invente.
+
+# Autônomos e profissões com regras de publicidade
+- Se for uma pessoa (advogado, personal, nail designer, dentista, médico, nutricionista etc.), fale do trabalho dela no singular: "atendimento", "agende sua consulta". Nada de "nossa equipe" ou "nossa loja". Se vier bio_do_instagram, aproveite o tom e as informações dela.
+- Advocacia e saúde (médico, dentista, nutricionista, psicólogo, fisioterapeuta, educador físico): tom sóbrio e informativo. É proibido prometer ou sugerir resultado, usar superlativos ou comparações ("o melhor", "referência", "especialista" sem isso estar nos dados), falar em preço, desconto, gratuidade ou urgência, e mostrar nota ou avaliações. Se houver registro profissional nos dados (OAB, CRM, CRO, CRN, CRP, CREF), mostre-o no topo e no rodapé.
 
 # Textos
 - Português do Brasil, natural, confiante e próximo, como um bom redator publicitário escreveria. Frases curtas. Fale com o cliente ("você").
@@ -110,6 +117,7 @@ export async function gerarSiteComIA(dados: DadosComercio, idEsqueleto?: string)
   const esqueleto = escolherEsqueleto(idEsqueleto);
   const cliente = new Anthropic(); // lê ANTHROPIC_API_KEY sozinho
   const nicho = infoDoNicho(dados.categoria);
+  const perfil = dados.perfilInstagram;
 
   const descricao = JSON.stringify(
     {
@@ -125,9 +133,13 @@ export async function gerarSiteComIA(dados: DadosComercio, idEsqueleto?: string)
       rede_social: dados.redeSocialUrl
         ? { nome: dados.redeSocialNome, url: dados.redeSocialUrl }
         : null,
-      sugestao_de_cor_principal: nicho.corPrincipal,
-      // Ponto de partida para a seção de serviços (a IA reescreve com mais qualidade)
-      sugestoes_de_servicos: nicho.servicos.map((s) => `${s.nome}: ${s.descricao}`),
+      sugestao_de_cor_principal: perfil?.cor ?? nicho.corPrincipal,
+      // Veio do print do Instagram: bio e serviços de verdade da pessoa.
+      ...(perfil ? { bio_do_instagram: perfil.bio, link_direct_instagram: linkDirect(dados.redeSocialUrl) } : {}),
+      // Serviços reais (lidos do perfil) ou, sem eles, um ponto de partida do nicho.
+      ...(perfil?.servicos.length
+        ? { servicos_reais: perfil.servicos }
+        : { sugestoes_de_servicos: nicho.servicos.map((s) => `${s.nome}: ${s.descricao}`) }),
     },
     null,
     2,

@@ -1,5 +1,7 @@
 // Tipos e funções dos leads salvos (CRM). Pode ser usado no servidor e no navegador.
 
+import { normalizarPerfil, type PerfilInstagram } from "./instagram";
+
 // Etapas do funil, na ordem em que aparecem no quadro.
 export const STATUS_DO_FUNIL = [
   { id: "novo", nome: "Novo", cor: "bg-sky-400", descricao: "Ainda não falou com ele" },
@@ -31,6 +33,7 @@ export type LeadSalvo = {
   link_maps: string | null;
   rede_social_nome: string | null;
   rede_social_url: string | null;
+  perfil_instagram: PerfilInstagram | null; // só para quem veio do print do Instagram
   status: StatusLead;
   anotacoes: string | null;
   retorno_em: string | null; // "2026-12-31"
@@ -50,6 +53,7 @@ export function normalizarLead(linha: Record<string, unknown>): LeadSalvo {
     valor_fechado: numero(linha.valor_fechado),
     total_avaliacoes: Number(linha.total_avaliacoes ?? 0),
     horarios: Array.isArray(linha.horarios) ? (linha.horarios as string[]) : [],
+    perfil_instagram: normalizarPerfil(linha.perfil_instagram),
   };
 }
 
@@ -102,12 +106,15 @@ export function formatarDataCurta(dataIso: string) {
 }
 
 // Mensagem que já vem escrita quando o usuário clica em "WhatsApp".
-export function mensagemDeAbordagem(nome: string) {
+export function mensagemDeAbordagem(nome: string, veioDoInstagram = false) {
+  if (veioDoInstagram) {
+    return `Olá, tudo bem? Encontrei o perfil ${nome} no Instagram e gostei do trabalho. Posso te mostrar uma ideia de site que preparei para você?`;
+  }
   return `Olá, tudo bem? Encontrei o ${nome} no Google Maps e vi que vocês ainda não têm um site. Posso te mostrar uma ideia de site que preparei para vocês?`;
 }
 
-export function linkWhatsapp(whatsapp: string, nome: string) {
-  return `https://wa.me/${whatsapp}?text=${encodeURIComponent(mensagemDeAbordagem(nome))}`;
+export function linkWhatsapp(whatsapp: string, nome: string, veioDoInstagram = false) {
+  return `https://wa.me/${whatsapp}?text=${encodeURIComponent(mensagemDeAbordagem(nome, veioDoInstagram))}`;
 }
 
 // Gera a planilha (CSV) dos leads, pronta para abrir no Excel/Google Planilhas.

@@ -14,6 +14,7 @@ import {
   MessageSquareText,
   Phone,
   Save,
+  Send,
   Star,
   Trash2,
 } from "lucide-react";
@@ -39,6 +40,7 @@ import {
   SheetTitle,
 } from "@/components/ui/sheet";
 import { Textarea } from "@/components/ui/textarea";
+import { linkDirect } from "@/lib/instagram";
 import {
   converterValorEmReais,
   hojeIso,
@@ -123,6 +125,8 @@ function ConteudoDetalhes({
   }
 
   const whatsapp = telefoneParaWhatsapp(telefone) ?? lead.whatsapp;
+  const veioDoInstagram = lead.perfil_instagram !== null;
+  const direct = linkDirect(lead.rede_social_url); // conversa no Instagram
 
   async function salvar() {
     const valorNumero = converterValorEmReais(valor); // "1.500,50" -> 1500.5
@@ -220,7 +224,7 @@ function ConteudoDetalhes({
         <div className="mt-3 flex flex-wrap gap-2">
           {whatsapp && (
             <Button size="sm" asChild className="bg-success text-success-foreground hover:bg-success/90">
-              <a href={linkWhatsapp(whatsapp, lead.nome)} target="_blank" rel="noopener noreferrer">
+              <a href={linkWhatsapp(whatsapp, lead.nome, veioDoInstagram)} target="_blank" rel="noopener noreferrer">
                 <MessageCircle /> WhatsApp
               </a>
             </Button>
@@ -239,6 +243,13 @@ function ConteudoDetalhes({
             <Button size="sm" variant="outline" asChild>
               <a href={lead.link_maps} target="_blank" rel="noopener noreferrer">
                 <MapPin /> Maps
+              </a>
+            </Button>
+          )}
+          {direct && (
+            <Button size="sm" variant="outline" asChild>
+              <a href={direct} target="_blank" rel="noopener noreferrer">
+                <Send /> Direct
               </a>
             </Button>
           )}
@@ -433,6 +444,7 @@ function ConteudoDetalhes({
             nicho={lead.categoria}
             whatsapp={whatsapp}
             compacta
+            veioDoInstagram={veioDoInstagram}
           />
         </DialogContent>
       </Dialog>

@@ -6,6 +6,7 @@
 import { revalidatePath } from "next/cache";
 import { temPlanoAtivo } from "@/config/planos";
 import type { Lead } from "@/lib/google-places";
+import { limparArroba, linkDoPerfil, normalizarPerfil } from "@/lib/instagram";
 import {
   ehStatusValido,
   normalizarLead,
@@ -123,6 +124,55 @@ export async function criarLeadManual(dados: {
   if (error) {
     console.error("[criar lead]", error);
     return { ok: false, erro: "Não foi possível adicionar o cliente." };
+  }
+  atualizarTelas();
+  return { ok: true, dados: normalizarLead(data) };
+}
+
+// Cria um lead com os dados lidos do print do Instagram (já conferidos pelo usuário).
+export async function criarLeadDoInstagram(dados: {
+  nome: string;
+  profissao?: string;
+  arroba?: string;
+  telefone?: string;
+  local?: string;
+  servicos?: string[];
+  bio?: string;
+  cor?: string | null;
+}): Promise<Resposta<LeadSalvo>> {
+  const sessao = await exigirAssinante();
+  if ("erro" in sessao) return { ok: false, erro: sessao.erro! };
+
+  const nome = texto(dados?.nome, 120);
+  if (!nome) return { ok: false, erro: "Digite o nome do cliente." };
+  const arroba = limparArroba(dados.arroba);
+  if (texto(dados.arroba, 100) && !arroba) {
+    return { ok: false, erro: "O @ do Instagram está inválido. Confira no perfil." };
+  }
+  const telefone = texto(dados.telefone, 40);
+
+  const { data, error } = await sessao.supabase
+    .from("leads")
+    .insert({
+      origem: "manual",
+      nome,
+      telefone,
+      whatsapp: telefoneParaWhatsapp(telefone),
+      categoria: texto(dados.profissao, 120),
+      endereco: texto(dados.local, 300),
+      rede_social_nome: arroba ? "Instagram" : null,
+      rede_social_url: arroba ? linkDoPerfil(arroba) : null,
+      perfil_instagram: normalizarPerfil(dados),
+    })
+    .select("*")
+    .single();
+
+  if (error) {
+    console.error("[criar lead do instagram]", error);
+    return {
+      ok: false,
+      erro: "Não foi possível salvar o cliente. Confira se o SQL 0010_instagram.sql foi executado no Supabase.",
+    };
   }
   atualizarTelas();
   return { ok: true, dados: normalizarLead(data) };

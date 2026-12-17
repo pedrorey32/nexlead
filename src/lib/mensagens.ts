@@ -177,9 +177,15 @@ export function beneficioDoNicho(nicho: string | null | undefined) {
 // Troca {comercio}, {seu_nome}, {beneficio} e {link_site} pelos valores de verdade.
 export function preencherMensagem(
   texto: string,
-  dados: { comercio: string; seuNome: string; nicho?: string | null; linkSite?: string | null },
+  dados: {
+    comercio: string;
+    seuNome: string;
+    nicho?: string | null;
+    linkSite?: string | null;
+    veioDoInstagram?: boolean; // troca "no Google Maps" por "no Instagram"
+  },
 ) {
-  return texto
+  return (dados.veioDoInstagram ? texto.replaceAll("no Google Maps", "no Instagram") : texto)
     .replaceAll("{comercio}", dados.comercio.trim() || "o seu comércio")
     .replaceAll("{seu_nome}", dados.seuNome.trim() || "(seu nome)")
     .replaceAll("{beneficio}", beneficioDoNicho(dados.nicho))
