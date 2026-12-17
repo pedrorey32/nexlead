@@ -1,591 +1,193 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Auto Center Pista Livre | Oficina mecânica em Santo André - SP</title>
-<meta name="description" content="Auto Center Pista Livre, oficina mecânica no Jardim, em Santo André - SP. Revisão, troca de óleo, freios e suspensão. Fale pelo WhatsApp.">
+<title>Auto Center Pista Livre | Oficina mecânica em Santo André</title>
+<meta name="description" content="Auto Center Pista Livre, oficina mecânica no Jardim, em Santo André - SP. Revisão, troca de óleo, freios e suspensão.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{
-  --accent:#f2a93b;
-  --accent-hover:#ffbd5c;
-  --accent-soft:rgba(242,169,59,.12);
-  --accent-line:rgba(242,169,59,.32);
-  --bg:#0f0f10;
-  --bg-2:#141417;
-  --surface:#1a1a1e;
-  --line:rgba(255,255,255,.08);
-  --line-strong:rgba(255,255,255,.18);
-  --text:#f3f1ec;
-  --muted:#a9a9b1;
-  --deep:#0c0904;
-  --radius:20px;
-  --radius-sm:14px;
-  --shadow:0 30px 60px -24px rgba(0,0,0,.6);
-  --font-display:"Oswald",system-ui,sans-serif;
-  --font-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
-}
+:root{--ac:#f2a93b;--ac-dk:#1a1308;--ink:#16130e;--txt:#f5efe4;--mut:#b9ae9b;--bg:#faf7f1;--card:#ffffff;--line:#e8e0d0;--r:20px;--sh:0 20px 60px -20px rgba(0,0,0,.25);--pad:clamp(56px,8vw,96px)}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:1rem;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-a{color:inherit}
+html{scroll-behavior:smooth}
+body{font-family:Inter,sans-serif;background:var(--bg);color:var(--ink);font-size:1rem;line-height:1.65;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
 svg{flex:none}
-iframe{display:block}
-h1,h2,h3,h4{font-family:var(--font-display);font-weight:600}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
-section[id]{scroll-margin-top:88px}
-
-.container{width:min(1140px,calc(100% - 48px));margin:0 auto}
-
-/* Header */
-.site-header{position:fixed;top:0;left:0;right:0;z-index:50;border-bottom:1px solid transparent;transition:background 200ms ease,border-color 200ms ease,backdrop-filter 200ms ease}
-.site-header.scrolled{background:rgba(15,15,16,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-color:var(--line)}
-.header-inner{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text)}
-.monogram{width:44px;height:44px;border-radius:12px;border:1px solid var(--accent-line);background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-family:var(--font-display);font-weight:600;font-size:1.1rem;letter-spacing:.04em;flex:none}
-.brand-name{font-weight:600;font-size:.9375rem;line-height:1.2}
-.menu-toggle{width:44px;height:44px;border-radius:12px;border:1px solid var(--line-strong);background:transparent;color:var(--text);display:grid;place-items:center;cursor:pointer;transition:border-color 200ms ease,color 200ms ease}
-.menu-toggle:hover{border-color:var(--accent);color:var(--accent)}
-.menu-toggle .i-close{display:none}
-.menu-toggle[aria-expanded="true"] .i-open{display:none}
-.menu-toggle[aria-expanded="true"] .i-close{display:block}
-.nav{position:absolute;top:76px;left:0;right:0;display:none;flex-direction:column;align-items:stretch;gap:0;padding:8px 24px 28px;background:rgba(15,15,16,.97);border-bottom:1px solid var(--line)}
-.nav.open{display:flex}
-.nav a:not(.btn){display:block;padding:16px 0;border-bottom:1px solid var(--line);color:var(--text);text-decoration:none;font-size:1rem}
-.nav .btn{margin-top:20px}
-
-/* Buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 26px;border-radius:var(--radius-sm);border:1px solid transparent;font-family:var(--font-body);font-weight:600;font-size:1rem;text-decoration:none;cursor:pointer;white-space:nowrap;transition:transform 200ms ease,background-color 200ms ease,color 200ms ease,border-color 200ms ease,box-shadow 200ms ease}
-.btn-primary{background:var(--accent);color:#16110a}
-.btn-primary:hover{background:var(--accent-hover);transform:translateY(-2px);box-shadow:0 14px 30px -14px rgba(242,169,59,.7)}
-.btn-ghost{background:transparent;color:var(--text);border-color:var(--line-strong)}
-.btn-ghost:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
-.btn-sm{height:44px;padding:0 18px;font-size:.9375rem}
-
-/* Eyebrow & headings */
-.eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:.8125rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
-.eyebrow::before{content:"";width:32px;height:1px;background:var(--accent)}
-.section-head{margin-bottom:64px;max-width:680px}
-.section-head h2,.loc h2,.cta h2{font-size:clamp(2rem,4vw,3rem);line-height:1.1;letter-spacing:-.01em;margin-top:16px}
-
-/* Hero */
-.hero{position:relative;display:flow-root;color:var(--text)}
-.pattern{position:absolute;inset:0;overflow:hidden;pointer-events:none}
-.pattern::before{content:"";position:absolute;width:min(900px,150vw);aspect-ratio:1;right:-22%;top:-46%;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 62px,rgba(242,169,59,.16) 62px 63px);-webkit-mask-image:radial-gradient(circle,#000 35%,transparent 72%);mask-image:radial-gradient(circle,#000 35%,transparent 72%)}
-.pattern::after{content:"";position:absolute;width:760px;aspect-ratio:1;right:-220px;top:-280px;background:radial-gradient(circle,rgba(242,169,59,.34),transparent 62%)}
-.hero-bg{background:repeating-linear-gradient(115deg,rgba(255,255,255,.03) 0 1px,transparent 1px 56px),linear-gradient(160deg,#22170a 0%,#150e06 55%,#0c0904 100%)}
-.hero-ghost{position:absolute;right:-.04em;bottom:-.24em;font-family:var(--font-display);font-weight:700;font-size:clamp(18rem,38vw,32rem);line-height:1;letter-spacing:-.04em;color:rgba(242,169,59,.05);user-select:none}
-.hero-content{position:relative;z-index:1;padding:168px 0 120px}
-.hero h1{font-size:clamp(2.4rem,6vw,4.5rem);line-height:1.05;letter-spacing:-.02em;margin:24px 0;max-width:20ch}
-.hero-sub{font-size:clamp(1rem,1.2vw,1.125rem);line-height:1.7;color:#d3cbbd;max-width:52ch}
-.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
-.hero-phone{margin-top:20px;font-size:.9375rem;color:var(--muted)}
-.hero-phone a{color:var(--text);font-weight:600;text-decoration:none;border-bottom:1px solid var(--line-strong)}
-.hero-phone a:hover{color:var(--accent);border-color:var(--accent)}
-
-/* Barra de informações */
-.hero-bar{position:relative;z-index:3;margin-bottom:-68px}
-.info-card{display:grid;grid-template-columns:repeat(3,1fr);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
-.info-item{display:flex;align-items:center;gap:16px;padding:28px 32px;border-left:1px solid var(--line)}
-.info-item:first-child{border-left:0}
-.info-icon{width:48px;height:48px;border-radius:14px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;flex:none}
-.info-label{font-size:.75rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.info-value{font-family:var(--font-display);font-size:1.5rem;font-weight:600;line-height:1.2;margin-top:4px}
-.info-sub{font-size:.875rem;color:var(--muted);line-height:1.4;margin-top:2px}
-
-/* Serviços */
-.section{position:relative;padding:112px 0}
-.services{background:var(--bg-2);padding-top:136px}
-.svc{display:grid;grid-template-columns:72px 1fr;gap:24px;align-items:center;padding:40px 0;border-top:1px solid var(--line)}
-.svc:last-child{border-bottom:1px solid var(--line)}
-.svc-icon{width:72px;height:72px;border-radius:50%;background:var(--accent-soft);border:1px solid var(--accent-line);color:var(--accent);display:grid;place-items:center;transition:background-color 200ms ease,color 200ms ease,transform 200ms ease}
-.svc:hover .svc-icon{background:var(--accent);color:#16110a;transform:scale(1.04)}
-.svc-num{font-family:var(--font-display);font-size:.9375rem;letter-spacing:.14em;color:var(--accent)}
-.svc h3{font-size:clamp(1.6rem,3vw,2.25rem);line-height:1.1;margin:8px 0 12px}
-.svc p{color:var(--muted);font-size:1.0625rem;line-height:1.7;max-width:52ch}
-
-/* Como funciona */
-.steps{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.steps::before{content:"";position:absolute;top:32px;left:calc((100% - 48px)/6);right:calc((100% - 48px)/6);height:1px;background:linear-gradient(90deg,var(--accent-line),var(--accent),var(--accent-line))}
-.step{text-align:center}
-.step-n{position:relative;z-index:1;width:64px;height:64px;margin:0 auto 28px;border-radius:50%;border:1px solid var(--accent-line);background:var(--bg);color:var(--accent);display:grid;place-items:center;font-family:var(--font-display);font-size:1.75rem;font-weight:600;transition:background-color 200ms ease,color 200ms ease}
-.step:hover .step-n{background:var(--accent);color:#16110a}
-.step-body h3{font-size:1.5rem;line-height:1.15;margin-bottom:12px}
-.step-body p{color:var(--muted);line-height:1.7;max-width:34ch;margin:0 auto}
-
-/* Avaliação */
-.rating{position:relative;overflow:hidden;display:grid;grid-template-columns:auto 1fr;gap:56px;align-items:center;padding:56px;border-radius:var(--radius);background:linear-gradient(135deg,#22170a 0%,#141417 70%);border:1px solid var(--accent-line);box-shadow:var(--shadow)}
-.rating::before{content:"";position:absolute;right:-140px;bottom:-200px;width:460px;height:460px;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 46px,rgba(242,169,59,.12) 46px 47px);pointer-events:none}
-.score{position:relative;display:flex;align-items:flex-end;gap:12px;font-family:var(--font-display);font-weight:600;font-size:clamp(5.5rem,13vw,8.5rem);line-height:.85;letter-spacing:-.02em}
-.score small{font-family:var(--font-body);font-size:1.125rem;font-weight:500;color:var(--muted);padding-bottom:8px;letter-spacing:0}
-.rating-info{position:relative}
-.stars{--s:28px;--g:6px;position:relative;display:inline-block;height:var(--s)}
-.stars-row{display:flex;gap:var(--g);height:var(--s);white-space:nowrap}
-.stars-row svg{width:var(--s);height:var(--s)}
-.stars-base{color:rgba(255,255,255,.16)}
-.stars-fill{position:absolute;left:0;top:0;height:100%;overflow:hidden;color:var(--accent);width:calc(4 * (var(--s) + var(--g)) + .9 * var(--s))}
-.rating-text{margin:20px 0 24px;color:#d6cfc2;font-size:1.0625rem}
-.rating-text strong{color:var(--text)}
-
-/* Horários e localização */
-.loc-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:start}
-.loc h2{margin-bottom:0}
-.address{display:flex;align-items:flex-start;gap:16px;margin:32px 0}
-.address .info-icon{margin-top:2px}
-.address strong{display:block;font-family:var(--font-display);font-size:1.5rem;font-weight:600;line-height:1.2}
-.address span{color:var(--muted)}
-.map{position:relative;height:360px;margin-top:40px;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:var(--surface)}
-.map iframe{width:100%;height:100%;border:0;filter:grayscale(.2) contrast(1.05)}
-.hours-card{position:sticky;top:104px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:40px;box-shadow:var(--shadow)}
-.card-title{font-size:2rem;line-height:1.1;margin-bottom:16px}
-.status{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border-radius:999px;font-size:.875rem;font-weight:600;background:rgba(255,255,255,.06);color:var(--muted)}
-.status::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
-.status.open{background:rgba(74,222,128,.12);color:#86efac}
-.status-sub{margin:12px 0 24px;color:var(--muted);font-size:.9375rem}
-.hours{list-style:none;border-top:1px solid var(--line)}
-.hours li{display:flex;justify-content:space-between;gap:16px;padding:14px 16px;border-bottom:1px solid var(--line);font-size:.9375rem;color:#d6cfc2}
-.hours li:last-child{border-bottom:0}
-.hours li.fechado{color:var(--muted)}
-.hours li.hoje{background:var(--accent-soft);border-radius:12px;border-bottom-color:transparent;color:var(--text);font-weight:600}
-.hours .tag{margin-left:10px;font-size:.6875rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700}
-
-/* CTA */
-.cta{position:relative;overflow:hidden;padding:128px 0 120px;background:linear-gradient(160deg,#22170a 0%,#0c0904 100%);color:var(--text)}
-.cta-inner{position:relative;z-index:1;max-width:760px}
-.cta h2{max-width:20ch}
-.cta p{margin:24px 0 40px;color:#d6cfc2;font-size:1.125rem;line-height:1.7;max-width:52ch}
-
-/* Rodapé */
-.footer{background:var(--deep);padding:80px 0 32px}
-.footer-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:48px}
-.f-brand{display:flex;flex-direction:column;gap:20px}
-.f-brand .brand-name{font-size:1.0625rem}
-.f-brand p{color:var(--muted);max-width:32ch;font-size:.9375rem}
-.footer h4{font-family:var(--font-body);font-size:.75rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
-.footer p,.footer a{color:var(--text);font-size:.9375rem;line-height:1.8;text-decoration:none}
-.footer a:hover{color:var(--accent)}
-.footer-bottom{margin-top:64px;padding-top:24px;border-top:1px solid var(--line);color:var(--muted);font-size:.875rem}
-
-/* Botão flutuante */
-.fab{position:fixed;right:20px;bottom:20px;z-index:40;width:56px;height:56px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 14px 30px -12px rgba(37,211,102,.6);transition:transform 200ms ease,box-shadow 200ms ease}
-.fab:hover{transform:translateY(-2px);box-shadow:0 18px 34px -12px rgba(37,211,102,.7)}
-
-/* Animação de entrada */
-.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
-.js .reveal.in{opacity:1;transform:none}
-
-/* Responsivo */
-@media (min-width:768px){
-  .svc{grid-template-columns:96px 1fr;gap:48px;padding:48px 0}
-  .svc-icon{width:96px;height:96px}
-  .svc.rev{grid-template-columns:1fr 96px;text-align:right}
-  .svc.rev .svc-icon{grid-column:2;grid-row:1}
-  .svc.rev .svc-body{grid-column:1;grid-row:1}
-  .svc.rev p{margin-left:auto}
-}
-@media (min-width:880px){
-  .nav{position:static;display:flex;flex-direction:row;align-items:center;gap:32px;padding:0;background:none;border:0}
-  .nav a:not(.btn){padding:0;border:0;font-size:.9375rem;color:#d9d6cf;transition:color 200ms ease}
-  .nav a:not(.btn):hover{color:var(--accent)}
-  .nav .btn{margin-top:0}
-  .menu-toggle{display:none}
-  .info-item{padding:28px 36px}
-}
-@media (max-width:879px){
-  .nav-cta{display:none}
-}
-@media (max-width:767px){
-  .container{width:min(1140px,calc(100% - 40px))}
-  .hero-content{padding:132px 0 104px}
-  .hero-actions .btn{width:100%}
-  .info-item{flex-direction:column;align-items:flex-start;gap:10px;padding:20px 14px}
-  .info-icon{width:36px;height:36px;border-radius:12px}
-  .info-icon svg{width:18px;height:18px}
-  .info-value{font-size:1.125rem}
-  .info-sub{font-size:.75rem}
-  .section{padding:72px 0}
-  .services{padding-top:120px}
-  .section-head{margin-bottom:40px}
-  .steps{grid-template-columns:1fr;gap:32px}
-  .steps::before{left:31px;right:auto;top:32px;bottom:32px;width:1px;height:auto}
-  .step{display:grid;grid-template-columns:64px 1fr;column-gap:20px;text-align:left}
-  .step-n{margin:0}
-  .step-body p{margin:0}
-  .rating{grid-template-columns:1fr;gap:28px;padding:32px 28px}
-  .loc-grid{grid-template-columns:1fr;gap:56px}
-  .hours-card{position:static;padding:28px 24px}
-  .map{height:300px}
-  .cta{padding:88px 0}
-  .footer-grid{grid-template-columns:1fr;gap:36px}
-  .footer{padding:64px 0 28px}
-  .fab{right:16px;bottom:16px}
-}
-@media (prefers-reduced-motion: reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  .js .reveal{opacity:1;transform:none}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+.cab{position:absolute;top:0;left:0;right:0;z-index:5}
+.cab-in{max-width:1140px;margin:0 auto;padding:24px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.logo{display:flex;align-items:center;gap:12px;color:var(--txt);font-family:Oswald,sans-serif;font-weight:600;letter-spacing:.04em;text-transform:uppercase;font-size:1.05rem}
+.mono{width:44px;height:44px;border-radius:14px;background:var(--ac);color:var(--ac-dk);display:grid;place-items:center;font-family:Oswald,sans-serif;font-weight:700;font-size:1.1rem}
+.nav{display:flex;align-items:center;gap:32px}
+.nav-link{color:var(--txt);font-size:.95rem;font-weight:500;opacity:.85;transition:opacity 200ms,color 200ms}
+.nav-link:hover{opacity:1;color:var(--ac)}
+.btn{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 26px;border-radius:14px;font-weight:600;font-size:.98rem;transition:transform 200ms,background 200ms,color 200ms,box-shadow 200ms;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,.nav-link:focus-visible,.fab:focus-visible{outline:2px solid var(--ac);outline-offset:4px}
+.btn-ac{background:var(--ac);color:var(--ac-dk);box-shadow:0 14px 30px -14px rgba(242,169,59,.7)}
+.btn-ac:hover{background:#ffb95a}
+.btn-ln{border:1px solid rgba(245,239,228,.35);color:var(--txt)}
+.btn-ln:hover{border-color:var(--ac);color:var(--ac)}
+.btn-sm{height:46px;padding:0 20px;font-size:.92rem}
+.topo{position:relative;background:radial-gradient(circle at 85% 20%,rgba(242,169,59,.42),transparent 55%),linear-gradient(160deg,#2c1f09 0%,var(--ac-dk) 60%);color:var(--txt);padding:184px 0 150px;overflow:hidden}
+.topo::before{content:"";position:absolute;right:-180px;top:-180px;width:720px;height:720px;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 58px,rgba(242,169,59,.14) 59px 60px);pointer-events:none}
+.topo::after{content:"";position:absolute;left:-120px;bottom:-200px;width:520px;height:520px;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 44px,rgba(242,169,59,.10) 45px 46px);pointer-events:none}
+.topo-in{position:relative;z-index:1;max-width:820px}
+.sobre{display:inline-flex;align-items:center;gap:10px;color:var(--ac);font-weight:600;font-size:.85rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:24px}
+.sobre::before{content:"";width:32px;height:2px;background:var(--ac)}
+.h1{font-family:Oswald,sans-serif;font-weight:700;font-size:clamp(2.4rem,6vw,4.5rem);line-height:1.05;letter-spacing:-.02em;text-transform:uppercase}
+.h1 span{color:var(--ac)}
+.lead{font-size:clamp(1rem,1.5vw,1.125rem);color:#e6dccb;max-width:560px;margin:24px 0 40px}
+.acoes{display:flex;flex-wrap:wrap;gap:14px}
+.barra-wrap{position:relative;z-index:2;margin-top:-80px;padding-bottom:0}
+.barra{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);display:grid;grid-template-columns:repeat(3,1fr)}
+.info{display:flex;align-items:center;gap:16px;padding:28px 32px;border-right:1px solid var(--line)}
+.info:last-child{border-right:0}
+.ico-q{width:48px;height:48px;border-radius:14px;background:rgba(242,169,59,.16);color:#b8741a;display:grid;place-items:center;flex:none}
+.val{font-family:Oswald,sans-serif;font-size:1.1rem;font-weight:600;white-space:nowrap;line-height:1.2}
+.leg{font-size:.85rem;color:#6e6759;margin-top:4px}
+.servicos{padding:var(--pad) 0 var(--pad)}
+.sec-t{font-family:Oswald,sans-serif;font-size:clamp(1.8rem,3.6vw,2.6rem);font-weight:600;line-height:1.1;letter-spacing:-.01em;text-transform:uppercase;margin-bottom:12px}
+.sec-s{color:#6e6759;max-width:560px;margin-bottom:56px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px 40px}
+.srv{display:flex;align-items:center;gap:24px;padding:28px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);transition:transform 200ms,box-shadow 200ms}
+.srv:hover{transform:translateY(-3px);box-shadow:0 20px 50px -28px rgba(26,19,8,.35)}
+.circ{width:72px;height:72px;border-radius:50%;background:var(--ac-dk);color:var(--ac);display:grid;place-items:center;flex:none}
+.srv-n{font-family:Oswald,sans-serif;font-size:1.25rem;font-weight:600;text-transform:uppercase;letter-spacing:.01em;line-height:1.2}
+.srv-d{color:#6e6759;font-size:.98rem;margin-top:4px}
+.infos{position:relative;background:radial-gradient(circle at 10% 90%,rgba(242,169,59,.30),transparent 50%),linear-gradient(160deg,#2c1f09 0%,var(--ac-dk) 70%);color:var(--txt);padding:calc(var(--pad) + 40px) 0 0;overflow:hidden}
+.infos::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent 0 40px,rgba(242,169,59,.06) 40px 41px);pointer-events:none}
+.infos-g{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:56px;padding-bottom:var(--pad)}
+.hl{list-style:none;border-top:1px solid rgba(245,239,228,.15)}
+.hl li{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid rgba(245,239,228,.15);font-size:1rem}
+.hl li b{font-weight:600;color:var(--ac)}
+.end{font-size:clamp(1.1rem,2vw,1.4rem);font-weight:500;line-height:1.4;margin-bottom:12px}
+.end-s{color:#d8ccb6;margin-bottom:32px}
+.tel{display:inline-flex;align-items:center;gap:10px;margin-top:24px;color:var(--txt);font-weight:500;transition:color 200ms}
+.tel:hover{color:var(--ac)}
+.rod{position:relative;border-top:1px solid rgba(245,239,228,.15);padding:24px 0;font-size:.9rem;color:#cbbfa8}
+.rod-in{max-width:1140px;margin:0 auto;padding:0 24px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.fab{position:fixed;right:24px;bottom:24px;width:56px;height:56px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 14px 30px -10px rgba(37,211,102,.6);transition:transform 200ms;z-index:10}
+.fab:hover{transform:translateY(-3px)}
+@media (max-width:760px){
+.nav .nav-link{display:none}
+.nav{gap:0}
+.topo{padding:150px 0 130px}
+.barra{grid-template-columns:1fr}
+.info{border-right:0;border-bottom:1px solid var(--line);padding:22px 24px}
+.info:last-child{border-bottom:0}
+.grid2,.infos-g{grid-template-columns:1fr;gap:20px}
+.grid2>*{grid-column:auto;grid-row:auto}
+.srv{padding:22px;gap:18px}
+.circ{width:64px;height:64px}
+.acoes .btn{width:100%;justify-content:center}
+.cab-in{padding:20px 20px}
+.wrap,.rod-in{padding:0 20px}
+.hl li{font-size:.95rem}
 }
 </style>
 </head>
 <body>
-
-<header class="site-header" id="topo">
-  <div class="container header-inner">
-    <a href="#topo" class="brand" aria-label="Auto Center Pista Livre, início">
-      <span class="monogram">PL</span>
-      <span class="brand-name">Auto Center<br>Pista Livre</span>
-    </a>
-    <nav class="nav" id="menu" aria-label="Principal">
-      <a href="#servicos">Serviços</a>
-      <a href="#como-funciona">Como funciona</a>
-      <a href="#avaliacao">Avaliação</a>
-      <a href="#localizacao">Localização</a>
-      <a href="#horarios">Horários</a>
-      <a class="btn btn-primary btn-sm nav-cta" href="https://wa.me/?text=Ol%C3%A1%2C%20vi%20o%20site%20de%20voc%C3%AAs%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg>
-        WhatsApp
-      </a>
-    </nav>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
-      <svg class="i-open" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
-      <svg class="i-close" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
-    </button>
-  </div>
+<header class="cab">
+<div class="cab-in">
+<a href="#topo" class="logo"><span class="mono">PL</span><span>Auto Center Pista Livre</span></a>
+<nav class="nav">
+<a href="#servicos" class="nav-link">Serviços</a>
+<a href="#contato" class="nav-link">Contato</a>
+<a href="https://wa.me/?text=Ol%C3%A1.%20Vi%20o%20site%20de%20voc%C3%AAs%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener" class="btn btn-ac btn-sm">Falar no WhatsApp</a>
+</nav>
+</div>
 </header>
 
-<main>
-
-<section class="hero" id="inicio">
-  <div class="pattern hero-bg" aria-hidden="true"><span class="hero-ghost">PL</span></div>
-  <div class="container hero-content">
-    <span class="eyebrow reveal">Oficina mecânica em Santo André</span>
-    <h1 class="reveal">Seu carro na pista, sem perder o dia.</h1>
-    <p class="hero-sub reveal">Revisão, troca de óleo, freios e suspensão para quem mora ou trabalha no Jardim. Fale pelo WhatsApp e combine o melhor horário.</p>
-    <div class="hero-actions reveal">
-      <a class="btn btn-primary" href="https://wa.me/?text=Ol%C3%A1%2C%20vi%20o%20site%20de%20voc%C3%AAs%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg>
-        Chamar no WhatsApp
-      </a>
-      <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Av.%20Industrial%2C%201450%20-%20Jardim%2C%20Santo%20Andr%C3%A9%20-%20SP" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
-        Como chegar
-      </a>
-    </div>
-    <p class="hero-phone reveal">Prefere ligar? <a href="tel:+551100000000">(11) 0000-0000</a></p>
-  </div>
-
-  <div class="container hero-bar reveal">
-    <div class="info-card">
-      <div class="info-item">
-        <span class="info-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></span>
-        <div>
-          <div class="info-label">Avaliação no Google</div>
-          <div class="info-value">4,9 de 5</div>
-          <div class="info-sub">58 avaliações</div>
-        </div>
-      </div>
-      <div class="info-item">
-        <span class="info-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>
-        <div>
-          <div class="info-label">Horário de hoje</div>
-          <div class="info-value" id="hojeHoras">Verificando</div>
-          <div class="info-sub" id="hojeStatus">Consultando horário</div>
-        </div>
-      </div>
-      <div class="info-item">
-        <span class="info-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg></span>
-        <div>
-          <div class="info-label">Bairro</div>
-          <div class="info-value">Jardim</div>
-          <div class="info-sub">Santo André, SP</div>
-        </div>
-      </div>
-    </div>
-  </div>
+<section class="topo" id="topo">
+<div class="wrap topo-in">
+<p class="sobre">Oficina mecânica no Jardim, Santo André</p>
+<h1 class="h1">Seu carro rodando <span>seguro</span>, sem sustos na estrada</h1>
+<p class="lead">Revisão, troca de óleo, freios e suspensão feitos com diagnóstico claro antes de qualquer serviço. Você sabe o que está sendo feito e por quê.</p>
+<div class="acoes">
+<a href="https://wa.me/?text=Ol%C3%A1.%20Vi%20o%20site%20de%20voc%C3%AAs%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener" class="btn btn-ac"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg>Chamar no WhatsApp</a>
+<a href="#contato" class="btn btn-ln">Como chegar<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+</div>
+</div>
 </section>
 
-<section class="section services" id="servicos">
-  <div class="container">
-    <div class="section-head reveal">
-      <span class="eyebrow">Serviços</span>
-      <h2>Cuidado com o que faz o carro rodar bem.</h2>
-    </div>
+<div class="barra-wrap">
+<div class="wrap">
+<div class="barra">
+<div class="info">
+<span class="ico-q"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg></span>
+<div><div class="val">4,9 no Google</div><div class="leg">58 avaliações</div></div>
+</div>
+<div class="info">
+<span class="ico-q"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg></span>
+<div><div class="val">Jardim</div><div class="leg">Santo André, SP</div></div>
+</div>
+<div class="info">
+<span class="ico-q"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg></span>
+<div><div class="val">(11) 0000-0000</div><div class="leg">Telefone</div></div>
+</div>
+</div>
+</div>
+</div>
 
-    <article class="svc reveal">
-      <div class="svc-icon"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg></div>
-      <div class="svc-body">
-        <span class="svc-num">01</span>
-        <h3>Revisão completa</h3>
-        <p>Check-up geral para rodar com segurança. Verificamos o que está em dia e o que precisa de atenção antes que vire problema.</p>
-      </div>
-    </article>
-
-    <article class="svc rev reveal">
-      <div class="svc-icon"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
-      <div class="svc-body">
-        <span class="svc-num">02</span>
-        <h3>Troca de óleo</h3>
-        <p>Troca rápida, com produtos de qualidade para o motor do seu carro. Você volta para a rua em pouco tempo.</p>
-      </div>
-    </article>
-
-    <article class="svc reveal">
-      <div class="svc-icon"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></div>
-      <div class="svc-body">
-        <span class="svc-num">03</span>
-        <h3>Freios e suspensão</h3>
-        <p>Diagnóstico e reparo com explicação clara do que está acontecendo com o seu carro, antes de qualquer decisão.</p>
-      </div>
-    </article>
-
-    <article class="svc rev reveal">
-      <div class="svc-icon"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div>
-      <div class="svc-body">
-        <span class="svc-num">04</span>
-        <h3>Orçamento sem compromisso</h3>
-        <p>Conte o que está acontecendo pelo WhatsApp e receba a orientação sem compromisso. Você decide depois.</p>
-      </div>
-    </article>
-  </div>
+<section class="servicos" id="servicos">
+<div class="wrap">
+<h2 class="sec-t">O que a gente faz na Pista Livre</h2>
+<p class="sec-s">Serviços para manter o carro em dia, com peças de qualidade e um orçamento explicado antes de começar.</p>
+<div class="grid2">
+<div class="srv">
+<span class="circ"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span>
+<div><div class="srv-n">Revisão completa</div><p class="srv-d">Check-up geral para você rodar com segurança.</p></div>
+</div>
+<div class="srv">
+<span class="circ"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/></svg></span>
+<div><div class="srv-n">Troca de óleo</div><p class="srv-d">Rápida, com óleo e filtro de qualidade.</p></div>
+</div>
+<div class="srv">
+<span class="circ"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg></span>
+<div><div class="srv-n">Freios e suspensão</div><p class="srv-d">Diagnóstico preciso e reparo com peças confiáveis.</p></div>
+</div>
+<div class="srv">
+<span class="circ"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+<div><div class="srv-n">Orçamento sem compromisso</div><p class="srv-d">Fale com a gente pelo WhatsApp e saiba o valor antes.</p></div>
+</div>
+</div>
+</div>
 </section>
 
-<section class="section" id="como-funciona">
-  <div class="container">
-    <div class="section-head reveal">
-      <span class="eyebrow">Como funciona</span>
-      <h2>Começar é mais simples do que parece.</h2>
-    </div>
-    <div class="steps">
-      <div class="step reveal">
-        <span class="step-n">1</span>
-        <div class="step-body">
-          <h3>Chame no WhatsApp ou ligue</h3>
-          <p>Conte o que está acontecendo com o carro, com modelo e ano. Quanto mais detalhe, melhor a orientação.</p>
-        </div>
-      </div>
-      <div class="step reveal">
-        <span class="step-n">2</span>
-        <div class="step-body">
-          <h3>Combine o melhor horário ou pedido</h3>
-          <p>Escolha um horário que caiba na sua rotina ou peça o orçamento antes de decidir qualquer coisa.</p>
-        </div>
-      </div>
-      <div class="step reveal">
-        <span class="step-n">3</span>
-        <div class="step-body">
-          <h3>Venha até nós</h3>
-          <p>Estamos na Av. Industrial, 1450, no Jardim, em Santo André. Traga o carro e a equipe cuida do resto.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="avaliacao" style="padding-top:0">
-  <div class="container">
-    <div class="section-head reveal">
-      <span class="eyebrow">Avaliação</span>
-      <h2>Nota dos clientes no Google.</h2>
-    </div>
-    <div class="rating reveal">
-      <div class="score"><span>4,9</span><small>de 5</small></div>
-      <div class="rating-info">
-        <div class="stars" style="--s:28px" role="img" aria-label="Nota 4,9 de 5 estrelas">
-          <div class="stars-row stars-base">
-            <svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>
-            <svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>
-            <svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>
-            <svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>
-            <svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>
-          </div>
-          <div class="stars-row stars-fill" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>
-            <svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>
-            <svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>
-            <svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>
-            <svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>
-          </div>
-        </div>
-        <p class="rating-text">Com base em <strong>58 avaliações</strong> no Google.</p>
-        <a class="btn btn-ghost btn-sm" href="https://www.google.com/maps/search/?api=1&amp;query=Av.%20Industrial%2C%201450%20-%20Jardim%2C%20Santo%20Andr%C3%A9%20-%20SP" target="_blank" rel="noopener">Ver no Google Maps</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="localizacao" style="padding-top:0">
-  <div class="container loc-grid">
-    <div class="loc reveal">
-      <span class="eyebrow">Localização</span>
-      <h2>Fácil de chegar, na Av. Industrial.</h2>
-      <div class="address">
-        <span class="info-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg></span>
-        <div>
-          <strong>Av. Industrial, 1450</strong>
-          <span>Jardim, Santo André - SP</span>
-        </div>
-      </div>
-      <a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&amp;query=Av.%20Industrial%2C%201450%20-%20Jardim%2C%20Santo%20Andr%C3%A9%20-%20SP" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
-        Como chegar
-      </a>
-      <div class="map">
-        <iframe src="https://maps.google.com/maps?q=Av.%20Industrial%2C%201450%20-%20Jardim%2C%20Santo%20Andr%C3%A9%20-%20SP&amp;output=embed" loading="lazy" title="Mapa da Auto Center Pista Livre"></iframe>
-      </div>
-    </div>
-
-    <aside class="hours-card reveal" id="horarios">
-      <h3 class="card-title">Horários</h3>
-      <div class="status" id="statusPill">Verificando horário</div>
-      <p class="status-sub" id="statusSub">Consultando os horários</p>
-      <ul class="hours">
-        <li data-dia="1" class="fechado"><span>Segunda-feira</span><span>Fechado</span></li>
-        <li data-dia="2"><span>Terça-feira</span><span>09:00 – 19:00</span></li>
-        <li data-dia="3"><span>Quarta-feira</span><span>09:00 – 19:00</span></li>
-        <li data-dia="4"><span>Quinta-feira</span><span>09:00 – 19:00</span></li>
-        <li data-dia="5"><span>Sexta-feira</span><span>09:00 – 20:00</span></li>
-        <li data-dia="6"><span>Sábado</span><span>08:00 – 17:00</span></li>
-        <li data-dia="0" class="fechado"><span>Domingo</span><span>Fechado</span></li>
-      </ul>
-    </aside>
-  </div>
-</section>
-
-<section class="cta" id="contato">
-  <div class="pattern" aria-hidden="true"></div>
-  <div class="container cta-inner reveal">
-    <span class="eyebrow">Fale com a gente</span>
-    <h2>Conte o problema. A gente te orienta.</h2>
-    <p>Mande uma mensagem com o modelo do carro e o que está acontecendo. Você recebe a orientação e o orçamento sem compromisso.</p>
-    <div class="hero-actions">
-      <a class="btn btn-primary" href="https://wa.me/?text=Ol%C3%A1%2C%20vi%20o%20site%20de%20voc%C3%AAs%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg>
-        Chamar no WhatsApp
-      </a>
-      <a class="btn btn-ghost" href="tel:+551100000000">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg>
-        (11) 0000-0000
-      </a>
-    </div>
-  </div>
-</section>
-
-</main>
-
-<footer class="footer">
-  <div class="container footer-grid">
-    <div class="f-brand">
-      <a href="#topo" class="brand" aria-label="Voltar ao topo">
-        <span class="monogram">PL</span>
-        <span class="brand-name">Auto Center<br>Pista Livre</span>
-      </a>
-      <p>Oficina mecânica no Jardim, em Santo André. Revisão, troca de óleo, freios e suspensão.</p>
-    </div>
-    <div>
-      <h4>Endereço</h4>
-      <p>Av. Industrial, 1450<br>Jardim, Santo André - SP</p>
-    </div>
-    <div>
-      <h4>Contato</h4>
-      <p><a href="tel:+551100000000">(11) 0000-0000</a><br><a href="https://wa.me/?text=Ol%C3%A1%2C%20vi%20o%20site%20de%20voc%C3%AAs%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener">WhatsApp</a></p>
-    </div>
-  </div>
-  <div class="container footer-bottom">
-    <span>© <span id="ano"></span> Auto Center Pista Livre</span>
-  </div>
+<section class="infos" id="contato">
+<div class="wrap infos-g">
+<div>
+<h2 class="sec-t">Horário de atendimento</h2>
+<ul class="hl">
+<li>Segunda <b>Fechado</b></li>
+<li>Terça a quinta <b>09:00 – 19:00</b></li>
+<li>Sexta <b>09:00 – 20:00</b></li>
+<li>Sábado <b>08:00 – 17:00</b></li>
+<li>Domingo <b>Fechado</b></li>
+</ul>
+</div>
+<div>
+<h2 class="sec-t">Onde estamos</h2>
+<p class="end">Av. Industrial, 1450<br>Jardim, Santo André - SP</p>
+<p class="end-s">Venha até a oficina ou peça o orçamento pelo WhatsApp.</p>
+<div class="acoes">
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Av.%20Industrial%2C%201450%20-%20Jardim%2C%20Santo%20Andr%C3%A9%20-%20SP" target="_blank" rel="noopener" class="btn btn-ac">Como chegar<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+</div>
+<a href="tel:+551100000000" class="tel"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg>(11) 0000-0000</a>
+</div>
+</div>
+<footer class="rod">
+<div class="rod-in"><span>Auto Center Pista Livre</span><span id="ano">© </span></div>
 </footer>
+</section>
 
-<a class="fab" href="https://wa.me/?text=Ol%C3%A1%2C%20vi%20o%20site%20de%20voc%C3%AAs%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener" aria-label="Chamar no WhatsApp">
-  <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg>
-</a>
+<a href="https://wa.me/?text=Ol%C3%A1.%20Vi%20o%20site%20de%20voc%C3%AAs%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener" class="fab" aria-label="Chamar no WhatsApp"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg></a>
 
 <script>
-(function(){
-  var root = document.documentElement;
-  root.classList.add('js');
-
-  var header = document.querySelector('.site-header');
-  function onScroll(){ header.classList.toggle('scrolled', window.scrollY > 24); }
-  window.addEventListener('scroll', onScroll, {passive:true});
-  onScroll();
-
-  var toggle = document.querySelector('.menu-toggle');
-  var nav = document.getElementById('menu');
-  toggle.addEventListener('click', function(){
-    var open = nav.classList.toggle('open');
-    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    toggle.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
-  });
-  nav.querySelectorAll('a').forEach(function(a){
-    a.addEventListener('click', function(){
-      nav.classList.remove('open');
-      toggle.setAttribute('aria-expanded', 'false');
-      toggle.setAttribute('aria-label', 'Abrir menu');
-    });
-  });
-
-  var items = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-      });
-    }, {threshold: 0.12, rootMargin: '0px 0px -40px 0px'});
-    items.forEach(function(el){ io.observe(el); });
-  } else {
-    items.forEach(function(el){ el.classList.add('in'); });
-  }
-
-  var DIAS = ['Domingo','Segunda-feira','Terça-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sábado'];
-  var HORARIOS = {0:null, 1:null, 2:[9,19], 3:[9,19], 4:[9,19], 5:[9,20], 6:[8,17]};
-  function hora(h){ return String(h).padStart(2,'0') + ':00'; }
-
-  var agora = new Date(new Date().toLocaleString('en-US', {timeZone: 'America/Sao_Paulo'}));
-  var dia = agora.getDay();
-  var minutos = agora.getHours() * 60 + agora.getMinutes();
-  var hoje = HORARIOS[dia];
-  var aberto = !!hoje && minutos >= hoje[0] * 60 && minutos < hoje[1] * 60;
-
-  var proximo = '';
-  if (!aberto) {
-    for (var i = 0; i <= 7; i++) {
-      var d = (dia + i) % 7;
-      var hh = HORARIOS[d];
-      if (!hh) continue;
-      if (i === 0 && minutos >= hh[0] * 60) continue;
-      if (i === 0) proximo = 'abre hoje às ' + hora(hh[0]);
-      else if (i === 1) proximo = 'abre amanhã às ' + hora(hh[0]);
-      else proximo = 'abre ' + (d === 6 ? 'no ' : 'na ') + DIAS[d].toLowerCase() + ' às ' + hora(hh[0]);
-      break;
-    }
-  }
-
-  var statusTxt = aberto ? 'Aberto agora' : 'Fechado agora';
-  var subTxt = aberto ? 'Fecha às ' + hora(hoje[1]) : proximo.charAt(0).toUpperCase() + proximo.slice(1);
-
-  var pill = document.getElementById('statusPill');
-  pill.textContent = statusTxt;
-  pill.classList.toggle('open', aberto);
-  document.getElementById('statusSub').textContent = subTxt;
-
-  document.getElementById('hojeHoras').textContent = hoje ? hora(hoje[0]) + ' – ' + hora(hoje[1]) : 'Fechado hoje';
-  document.getElementById('hojeStatus').textContent = aberto ? statusTxt + ' · ' + subTxt.toLowerCase() : statusTxt + ' · ' + proximo;
-
-  document.querySelectorAll('.hours li').forEach(function(li){
-    if (Number(li.getAttribute('data-dia')) === dia) {
-      li.classList.add('hoje');
-      var tag = document.createElement('span');
-      tag.className = 'tag';
-      tag.textContent = 'Hoje';
-      li.firstElementChild.appendChild(tag);
-    }
-  });
-
-  document.getElementById('ano').textContent = new Date().getFullYear();
-})();
+document.getElementById('ano').textContent='© '+new Date().getFullYear();
 </script>
 <div style="position:fixed;left:16px;bottom:16px;z-index:2147483647;font:500 12px/1.2 system-ui,-apple-system,sans-serif;background:rgba(17,17,20,.82);color:#fff;padding:8px 12px;border-radius:999px;pointer-events:none">Exemplo criado com o NexLead · dados fictícios</div>
 </body>

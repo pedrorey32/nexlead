@@ -1,9 +1,9 @@
 "use client";
 
-// Botão "Gerar site": primeiro abre uma janela para o assinante ESCOLHER o
+// Botão "Gerar prévia do site": primeiro abre uma janela para o assinante ESCOLHER o
 // estilo do site (4 modelos, veja src/lib/gerador-site/estilos.ts). Depois pede
 // ao servidor para criar o site e mostra o progresso (etapas, barra, tempo e
-// dicas de venda; a IA leva 2 a 4 minutos). Quando termina, abre o site.
+// dicas de venda; a IA leva menos de 1 minuto). Quando termina, abre o site.
 // Pode receber o id do lead salvo (leadId) ou o id do Google (placeId).
 import { useEffect, useState } from "react";
 import Image from "next/image";
@@ -23,31 +23,31 @@ import { ESTILOS_DE_SITE } from "@/lib/gerador-site/estilos";
 import { cn } from "@/lib/utils";
 
 // Etapas mostradas enquanto o site é criado. "aPartirDe" = segundos desde o
-// início em que a etapa começa. A IA leva de 2 a 4 minutos, então as etapas
-// se espalham por esse tempo (antes passavam em 10 s e pareciam travadas).
+// início em que a etapa começa. A prévia leva de 20 a 50 segundos, então as etapas
+// se espalham por esse tempo.
 const ETAPAS = [
   { frase: "Lendo as informações do comércio…", aPartirDe: 0 },
-  { frase: "Escolhendo as cores e as fontes…", aPartirDe: 12 },
-  { frase: "Planejando o layout no estilo escolhido…", aPartirDe: 35 },
-  { frase: "Escrevendo os textos e os serviços…", aPartirDe: 70 },
-  { frase: "Montando a versão para celular…", aPartirDe: 120 },
-  { frase: "Dando os toques finais…", aPartirDe: 165 },
+  { frase: "Escolhendo as cores e as fontes…", aPartirDe: 4 },
+  { frase: "Planejando o layout no estilo escolhido…", aPartirDe: 10 },
+  { frase: "Escrevendo os textos e os serviços…", aPartirDe: 18 },
+  { frase: "Montando a versão para celular…", aPartirDe: 28 },
+  { frase: "Dando os toques finais…", aPartirDe: 38 },
 ];
 
 // Dicas de venda que vão trocando enquanto o assinante espera.
 const DICAS = [
-  "Mande o link do site pelo WhatsApp junto com um print da página: o dono vê na hora como ficou.",
+  "Mande o link da prévia pelo WhatsApp junto com um print da página: o dono vê na hora como ficou.",
   "Sites para comércios locais costumam ser vendidos entre R$ 300 e R$ 1.000.",
   "Ofereça manutenção mensal (trocar fotos, horários e preços): é uma renda que se repete todo mês.",
-  "Antes de enviar, use \"Editar site\" para trocar as fotos pelas do próprio comércio.",
+  "Antes de enviar, use \"Editar site\" para colocar fotos do próprio comércio.",
   "O melhor horário para chamar é quando o comércio está aberto, mas fora do horário de pico.",
   "Comece a conversa elogiando algo real do comércio, como a nota no Google.",
 ];
 
 // Barra de progresso: sobe rápido no começo e vai desacelerando, sem chegar a
-// 100% antes de o site ficar pronto (com 3 minutos fica em ~88%).
+// 100% antes de o site ficar pronto (com 40 segundos fica em ~82%).
 function calcularProgresso(segundos: number) {
-  return Math.round(95 * (1 - Math.exp(-segundos / 70)));
+  return Math.round(95 * (1 - Math.exp(-segundos / 20)));
 }
 
 // Mostra os segundos como "1:05".
@@ -61,7 +61,7 @@ export function BotaoGerarSite({
   leadId,
   placeId,
   antesDeGerar,
-  texto = "Gerar site",
+  texto = "Gerar prévia",
   className,
   size,
   variant,
@@ -91,7 +91,7 @@ export function BotaoGerarSite({
     const relogio = setInterval(() => {
       const passou = Math.floor((Date.now() - inicio) / 1000);
       setSegundos(passou);
-      document.title = `(${formatarTempo(passou)}) Criando site… | NexLead`;
+      document.title = `(${formatarTempo(passou)}) Criando prévia… | NexLead`;
     }, 1000);
     function avisarAoSair(evento: BeforeUnloadEvent) {
       evento.preventDefault(); // o navegador mostra "Sair do site?"
@@ -122,13 +122,13 @@ export function BotaoGerarSite({
       });
       const dados = await resposta.json().catch(() => ({}));
       if (!resposta.ok) {
-        toast.error(dados.erro ?? "Não foi possível gerar o site.");
+        toast.error(dados.erro ?? "Não foi possível gerar a prévia.");
         return;
       }
       toast.success(
         dados.demonstracao
           ? "Site de demonstração criado! (sem IA e sem gastar crédito)"
-          : "Site criado com IA!",
+          : "Prévia criada com IA!",
       );
       router.push(`/painel/sites/${dados.id}`);
       router.refresh(); // atualiza os créditos no menu
@@ -224,9 +224,9 @@ export function BotaoGerarSite({
                 <Sparkles className="size-8" />
               </span>
             </span>
-            <DialogTitle className="text-xl">Criando o site de {nomeComercio}</DialogTitle>
+            <DialogTitle className="text-xl">Criando a prévia do site de {nomeComercio}</DialogTitle>
             <DialogDescription>
-              Costuma levar de 2 a 4 minutos. Não feche esta página.
+              Costuma levar menos de 1 minuto. Não feche esta página.
             </DialogDescription>
           </DialogHeader>
 

@@ -1,8 +1,8 @@
-// Galeria "Sites que você vai entregar" da página inicial.
-// Mostra miniaturas de sites REAIS gerados pela IA do NexLead, para comércios
+// Galeria "Prévias que você vai mostrar" da página inicial.
+// Mostra miniaturas de prévias REAIS geradas pela IA do NexLead, para comércios
 // fictícios (telefones e WhatsApp trocados por números inválidos).
-// Arquivos em public/exemplos/: NOME.html (site completo) e NOME.webp (miniatura ~20 KB).
-// Para trocar um exemplo: gere um site novo, salve como NOME.html e tire um print
+// Arquivos em public/exemplos/: NOME.html (a página) e NOME.webp (miniatura ~20 KB).
+// Para trocar um exemplo: gere uma prévia nova, salve como NOME.html e tire um print
 // de 1440x960 reduzido para 800 px de largura em .webp.
 // Cada exemplo usa um dos 4 estilos (esqueletos) que o assinante pode escolher,
 // com o nome igual ao de src/lib/gerador-site/estilos.ts.
@@ -36,7 +36,7 @@ export function GaleriaExemplos() {
             <div className="overflow-hidden">
               <Image
                 src={`/exemplos/${exemplo.arquivo}.webp`}
-                alt={`Site de exemplo criado pelo NexLead para ${exemplo.nome}`}
+                alt={`Prévia de site criada pelo NexLead para ${exemplo.nome}`}
                 width={800}
                 height={533}
                 sizes="(min-width: 640px) 50vw, 100vw"
@@ -51,7 +51,7 @@ export function GaleriaExemplos() {
                 </p>
               </div>
               <span className="flex items-center gap-1.5 text-sm font-medium text-primary">
-                Ver site <ExternalLink className="size-4" />
+                Ver prévia <ExternalLink className="size-4" />
               </span>
             </div>
           </a>

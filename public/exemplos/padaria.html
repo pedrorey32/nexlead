@@ -3,598 +3,195 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Padaria Trigo Dourado | Pão quente no Centro de Santo André</title>
-<meta name="description" content="Padaria Trigo Dourado, no Centro de Santo André - SP. Pães fresquinhos, bolos e doces caseiros, lanches e encomendas para festas e aniversários.">
+<title>Padaria Trigo Dourado | Centro, Santo André - SP</title>
+<meta name="description" content="Padaria Trigo Dourado no Centro de Santo André - SP. Pães fresquinhos, bolos e doces caseiros e encomendas para festas.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#faf6ef;
-  --surface:#fffdf9;
-  --band:#f3ecdf;
-  --ink:#2b1d14;
-  --muted:#6b5a4c;
-  --line:#e7dccb;
-  --accent:#b5591a;
-  --accent-ink:#974514;
-  --accent-soft:rgba(217,122,43,.14);
-  --glow:#eaa368;
-  --olive:#56643a;
-  --whats:#25d366;
-  --r:18px;
-  --serif:"Fraunces",Georgia,"Times New Roman",serif;
-  --sans:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --shadow:0 20px 60px -20px rgba(43,29,20,.25);
-  --wrap:1140px;
-}
+:root{--acc:#d97a2b;--acc-s:rgba(217,122,43,.14);--bg:#faf7f2;--card:#fff;--ink:#2a1d14;--mut:#6b5a4c;--line:#ebe2d6;--wa:#25d366;--r:20px;--serif:"Fraunces",Georgia,serif;--sans:"DM Sans",system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
-[hidden]{display:none!important}
-html{scroll-behavior:smooth;scroll-padding-top:88px}
-body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:1rem;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-img,svg{display:block;flex-shrink:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:1rem;line-height:1.65;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
-a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
-.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px;width:100%}
-section{padding:112px 0;position:relative}
-.eyebrow{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent-ink);margin-bottom:16px}
-h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.08;letter-spacing:-.02em;color:var(--ink)}
-h1{font-size:clamp(2.4rem,6vw,4.5rem);letter-spacing:-.03em;line-height:1.05}
-h2{font-size:clamp(2rem,4vw,3rem)}
-h3{font-size:1.375rem;letter-spacing:-.01em;line-height:1.2}
-p{color:var(--muted)}
-.accent-word{color:var(--accent)}
-
-.site-header{position:fixed;top:0;left:0;right:0;z-index:50;transition:background-color .2s,box-shadow .2s,backdrop-filter .2s}
-.site-header.scrolled{background:rgba(250,246,239,.82);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);box-shadow:0 1px 0 var(--line)}
-.header-inner{height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px}
-.brand{display:flex;align-items:center;gap:12px}
-.mono{width:40px;height:40px;border-radius:12px;background:var(--accent);color:#fff;display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:1rem;letter-spacing:.02em;flex-shrink:0}
-.brand-name{font-family:var(--serif);font-weight:600;font-size:1.125rem;letter-spacing:-.01em;color:var(--ink)}
-.nav{display:flex;gap:32px;align-items:center}
-.nav a{font-size:.9375rem;font-weight:500;color:var(--ink);position:relative;padding:6px 0}
-.nav a::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .2s}
-.nav a:hover::after{transform:scaleX(1)}
-.nav-extra{display:none!important}
-.header-right{display:flex;align-items:center;gap:12px}
-.menu-btn{display:none;width:44px;height:44px;border-radius:var(--r);border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;place-items:center}
-
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 26px;border-radius:var(--r);font-weight:600;font-size:1rem;font-family:var(--sans);border:1px solid transparent;cursor:pointer;white-space:nowrap;transition:transform .2s,background-color .2s,box-shadow .2s,color .2s,border-color .2s}
+svg{flex-shrink:0}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+.hdr{position:sticky;top:0;z-index:10;background:rgba(250,247,242,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hdr-in{display:flex;align-items:center;justify-content:space-between;height:80px;gap:24px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:600}
+.mono{width:44px;height:44px;border-radius:14px;background:var(--acc);color:#fff;display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:1.05rem;letter-spacing:.02em}
+.nav{display:flex;gap:32px;font-weight:500;color:var(--mut)}
+.nav a{transition:color .2s}
+.nav a:hover{color:var(--acc)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 26px;border-radius:var(--r);font-weight:600;font-size:1rem;border:1px solid transparent;transition:transform .2s,background .2s,color .2s,box-shadow .2s;white-space:nowrap}
 .btn:hover{transform:translateY(-2px)}
-.btn-sm{height:44px;padding:0 20px;font-size:.9375rem}
-.btn-primary{background:var(--accent);color:#fff;box-shadow:0 16px 30px -16px rgba(181,89,26,.7)}
-.btn-primary:hover{background:var(--accent-ink)}
-.btn-ghost{border-color:rgba(43,29,20,.22);color:var(--ink);background:transparent}
-.btn-ghost:hover{background:var(--surface);border-color:var(--ink)}
-.btn-light{background:#fff;color:var(--accent-ink);box-shadow:0 16px 30px -16px rgba(40,15,0,.45)}
-.btn-light:hover{background:#fbf1e8}
-
-.hero{min-height:auto;display:flex;align-items:center;padding:152px 0 104px;overflow:hidden;background-image:radial-gradient(rgba(43,29,20,.10) 1px,transparent 1.2px);background-size:24px 24px}
-.blob{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none;z-index:0}
-.blob-a{width:520px;height:520px;right:-140px;top:-120px;background:var(--glow);opacity:.45;animation:drift 18s ease-in-out infinite alternate}
-.blob-b{width:380px;height:380px;left:-160px;bottom:-140px;background:var(--olive);opacity:.16;animation:drift 22s ease-in-out infinite alternate-reverse}
-@keyframes drift{from{transform:translate(0,0)}to{transform:translate(30px,-24px)}}
-.hero .wrap{position:relative;z-index:1}
-.hero-grid{display:grid;grid-template-columns:3fr 2fr;gap:64px;align-items:center}
-.hero-copy h1{margin-bottom:24px}
-.lead{font-size:clamp(1.0625rem,1.6vw,1.1875rem);max-width:540px;margin-bottom:40px}
-.actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:48px}
-.facts{display:flex;flex-wrap:wrap;gap:16px 32px;list-style:none}
-.facts li{display:flex;align-items:center;gap:10px;font-size:.9375rem;font-weight:500;color:var(--ink)}
-.facts svg{color:var(--accent)}
-
-.hero-card{position:relative;justify-self:end;width:100%;max-width:400px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:36px;box-shadow:var(--shadow);transition:transform .3s}
-.hero-card:hover{transform:translateY(-4px)}
-.card-top{display:flex;align-items:center;gap:16px;padding-bottom:24px;margin-bottom:24px;border-bottom:1px solid var(--line)}
-.mono-lg{width:64px;height:64px;font-size:1.375rem}
-.card-name{font-family:var(--serif);font-size:1.5rem;font-weight:600;line-height:1.15;color:var(--ink)}
-.card-cat{font-size:.875rem;color:var(--muted)}
-.card-list{list-style:none;display:grid;gap:18px;margin-bottom:28px}
-.card-list li{display:flex;gap:14px;align-items:flex-start;font-size:.9375rem;font-weight:500;color:var(--ink)}
-.card-list svg{color:var(--accent);margin-top:2px}
-.card-list small{display:block;color:var(--muted);font-size:.875rem;font-weight:400}
-.card-list a:hover{color:var(--accent-ink)}
-.status{display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;font-size:.9375rem;font-weight:600;background:var(--band);color:var(--ink)}
-.status::before{content:"";width:9px;height:9px;border-radius:50%;background:#a8998a;flex-shrink:0}
-.status.open{background:rgba(86,100,58,.12);color:var(--olive)}
-.status.open::before{background:var(--olive);box-shadow:0 0 0 4px rgba(86,100,58,.2)}
-.card-status{display:flex;width:100%;justify-content:center}
-
-.sec-head{max-width:680px;margin-bottom:56px}
-.sec-head h2{margin-bottom:0}
-.sec-head.center{text-align:center;margin-left:auto;margin-right:auto}
-
-.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.svc{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:36px 32px;transition:transform .3s,box-shadow .3s,border-color .3s}
-.svc:hover{transform:translateY(-4px);box-shadow:0 24px 50px -30px rgba(43,29,20,.35);border-color:#dcc9ab}
-.svc .num{position:absolute;top:28px;right:28px;font-size:.875rem;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
-.ico{width:52px;height:52px;border-radius:var(--r);background:var(--accent-soft);color:var(--accent-ink);display:grid;place-items:center;margin-bottom:28px}
-.svc h3{margin-bottom:10px}
-.svc p{font-size:.9375rem}
-.svc-wide{grid-column:1/-1;display:flex;align-items:center;gap:32px}
-.svc-wide .ico{margin:0}
-.svc-wide .num{top:auto;bottom:28px}
-
-.dif-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:48px}
-.dif{border-top:1px solid var(--accent);padding-top:32px}
-.dif .ico{background:transparent;padding:0;width:auto;height:auto;margin-bottom:20px;color:var(--accent)}
-.dif h3{margin-bottom:12px}
-.dif p{font-size:.9375rem}
-
-.rating{background:var(--band)}
-.rating-box{max-width:560px;margin:0 auto;text-align:center}
-.rating-score{font-family:var(--serif);font-size:clamp(5rem,12vw,8rem);font-weight:600;line-height:1;letter-spacing:-.04em;color:var(--ink);margin-bottom:20px}
-.stars{display:flex;justify-content:center;gap:8px;margin-bottom:20px}
-.star{position:relative;display:inline-block;width:32px;height:32px}
-.star svg{width:32px;height:32px}
-.star .base{color:#d6c3a2}
-.star .fill{position:absolute;left:0;top:0;height:100%;overflow:hidden;color:var(--accent)}
-.rating-meta{font-size:1.0625rem;color:var(--muted);margin-bottom:28px}
-.link-arrow{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--accent-ink);transition:gap .2s}
-.link-arrow:hover{gap:12px;text-decoration:underline;text-underline-offset:4px}
-
-.hours-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
-.hours-grid h2{margin-bottom:20px}
-.hours-note{margin-top:20px;font-size:.9375rem;max-width:420px}
-.hours-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 32px;box-shadow:var(--shadow)}
-table{width:100%;border-collapse:collapse}
-th,td{padding:18px 0;border-bottom:1px solid var(--line);font-size:1rem;text-align:left}
-tr:last-child th,tr:last-child td{border-bottom:0}
-th{font-weight:500;color:var(--ink)}
-td{text-align:right;color:var(--muted);font-weight:500;font-variant-numeric:tabular-nums}
-tr.hoje th,tr.hoje td{color:var(--ink);font-weight:700}
-tr.hoje th::after{content:"Hoje";margin-left:12px;font-size:.6875rem;letter-spacing:.12em;text-transform:uppercase;background:var(--accent);color:#fff;border-radius:999px;padding:3px 9px;vertical-align:middle;font-weight:700}
-
-.loc-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:64px;align-items:center}
-.loc-grid h2{margin-bottom:0}
-.addr{list-style:none;display:grid;gap:22px;margin:32px 0 40px}
-.addr li{display:flex;gap:16px;align-items:flex-start}
-.addr svg{color:var(--accent);margin-top:2px}
-.addr strong{display:block;color:var(--ink);font-weight:600;font-size:1.0625rem}
-.addr span{color:var(--muted);font-size:.9375rem}
-.map{height:440px;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);background:var(--band)}
-.map iframe{width:100%;height:100%;border:0;display:block}
-
-.cta{background:var(--accent);padding:88px 0}
-.cta-inner{display:flex;align-items:center;justify-content:space-between;gap:40px;flex-wrap:wrap}
-.cta .eyebrow{color:rgba(255,255,255,.85)}
-.cta h2{color:#fff;max-width:640px;font-size:clamp(2rem,4vw,2.75rem)}
-
-.site-footer{background:var(--ink);color:#d9cdbb;padding:80px 0 0}
-.foot-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:48px;padding-bottom:56px}
-.site-footer h4{font-family:var(--sans);font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--glow);margin-bottom:20px;font-weight:700}
-.foot-about{color:#d9cdbb;font-size:.9375rem;margin-top:20px;max-width:320px}
-.foot-brand .brand-name{color:#fff}
-.foot-list{list-style:none;display:grid;gap:12px;font-size:.9375rem;color:#d9cdbb}
-.foot-list li{display:flex;justify-content:space-between;gap:16px;max-width:300px}
-.foot-list li span:first-child{color:#f1e7d8}
-.foot-list a{display:inline-flex;align-items:center;gap:10px;transition:color .2s}
-.foot-list a:hover{color:#fff}
-.foot-bottom{border-top:1px solid rgba(255,255,255,.12);padding:24px 0;font-size:.875rem;color:#a89a88;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-
-.wa-float{position:fixed;right:24px;bottom:24px;width:56px;height:56px;border-radius:50%;background:var(--whats);color:#fff;display:grid;place-items:center;box-shadow:0 16px 30px -12px rgba(37,211,102,.6);z-index:40;transition:transform .2s}
-.wa-float:hover{transform:scale(1.06)}
-
-.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
-.js .reveal.in{opacity:1;transform:none}
-
-@media (max-width:1024px){
-  .hero-grid{gap:48px}
-  .svc-grid{grid-template-columns:repeat(2,1fr)}
-  .dif-grid{gap:32px}
-}
-@media (max-width:900px){
-  .nav{position:absolute;top:72px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:8px 24px 24px;background:var(--bg);border-bottom:1px solid var(--line);display:none;box-shadow:0 20px 40px -30px rgba(43,29,20,.3)}
-  .nav.open{display:flex}
-  .nav a{padding:16px 0;border-bottom:1px solid var(--line);font-size:1rem}
-  .nav a::after{display:none}
-  .nav-extra{display:flex!important;color:var(--accent-ink)!important;font-weight:600!important;border-bottom:0!important}
-  .header-cta{display:none}
-  .menu-btn{display:grid}
-  .hero-grid{grid-template-columns:1fr;gap:56px}
-  .hero-card{justify-self:start}
-  .hours-grid,.loc-grid{grid-template-columns:1fr;gap:48px}
-  .dif-grid{grid-template-columns:1fr;gap:40px}
-  .foot-grid{grid-template-columns:1fr 1fr;gap:40px}
-  .foot-grid > div:first-child{grid-column:1/-1}
-}
-@media (max-width:640px){
-  section{padding:72px 0}
-  .cta{padding:72px 0}
-  .hero{padding:124px 0 72px}
-  .actions{margin-bottom:40px}
-  .actions .btn{width:100%}
-  .sec-head{margin-bottom:40px}
-  .svc-grid{grid-template-columns:1fr}
-  .svc{padding:30px 26px}
-  .svc-wide{flex-direction:column;align-items:flex-start;gap:24px}
-  .svc-wide .num{top:28px;bottom:auto}
-  .hero-card{padding:28px}
-  .hours-card{padding:8px 22px}
-  .map{height:340px}
-  .cta-inner .btn{width:100%}
-  .foot-grid{grid-template-columns:1fr}
-  .foot-list li{max-width:none}
-  .wa-float{right:18px;bottom:18px}
-}
-@media (prefers-reduced-motion: reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-  .js .reveal{opacity:1;transform:none}
+.btn:focus-visible,.fab:focus-visible,.nav a:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.btn-p{background:var(--acc);color:#fff;box-shadow:0 14px 30px -14px rgba(217,122,43,.8)}
+.btn-p:hover{background:#c66a22}
+.btn-s{border-color:var(--ink);color:var(--ink);background:transparent}
+.btn-s:hover{background:var(--ink);color:var(--bg)}
+.btn-hdr{height:44px;padding:0 20px;background:var(--ink);color:var(--bg);border-radius:14px;font-size:.95rem}
+.hero{position:relative;padding:88px 0 96px;overflow:hidden}
+.hero-blob{position:absolute;width:520px;height:520px;border-radius:50%;background:var(--acc);opacity:.16;filter:blur(90px);right:-120px;top:-80px;pointer-events:none}
+.hero-grid{position:relative;display:grid;grid-template-columns:60fr 40fr;gap:64px;align-items:center}
+.kicker{font-size:.8rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--acc);margin-bottom:24px}
+.hero-title{font-family:var(--serif);font-weight:700;font-size:clamp(2.4rem,6vw,4.5rem);line-height:1.05;letter-spacing:-.025em;margin-bottom:24px}
+.hero-sub{font-size:clamp(1rem,1.3vw,1.125rem);color:var(--mut);max-width:34em;margin-bottom:40px}
+.btns{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:48px}
+.facts{display:flex;flex-wrap:wrap;gap:32px;padding-top:32px;border-top:1px solid var(--line)}
+.fact{display:flex;align-items:center;gap:12px;font-size:.95rem;color:var(--mut)}
+.fact b{color:var(--ink);font-weight:600}
+.ico{width:44px;height:44px;border-radius:14px;background:var(--acc-s);color:var(--acc);display:grid;place-items:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 20px 60px -20px rgba(42,29,20,.25)}
+.hero-card{padding:40px 36px;text-align:left}
+.hero-card .mono{width:64px;height:64px;font-size:1.5rem;border-radius:20px;margin-bottom:24px}
+.hero-card h2{font-family:var(--serif);font-size:1.75rem;line-height:1.15;margin-bottom:24px}
+.line{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--line);color:var(--mut);font-size:.95rem}
+.line a{color:var(--ink);font-weight:600}
+.line svg{color:var(--acc);margin-top:2px}
+.sec{padding:96px 0}
+.sec-h{margin-bottom:48px;max-width:640px}
+.sec-h .kicker{margin-bottom:16px}
+.h2{font-family:var(--serif);font-weight:700;font-size:clamp(2rem,4vw,2.875rem);line-height:1.1;letter-spacing:-.02em}
+.svc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.svc{padding:32px 28px;transition:transform .2s,box-shadow .2s}
+.svc:hover{transform:translateY(-4px);box-shadow:0 28px 60px -24px rgba(42,29,20,.3)}
+.svc .ico{margin-bottom:24px;width:56px;height:56px;border-radius:16px}
+.svc h3{font-family:var(--serif);font-size:1.3rem;margin-bottom:8px}
+.svc p{color:var(--mut);font-size:.95rem;line-height:1.6}
+.info{display:grid;grid-template-columns:1fr 1fr;padding:56px;gap:56px;align-items:start}
+.info h3{font-family:var(--serif);font-size:1.5rem;margin-bottom:24px}
+.hours{list-style:none}
+.hours li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:.98rem}
+.hours li span:last-child{font-weight:600;white-space:nowrap}
+.addr{color:var(--mut);margin-bottom:12px;font-size:1.05rem}
+.addr b{color:var(--ink);font-weight:600}
+.info-side .btn{margin-top:24px}
+.ftr{border-top:1px solid var(--line);padding:32px 0;color:var(--mut);font-size:.9rem}
+.ftr .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.fab{position:fixed;right:24px;bottom:24px;width:56px;height:56px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;box-shadow:0 14px 30px -12px rgba(37,211,102,.7);transition:transform .2s;z-index:20}
+.fab:hover{transform:scale(1.06)}
+@media (max-width:1024px){.svc-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:760px){
+.nav{display:none}
+.hdr-in{height:72px}
+.hero{padding:56px 0 64px}
+.hero-grid{grid-template-columns:1fr;gap:48px}
+.hero-grid>*{grid-column:auto;grid-row:auto}
+.hero-card{padding:32px 26px}
+.sec{padding:64px 0}
+.svc-grid{grid-template-columns:1fr}
+.svc-grid>*{grid-column:auto;grid-row:auto}
+.info{grid-template-columns:1fr;padding:32px 24px;gap:40px}
+.info>*{grid-column:auto;grid-row:auto}
+.btns .btn{width:100%}
+.facts{gap:20px}
 }
 </style>
 </head>
 <body>
-
-<header class="site-header" id="topo">
-  <div class="wrap header-inner">
-    <a href="#topo" class="brand" aria-label="Padaria Trigo Dourado, voltar ao início">
-      <span class="mono">TD</span>
-      <span class="brand-name">Trigo Dourado</span>
-    </a>
-    <nav class="nav" id="menu" aria-label="Seções do site">
-      <a href="#servicos">Serviços</a>
-      <a href="#diferenciais">Diferenciais</a>
-      <a href="#horarios">Horários</a>
-      <a href="#localizacao">Localização</a>
-      <a class="nav-extra" href="https://wa.me/?text=Ol%C3%A1%2C%20vi%20o%20site%20de%20voc%C3%AAs%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener">Chamar no WhatsApp</a>
-    </nav>
-    <div class="header-right">
-      <a class="btn btn-primary btn-sm header-cta" href="https://wa.me/?text=Ol%C3%A1%2C%20vi%20o%20site%20de%20voc%C3%AAs%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg>
-        Chamar no WhatsApp
-      </a>
-      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
-        <svg class="i-menu" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
-        <svg class="i-close" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
-      </button>
-    </div>
-  </div>
+<header class="hdr">
+<div class="wrap hdr-in">
+<a href="#" class="brand" aria-label="Padaria Trigo Dourado">
+<span class="mono">TD</span><span>Padaria Trigo Dourado</span>
+</a>
+<nav class="nav" aria-label="Principal">
+<a href="#servicos">Serviços</a>
+<a href="#contato">Contato</a>
+</nav>
+<a class="btn btn-hdr" href="https://wa.me/?text=Ol%C3%A1!%20Vi%20o%20site%20de%20voc%C3%AAs%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener">Fale conosco</a>
+</div>
 </header>
 
-<section class="hero" id="inicio">
-  <div class="blob blob-a" aria-hidden="true"></div>
-  <div class="blob blob-b" aria-hidden="true"></div>
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <p class="eyebrow reveal">Padaria · Centro, Santo André</p>
-      <h1 class="reveal">Pão <span class="accent-word">quente</span> na hora que você precisa.</h1>
-      <p class="lead reveal">Pães fresquinhos, bolos caseiros e lanches no Centro de Santo André. Também fazemos encomendas para festas e aniversários.</p>
-      <div class="actions reveal">
-        <a class="btn btn-primary" href="https://wa.me/?text=Ol%C3%A1%2C%20vi%20o%20site%20de%20voc%C3%AAs%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg>
-          Pedir pelo WhatsApp
-        </a>
-        <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=Rua%20Coronel%20Oliveira%20Lima%2C%20310%20-%20Centro%2C%20Santo%20Andr%C3%A9%20-%20SP" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
-          Como chegar
-        </a>
-      </div>
-      <ul class="facts reveal">
-        <li>
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>
-          4,7 no Google · 214 avaliações
-        </li>
-        <li>
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
-          Rua Coronel Oliveira Lima, 310
-        </li>
-        <li>
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-          Funciona de segunda a domingo
-        </li>
-      </ul>
-    </div>
-
-    <aside class="hero-card reveal" aria-label="Dados da padaria">
-      <div class="card-top">
-        <span class="mono mono-lg" aria-hidden="true">TD</span>
-        <div>
-          <p class="card-name">Padaria Trigo Dourado</p>
-          <p class="card-cat">Padaria · Centro, Santo André</p>
-        </div>
-      </div>
-      <ul class="card-list">
-        <li>
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
-          <div>Rua Coronel Oliveira Lima, 310<small>Centro, Santo André – SP</small></div>
-        </li>
-        <li>
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg>
-          <div><a href="tel:+551100000000">(11) 0000-0000</a><small>Telefone e WhatsApp</small></div>
-        </li>
-      </ul>
-      <div class="card-status">
-        <span class="status" data-status>Confira o horário</span>
-      </div>
-    </aside>
-  </div>
+<main>
+<section class="hero">
+<div class="hero-blob" aria-hidden="true"></div>
+<div class="wrap hero-grid">
+<div>
+<p class="kicker">Padaria · Centro, Santo André</p>
+<h1 class="hero-title">Pão quentinho na mesa, do jeito que você gosta</h1>
+<p class="hero-sub">Fornadas ao longo do dia no Centro de Santo André, com receitas caseiras, lanches para o café e encomendas para festas e aniversários.</p>
+<div class="btns">
+<a class="btn btn-p" href="https://wa.me/?text=Ol%C3%A1!%20Vi%20o%20site%20de%20voc%C3%AAs%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg>Chamar no WhatsApp</a>
+<a class="btn btn-s" href="https://www.google.com/maps/search/?api=1&amp;query=Rua%20Coronel%20Oliveira%20Lima%2C%20310%20-%20Centro%2C%20Santo%20Andr%C3%A9%20-%20SP" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>Como chegar</a>
+</div>
+<div class="facts">
+<div class="fact"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></span><span><b>4,7 de 5</b> no Google, com 214 avaliações</span></div>
+<div class="fact"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg></span><span><b>Rua Coronel Oliveira Lima, 310</b></span></div>
+</div>
+</div>
+<aside class="card hero-card">
+<span class="mono" aria-hidden="true">TD</span>
+<h2>Padaria Trigo Dourado</h2>
+<div class="line"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><span>Rua Coronel Oliveira Lima, 310<br>Centro, Santo André - SP</span></div>
+<div class="line"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg><a href="tel:+551100000000">(11) 0000-0000</a></div>
+</aside>
+</div>
 </section>
 
-<section id="servicos">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="eyebrow">O que você encontra</span>
-      <h2>Do pão da manhã às encomendas de festa.</h2>
-    </div>
-    <div class="svc-grid">
-      <article class="svc reveal">
-        <span class="num">01</span>
-        <div class="ico">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-        </div>
-        <h3>Pães fresquinhos</h3>
-        <p>Fornadas ao longo do dia, para você levar o pão ainda quente.</p>
-      </article>
-      <article class="svc reveal">
-        <span class="num">02</span>
-        <div class="ico">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/></svg>
-        </div>
-        <h3>Bolos e doces</h3>
-        <p>Receitas caseiras para a sobremesa, o lanche da tarde ou uma data especial.</p>
-      </article>
-      <article class="svc reveal">
-        <span class="num">03</span>
-        <div class="ico">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
-        </div>
-        <h3>Lanches e salgados</h3>
-        <p>Para o café da manhã ou o lanche da tarde, quando a fome aperta.</p>
-      </article>
-      <article class="svc svc-wide reveal">
-        <span class="num">04</span>
-        <div class="ico">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></svg>
-        </div>
-        <div>
-          <h3>Encomendas</h3>
-          <p>Festas, aniversários e eventos. Peça pelo WhatsApp e combine os detalhes direto com a equipe.</p>
-        </div>
-      </article>
-    </div>
-  </div>
+<section class="sec" id="servicos">
+<div class="wrap">
+<div class="sec-h">
+<p class="kicker">O que fazemos</p>
+<h2 class="h2">Da fornada da manhã às encomendas da semana</h2>
+</div>
+<div class="svc-grid">
+<article class="card svc">
+<span class="ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg></span>
+<h3>Pães fresquinhos</h3>
+<p>Fornadas ao longo do dia, para levar quente para casa.</p>
+</article>
+<article class="card svc">
+<span class="ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/></svg></span>
+<h3>Bolos e doces</h3>
+<p>Receitas caseiras, feitas na casa e também sob encomenda.</p>
+</article>
+<article class="card svc">
+<span class="ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>
+<h3>Lanches e salgados</h3>
+<p>Opções práticas para o café da manhã ou da tarde.</p>
+</article>
+<article class="card svc">
+<span class="ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></svg></span>
+<h3>Encomendas</h3>
+<p>Mesas de festa, aniversários e eventos, com antecedência.</p>
+</article>
+</div>
+</div>
 </section>
 
-<section id="diferenciais" style="padding-top:0">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="eyebrow">Por que vir até aqui</span>
-      <h2>Uma padaria de bairro, pensada para o seu dia a dia.</h2>
-    </div>
-    <div class="dif-grid">
-      <div class="dif reveal">
-        <div class="ico">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
-        </div>
-        <h3>Fácil de chegar</h3>
-        <p>Fica no Centro de Santo André, na Rua Coronel Oliveira Lima, 310.</p>
-      </div>
-      <div class="dif reveal">
-        <div class="ico">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg>
-        </div>
-        <h3>Pedido pelo WhatsApp</h3>
-        <p>Tire dúvidas e faça seu pedido ou encomenda sem sair de casa.</p>
-      </div>
-      <div class="dif reveal">
-        <div class="ico">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/></svg>
-        </div>
-        <h3>Feito com cuidado</h3>
-        <p>Receitas caseiras e fornadas ao longo do dia, para cada pão sair no ponto.</p>
-      </div>
-    </div>
-  </div>
+<section class="sec" id="contato" style="padding-top:0">
+<div class="wrap">
+<div class="card info">
+<div>
+<h3>Horários de funcionamento</h3>
+<ul class="hours">
+<li><span>Segunda</span><span>06:00 – 20:00</span></li>
+<li><span>Terça a quinta</span><span>09:00 – 19:00</span></li>
+<li><span>Sexta</span><span>09:00 – 20:00</span></li>
+<li><span>Sábado</span><span>08:00 – 17:00</span></li>
+<li><span>Domingo</span><span>06:30 – 13:00</span></li>
+</ul>
+</div>
+<div class="info-side">
+<h3>Onde estamos</h3>
+<p class="addr"><b>Padaria Trigo Dourado</b><br>Rua Coronel Oliveira Lima, 310<br>Centro, Santo André - SP</p>
+<p class="addr">Telefone: <a href="tel:+551100000000" style="color:var(--ink);font-weight:600">(11) 0000-0000</a><br>Instagram: <a href="https://instagram.com/" target="_blank" rel="noopener" style="color:var(--acc);font-weight:600">@exemplo</a></p>
+<a class="btn btn-p" href="https://www.google.com/maps/search/?api=1&amp;query=Rua%20Coronel%20Oliveira%20Lima%2C%20310%20-%20Centro%2C%20Santo%20Andr%C3%A9%20-%20SP" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>Como chegar</a>
+</div>
+</div>
+</div>
 </section>
+</main>
 
-<section class="rating" id="avaliacao">
-  <div class="wrap">
-    <div class="sec-head center reveal">
-      <span class="eyebrow">Avaliação no Google</span>
-      <h2>Avaliada por quem já passou por aqui.</h2>
-    </div>
-    <div class="rating-box reveal">
-      <p class="rating-score" aria-hidden="true">4,7</p>
-      <div class="stars" role="img" aria-label="Nota 4,7 de 5 estrelas">
-        <span class="star"><svg class="base" viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg><span class="fill" style="width:100%"><svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></span></span>
-        <span class="star"><svg class="base" viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg><span class="fill" style="width:100%"><svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></span></span>
-        <span class="star"><svg class="base" viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg><span class="fill" style="width:100%"><svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></span></span>
-        <span class="star"><svg class="base" viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg><span class="fill" style="width:100%"><svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></span></span>
-        <span class="star"><svg class="base" viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg><span class="fill" style="width:70%"><svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></span></span>
-      </div>
-      <p class="rating-meta">com base em 214 avaliações no Google</p>
-      <a class="link-arrow" href="https://www.google.com/maps/search/?api=1&query=Rua%20Coronel%20Oliveira%20Lima%2C%20310%20-%20Centro%2C%20Santo%20Andr%C3%A9%20-%20SP" target="_blank" rel="noopener">
-        Ver no Google Maps
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-      </a>
-    </div>
-  </div>
-</section>
-
-<section id="horarios">
-  <div class="wrap hours-grid">
-    <div class="reveal">
-      <span class="eyebrow">Horários</span>
-      <h2>Confira o horário de cada dia.</h2>
-      <p class="hours-note">Em caso de dúvida, confirme pelo WhatsApp antes de vir.</p>
-      <div style="margin-top:28px">
-        <span class="status" data-status>Confira o horário</span>
-      </div>
-    </div>
-    <div class="hours-card reveal">
-      <table aria-label="Horário de funcionamento">
-        <tbody>
-          <tr data-dia="1"><th scope="row">Segunda-feira</th><td>06:00 – 20:00</td></tr>
-          <tr data-dia="2"><th scope="row">Terça-feira</th><td>09:00 – 19:00</td></tr>
-          <tr data-dia="3"><th scope="row">Quarta-feira</th><td>09:00 – 19:00</td></tr>
-          <tr data-dia="4"><th scope="row">Quinta-feira</th><td>09:00 – 19:00</td></tr>
-          <tr data-dia="5"><th scope="row">Sexta-feira</th><td>09:00 – 20:00</td></tr>
-          <tr data-dia="6"><th scope="row">Sábado</th><td>08:00 – 17:00</td></tr>
-          <tr data-dia="0"><th scope="row">Domingo</th><td>06:30 – 13:00</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</section>
-
-<section id="localizacao" style="padding-top:0">
-  <div class="wrap loc-grid">
-    <div class="reveal">
-      <span class="eyebrow">Onde estamos</span>
-      <h2>No coração do Centro de Santo André.</h2>
-      <ul class="addr">
-        <li>
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
-          <div>
-            <strong>Rua Coronel Oliveira Lima, 310</strong>
-            <span>Centro, Santo André – SP</span>
-          </div>
-        </li>
-        <li>
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg>
-          <div>
-            <strong>(11) 0000-0000</strong>
-            <span>Telefone e WhatsApp</span>
-          </div>
-        </li>
-      </ul>
-      <a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&query=Rua%20Coronel%20Oliveira%20Lima%2C%20310%20-%20Centro%2C%20Santo%20Andr%C3%A9%20-%20SP" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
-        Como chegar
-      </a>
-    </div>
-    <div class="map reveal">
-      <iframe src="https://maps.google.com/maps?q=Rua%20Coronel%20Oliveira%20Lima%2C%20310%20-%20Centro%2C%20Santo%20Andr%C3%A9%20-%20SP&output=embed" loading="lazy" title="Mapa"></iframe>
-    </div>
-  </div>
-</section>
-
-<section class="cta">
-  <div class="wrap cta-inner reveal">
-    <div>
-      <span class="eyebrow">Encomendas</span>
-      <h2>Festa, aniversário ou evento? Peça pelo WhatsApp.</h2>
-    </div>
-    <a class="btn btn-light" href="https://wa.me/?text=Ol%C3%A1%2C%20vi%20o%20site%20de%20voc%C3%AAs%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg>
-      Chamar no WhatsApp
-    </a>
-  </div>
-</section>
-
-<footer class="site-footer">
-  <div class="wrap">
-    <div class="foot-grid">
-      <div class="foot-brand">
-        <div class="brand">
-          <span class="mono">TD</span>
-          <span class="brand-name">Trigo Dourado</span>
-        </div>
-        <p class="foot-about">Padaria no Centro de Santo André. Pães, bolos caseiros, lanches e encomendas.</p>
-      </div>
-      <div>
-        <h4>Contato</h4>
-        <ul class="foot-list">
-          <li><span>Rua Coronel Oliveira Lima, 310 – Centro, Santo André – SP</span></li>
-          <li><a href="tel:+551100000000">(11) 0000-0000</a></li>
-          <li>
-            <a href="https://instagram.com/" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/></svg>
-              Instagram
-            </a>
-          </li>
-        </ul>
-      </div>
-      <div>
-        <h4>Horário</h4>
-        <ul class="foot-list">
-          <li><span>Segunda-feira</span><span>06:00 – 20:00</span></li>
-          <li><span>Terça a quinta</span><span>09:00 – 19:00</span></li>
-          <li><span>Sexta-feira</span><span>09:00 – 20:00</span></li>
-          <li><span>Sábado</span><span>08:00 – 17:00</span></li>
-          <li><span>Domingo</span><span>06:30 – 13:00</span></li>
-        </ul>
-      </div>
-    </div>
-    <div class="foot-bottom">
-      <span>© <span id="ano"></span> Padaria Trigo Dourado</span>
-      <span>Santo André – SP</span>
-    </div>
-  </div>
+<footer class="ftr">
+<div class="wrap"><span>Padaria Trigo Dourado</span><span id="ano">© </span></div>
 </footer>
 
-<a class="wa-float" href="https://wa.me/?text=Ol%C3%A1%2C%20vi%20o%20site%20de%20voc%C3%AAs%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener" aria-label="Chamar no WhatsApp">
-  <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg>
-</a>
+<a class="fab" href="https://wa.me/?text=Ol%C3%A1!%20Vi%20o%20site%20de%20voc%C3%AAs%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener" aria-label="Chamar no WhatsApp"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg></a>
 
 <script>
-document.documentElement.classList.add('js');
-document.getElementById('ano').textContent = new Date().getFullYear();
-
-const header = document.querySelector('.site-header');
-const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 12);
-onScroll();
-window.addEventListener('scroll', onScroll, { passive: true });
-
-const btnMenu = document.querySelector('.menu-btn');
-const nav = document.getElementById('menu');
-const iconMenu = btnMenu.querySelector('.i-menu');
-const iconClose = btnMenu.querySelector('.i-close');
-const setMenu = (open) => {
-  nav.classList.toggle('open', open);
-  btnMenu.setAttribute('aria-expanded', String(open));
-  btnMenu.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
-  iconMenu.hidden = open;
-  iconClose.hidden = !open;
-};
-btnMenu.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
-nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
-
-const HORARIOS = {
-  0: ['06:30', '13:00'],
-  1: ['06:00', '20:00'],
-  2: ['09:00', '19:00'],
-  3: ['09:00', '19:00'],
-  4: ['09:00', '19:00'],
-  5: ['09:00', '20:00'],
-  6: ['08:00', '17:00']
-};
-const toMin = (h) => { const [a, b] = h.split(':').map(Number); return a * 60 + b; };
-const agora = new Date();
-const hoje = agora.getDay();
-const minAgora = agora.getHours() * 60 + agora.getMinutes();
-document.querySelectorAll('[data-dia]').forEach(el => {
-  if (Number(el.dataset.dia) === hoje) el.classList.add('hoje');
-});
-const [abre, fecha] = HORARIOS[hoje].map(toMin);
-let texto;
-let aberto;
-if (minAgora >= abre && minAgora < fecha) {
-  aberto = true;
-  texto = 'Aberto agora · fecha às ' + HORARIOS[hoje][1];
-} else if (minAgora < abre) {
-  aberto = false;
-  texto = 'Fechado agora · abre hoje às ' + HORARIOS[hoje][0];
-} else {
-  aberto = false;
-  texto = 'Fechado agora';
-}
-document.querySelectorAll('[data-status]').forEach(el => {
-  el.textContent = texto;
-  el.classList.toggle('open', aberto);
-});
-
-const io = ('IntersectionObserver' in window) ? new IntersectionObserver((entries) => {
-  entries.forEach(e => {
-    if (e.isIntersecting) {
-      e.target.classList.add('in');
-      io.unobserve(e.target);
-    }
-  });
-}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }) : null;
-document.querySelectorAll('.reveal').forEach(el => {
-  if (io) io.observe(el); else el.classList.add('in');
-});
+document.getElementById('ano').textContent = '© ' + new Date().getFullYear();
 </script>
 <div style="position:fixed;left:16px;bottom:16px;z-index:2147483647;font:500 12px/1.2 system-ui,-apple-system,sans-serif;background:rgba(17,17,20,.82);color:#fff;padding:8px 12px;border-radius:999px;pointer-events:none">Exemplo criado com o NexLead · dados fictícios</div>
 </body>

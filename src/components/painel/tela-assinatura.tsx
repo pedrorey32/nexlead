@@ -29,7 +29,7 @@ export function TelaAssinatura({ primeiroNome }: { primeiroNome: string }) {
           </h1>
           <p className="mt-3 text-muted-foreground">
             Sua conta foi criada. Escolha um plano para liberar a busca de clientes e a
-            geração de sites com IA.
+            geração de prévias de site com IA.
           </p>
         </div>
 

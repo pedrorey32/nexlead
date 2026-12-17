@@ -34,7 +34,7 @@ export default function PaginaTermos() {
       <Secao titulo="2. O que é o NexLead">
         <p>
           O {EMPRESA.nomeFantasia} é uma ferramenta online que ajuda você a encontrar comércios
-          locais que não têm site, organizar seus contatos com eles e gerar modelos de site com
+          locais que não têm site, organizar seus contatos com eles e gerar prévias de site com
           inteligência artificial para oferecer a esses comércios.
         </p>
         <p>
@@ -75,7 +75,7 @@ export default function PaginaTermos() {
           </li>
           <li>
             Cada plano tem um <strong>limite de créditos por mês</strong>. Uma busca de clientes (uma
-            página com até 20 comércios) usa 1 crédito de busca, e cada site gerado com IA usa 1
+            página com até 20 comércios) usa 1 crédito de busca, e cada prévia de site gerada com IA usa 1
             crédito de site. Os créditos são renovados a cada mês e{" "}
             <strong>não se acumulam</strong> para o mês seguinte.
           </li>
@@ -157,15 +157,16 @@ export default function PaginaTermos() {
         </p>
       </Secao>
 
-      <Secao titulo="8. Sites gerados com inteligência artificial">
+      <Secao titulo="8. Prévias de site geradas com inteligência artificial">
         <ul>
           <li>
-            Os sites são gerados automaticamente por inteligência artificial e podem conter erros.
+            As prévias são páginas curtas, geradas automaticamente por inteligência artificial, que
+            mostram como o site do comércio poderia ficar. Elas podem conter erros.
             Revise todo o conteúdo (textos, preços, horários, contatos) antes de mostrar ou entregar
             a um comércio.
           </li>
           <li>
-            Você pode usar, alterar e vender os sites gerados para os seus clientes. A
+            Você pode usar, alterar e vender as páginas geradas para os seus clientes. A
             responsabilidade pelo que for entregue e combinado com o cliente é sua.
           </li>
           <li>

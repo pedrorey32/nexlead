@@ -17,8 +17,8 @@ import { normalizarLead } from "@/lib/leads";
 import { criarClienteAdmin } from "@/lib/supabase/admin";
 import { criarClienteServidor } from "@/lib/supabase/server";
 
-// A IA pode levar alguns minutos para criar um site inteiro.
-export const maxDuration = 300;
+// A prévia costuma ficar pronta em menos de 1 minuto (a IA é cancelada em 120 s).
+export const maxDuration = 150;
 
 function erro(mensagem: string, status: number) {
   return NextResponse.json({ erro: mensagem }, { status });

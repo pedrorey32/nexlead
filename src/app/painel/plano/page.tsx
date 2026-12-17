@@ -118,8 +118,8 @@ export default async function PaginaPlano() {
               icone={Search}
             />
             <BarraCreditos
-              titulo="Sites com IA"
-              detalhe="1 crédito = 1 site gerado com IA."
+              titulo="Prévias de site"
+              detalhe="1 crédito = 1 prévia gerada com IA."
               restantes={perfil?.creditos_site ?? 0}
               doPlano={plano?.creditosSitePorMes ?? 0}
               icone={Globe}

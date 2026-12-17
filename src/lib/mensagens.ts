@@ -46,9 +46,9 @@ export const MODELOS_DE_MENSAGEM: ModeloMensagem[] = [
   {
     id: "link-site",
     etapa: "primeiro-contato",
-    titulo: "Enviando o site pronto (com link)",
+    titulo: "Enviando a prévia do site (com link)",
     quandoUsar:
-      "A mais forte! Gere o site, crie o link em \"Sites gerados\" e envie. Mostrar o site pronto convence muito mais do que explicar.",
+      "A mais forte! Gere a prévia, crie o link em \"Sites gerados\" e envie. Mostrar como fica convence muito mais do que explicar.",
     texto:
       "Oi, tudo bem? Meu nome é {seu_nome}. Vi que {comercio} ainda não tem site e montei um modelo especialmente para vocês 😄\n\nDá uma olhada em como ficou:\n👉 {link_site}\n\nSe gostar, deixo tudo no ar com o nome de vocês. Posso te explicar como funciona?",
   },
@@ -120,7 +120,7 @@ export const MODELOS_DE_MENSAGEM: ModeloMensagem[] = [
     titulo: "Enviar a proposta",
     quandoUsar: "Quando a pessoa disser que tem interesse. Preencha o valor e o prazo antes de enviar.",
     texto:
-      "Combinado! Fica assim:\n\n✅ Site completo para {comercio}\n✅ Página com serviços, fotos, horários e mapa\n✅ Botão para chamar no WhatsApp\n✅ Funciona no celular e no computador\n\n💰 Valor: R$ ____ (dá para parcelar)\n⏱️ Prazo: até ____ dias depois que você me mandar as fotos\n\nPosso seguir?",
+      "Combinado! Fica assim:\n\n✅ Site de uma página para {comercio}\n✅ Serviços, fotos, horários e endereço\n✅ Botão para chamar no WhatsApp\n✅ Funciona no celular e no computador\n\n💰 Valor: R$ ____ (dá para parcelar)\n⏱️ Prazo: até ____ dias depois que você me mandar as fotos\n\nPosso seguir?",
   },
   {
     id: "indicacao",

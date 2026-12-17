@@ -34,6 +34,26 @@ export function dadosDoLead(lead: LeadSalvo): DadosComercio {
   };
 }
 
+// Junta os dias seguidos com o mesmo horário, para a IA só copiar (quando ela
+// resumia sozinha, às vezes errava). Ex.: ["segunda-feira: 09:00–19:00",
+// "terça-feira: 09:00–19:00"] vira ["Segunda a terça: 09:00–19:00"].
+export function agruparHorarios(horarios: string[]): string[] {
+  const grupos: { primeiro: string; ultimo: string; horario: string }[] = [];
+  for (const linha of horarios) {
+    const corte = linha.indexOf(":");
+    if (corte === -1) return horarios; // formato desconhecido: deixa como está
+    const dia = linha.slice(0, corte).trim().replace("-feira", "");
+    const horario = linha.slice(corte + 1).trim();
+    const anterior = grupos.at(-1);
+    if (anterior?.horario === horario) anterior.ultimo = dia;
+    else grupos.push({ primeiro: dia, ultimo: dia, horario });
+  }
+  return grupos.map(({ primeiro, ultimo, horario }) => {
+    const dias = primeiro === ultimo ? primeiro : `${primeiro} a ${ultimo}`;
+    return `${dias.charAt(0).toUpperCase()}${dias.slice(1)}: ${horario}`;
+  });
+}
+
 export type InfoNicho = {
   emoji: string;
   corPrincipal: string; // cor da marca do site

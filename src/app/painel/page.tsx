@@ -87,8 +87,8 @@ export default async function PaginaPainel() {
       link: "/painel/buscar",
     },
     {
-      titulo: "Gerar um site com IA",
-      texto: "Em Meus clientes, abra o comércio e clique em \"Gerar site com IA\".",
+      titulo: "Gerar a prévia de um site",
+      texto: "Em Meus clientes, abra o comércio e clique em \"Gerar prévia do site\".",
       icone: Sparkles,
       feito: (totalSites ?? 0) > 0,
       link: "/painel/leads",
@@ -143,7 +143,7 @@ export default async function PaginaPainel() {
           <CartaoNumero
             titulo="Créditos de site"
             valor={perfil.creditos_site}
-            detalhe="1 crédito = 1 site com IA"
+            detalhe="1 crédito = 1 prévia com IA"
             icone={Sparkles}
             cor="bg-success/15 text-success"
           />

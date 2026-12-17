@@ -39,10 +39,10 @@ export default async function PaginaSites() {
           <span className="flex size-14 items-center justify-center rounded-2xl bg-primary/15 text-primary">
             <Globe className="size-7" />
           </span>
-          <h2 className="mt-4 text-lg font-bold">Você ainda não gerou nenhum site</h2>
+          <h2 className="mt-4 text-lg font-bold">Você ainda não gerou nenhuma prévia</h2>
           <p className="mt-1 max-w-md text-sm text-muted-foreground">
             Abra um cliente em <strong>Meus clientes</strong> (ou na busca) e clique em{" "}
-            <strong>Gerar site</strong>. Em instantes o site fica pronto para você mostrar ao
+            <strong>Gerar prévia do site</strong>. Em instantes ela fica pronta para você mostrar ao
             comércio.
           </p>
           <Button asChild className="mt-5">

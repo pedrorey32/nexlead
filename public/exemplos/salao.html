@@ -2,519 +2,187 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Studio Bella Flor | Salão de beleza em Campinas - SP</title>
-<meta name="description" content="Studio Bella Flor, salão de beleza no Cambuí, em Campinas - SP. Cabelo, unhas, sobrancelhas e estética. Agende pelo WhatsApp.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio Bella Flor | Salão de beleza no Cambuí, Campinas</title>
+<meta name="description" content="Studio Bella Flor, salão de beleza no Cambuí, em Campinas - SP. Cabelo, unhas, sobrancelhas e estética.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{
-  --accent:#d9467a;
-  --accent-deep:#a8305a;
-  --accent-soft:#fbe9f0;
-  --bg:#faf7f2;
-  --surface:#ffffff;
-  --ink:#1f1a1c;
-  --muted:#6b5f63;
-  --line:#ebe3dd;
-  --radius:24px;
-  --shadow:0 20px 60px -20px rgba(31,26,28,.25);
-  --font-serif:'Cormorant Garamond',Georgia,serif;
-  --font-sans:'DM Sans',system-ui,-apple-system,sans-serif;
-  --max:1140px;
-}
-*,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-sans);font-size:1rem;line-height:1.65;-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:var(--font-serif);font-weight:500;letter-spacing:-.02em;line-height:1.05;margin:0}
-p{margin:0}
+:root{--cor:#d9467a;--cor-escura:#a82d5c;--fundo:#fbf7f4;--tinta:#2a1f24;--suave:#6b5a62;--linha:#eadde2;--raio:20px;--serif:'Cormorant Garamond',serif;--sans:'DM Sans',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--fundo);color:var(--tinta);font-size:1rem;line-height:1.65}
 a{color:inherit}
-svg{flex-shrink:0}
-:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}
-.container{max-width:var(--max);margin:0 auto;padding:0 24px}
-.secao{padding:96px 0}
-.cabecalho-secao{max-width:640px;margin-bottom:56px}
-.cabecalho-secao p{color:var(--muted);font-size:1.125rem;margin-top:16px}
-.rotulo{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--accent-deep);margin-bottom:16px}
-h2{font-size:clamp(2rem,4.5vw,3.25rem)}
-
-/* Cabeçalho */
-.topo{position:fixed;top:0;left:0;right:0;height:64px;z-index:50;background:rgba(250,247,242,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.topo .container{display:flex;align-items:center;justify-content:space-between;height:100%}
-.marca{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:var(--font-serif);font-size:1.25rem;font-weight:600}
-.mono-pequeno{width:36px;height:36px;border-radius:50%;background:var(--accent-deep);color:#fff;display:grid;place-items:center;font-size:1rem;font-weight:600;letter-spacing:.02em}
-.nav{display:flex;align-items:center;gap:32px}
-.nav a{text-decoration:none;font-size:.9375rem;font-weight:500;color:var(--ink);transition:color .2s}
-.nav a:hover{color:var(--accent-deep)}
-.acoes-topo{display:flex;align-items:center;gap:12px}
-.pilula{height:40px;padding:0 20px;border-radius:999px;background:var(--accent-deep);color:#fff;display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:.875rem;text-decoration:none;transition:background-color .2s,transform .2s}
-.pilula:hover{background:#912849;transform:translateY(-1px)}
-.menu-btn{display:none;width:44px;height:44px;border:1px solid var(--line);background:#fff;border-radius:999px;place-items:center;cursor:pointer;color:var(--ink);padding:0}
-
-/* Botões */
-.btn{height:52px;padding:0 28px;border-radius:999px;display:inline-flex;align-items:center;gap:10px;font-family:var(--font-sans);font-size:1rem;font-weight:600;text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:transform .2s,background-color .2s,color .2s,box-shadow .2s}
-.btn-principal{background:var(--accent-deep);color:#fff}
-.btn-principal:hover{background:#912849;transform:translateY(-2px);box-shadow:0 14px 30px -14px rgba(168,48,90,.7)}
-.btn-secundario{background:transparent;color:var(--ink);border-color:var(--ink)}
-.btn-secundario:hover{background:var(--ink);color:#fff;transform:translateY(-2px)}
-.btn-claro{background:#fff;color:var(--accent-deep)}
-.btn-claro:hover{background:var(--bg);transform:translateY(-2px)}
-.btn-suave{color:var(--accent-deep);border-color:var(--accent-deep)}
-.btn-suave:hover{background:var(--accent-deep);color:#fff;transform:translateY(-2px)}
-
-/* Estrelas */
-.estrelas{display:inline-flex;gap:4px;color:var(--accent)}
-.estrela{position:relative;width:22px;height:22px;display:inline-block}
-.estrela svg{display:block;width:22px;height:22px}
-.recorte{position:absolute;left:0;top:0;height:22px;overflow:hidden}
-.recorte svg{display:block}
-
-/* Topo */
-.hero{margin-top:64px;display:grid;grid-template-columns:1fr 1fr;min-height:calc(88vh - 64px)}
-.hero-bloco{background:var(--accent-deep);color:#fff;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:56px;min-height:420px}
-.monograma-gigante{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);font-family:var(--font-serif);font-weight:500;font-size:clamp(10rem,24vw,22rem);line-height:1;letter-spacing:-.04em;color:rgba(255,255,255,.16);user-select:none;pointer-events:none;white-space:nowrap}
-.hero-bloco-info{position:relative;z-index:1}
-.rotulo-branco{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;opacity:.88;margin-bottom:12px}
-.nome-bloco{font-family:var(--font-serif);font-size:clamp(2rem,3.5vw,2.75rem);font-weight:600;line-height:1.1;margin-bottom:32px}
-.nota-bloco{display:flex;align-items:center;gap:20px;padding-top:24px;border-top:1px solid rgba(255,255,255,.3)}
-.nota-numero{font-family:var(--font-serif);font-size:clamp(4rem,8vw,6rem);line-height:.9;font-weight:500}
-.nota-bloco .estrelas{color:#fff}
-.nota-bloco p{font-size:.9375rem;opacity:.9;margin-top:8px}
-.hero-texto{background:var(--bg);padding:64px 56px;display:flex;flex-direction:column;justify-content:center}
-.hero-texto h1{font-size:clamp(2.4rem,6vw,4.5rem);margin-bottom:24px}
-.lead{font-size:1.125rem;color:var(--muted);max-width:52ch;margin-bottom:40px}
-.acoes{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:32px}
-.status{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;font-size:.9375rem;font-weight:500;background:#fff;border:1px solid var(--line);padding:10px 16px;border-radius:999px}
-.dot{width:10px;height:10px;border-radius:50%;background:#9a9094}
-.status.aberto .dot{background:#2f9e5e;box-shadow:0 0 0 4px rgba(47,158,94,.18)}
-
-/* Serviços (mosaico) */
-.mosaico{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(200px,auto);gap:16px}
-.bloco{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:16px;transition:transform .2s,box-shadow .2s}
-.bloco:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
-.bloco h3{font-size:1.75rem}
-.bloco p{color:var(--muted);font-size:.9375rem}
-.icone-quad{width:52px;height:52px;border-radius:16px;background:var(--accent-soft);color:var(--accent-deep);display:grid;place-items:center}
-.bloco-destaque{background:var(--accent-deep);border-color:var(--accent-deep);color:#fff;padding:48px;justify-content:space-between}
-.bloco-destaque h3{font-size:clamp(2.75rem,5vw,4rem)}
-.bloco-destaque p{color:rgba(255,255,255,.9);font-size:1.0625rem;max-width:36ch}
-.bloco-destaque .icone-quad{background:rgba(255,255,255,.16);color:#fff}
-.s-cabelo{grid-column:1/span 2;grid-row:1/span 2}
-.s-unhas{grid-column:3;grid-row:1}
-.s-sobrancelhas{grid-column:4;grid-row:1}
-.s-estetica{grid-column:3/span 2;grid-row:2}
-
-/* Diferenciais */
-.faixa{background:var(--accent-deep);color:#fff;padding:80px 0}
-.faixa-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:48px}
-.faixa-item{display:flex;flex-direction:column;gap:20px}
-.faixa-icone{width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center}
-.faixa-item h3{font-size:1.75rem}
-.faixa-item p{color:rgba(255,255,255,.9);font-size:1rem;max-width:34ch}
-
-/* Avaliação */
-.avaliacao{background:var(--accent-soft);border-radius:var(--radius);padding:56px;display:grid;grid-template-columns:auto 1fr;gap:56px;align-items:center}
-.nota-grande{font-family:var(--font-serif);font-size:clamp(5rem,10vw,8rem);line-height:.9;color:var(--accent-deep);font-weight:500}
-.avaliacao .estrelas{margin-bottom:16px}
-.avaliacao h3{font-size:2rem;margin-bottom:12px}
-.avaliacao p{color:var(--muted);margin-bottom:28px;max-width:46ch}
-
-/* Horários */
-.dias{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
-.dia{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px 12px;text-align:center;display:flex;flex-direction:column;gap:8px;justify-content:center;min-height:112px;transition:background-color .2s,color .2s}
-.dia strong{font-size:.875rem;font-weight:700;line-height:1.3}
-.dia span{font-size:.8125rem;color:var(--muted);line-height:1.4}
-.dia em{font-style:normal;font-size:.75rem;font-weight:700;opacity:.95}
-.dia.hoje{background:var(--accent-deep);border-color:var(--accent-deep);color:#fff}
-.dia.hoje span{color:#fff;opacity:.92}
-
-/* Localização */
-.localizacao{padding-bottom:0}
-.mapa{position:relative;width:100%;height:420px;background:var(--line);margin-top:0}
-.mapa iframe{width:100%;height:100%;border:0;display:block}
-.cartao-endereco{position:absolute;left:max(24px,calc(50% - 546px));bottom:24px;width:min(340px,calc(100% - 48px));background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:28px;display:flex;flex-direction:column;gap:16px;border:1px solid var(--line)}
-.cartao-endereco .rotulo{margin-bottom:0}
-.cartao-endereco p{font-size:1.0625rem;font-weight:500;line-height:1.5}
-.cartao-endereco .btn{height:52px;justify-content:center}
-
-/* Chamada final */
-.chamada-wrap{padding:96px 0}
-.chamada{background:var(--accent-deep);color:#fff;border-radius:32px;padding:72px 56px;display:flex;align-items:center;justify-content:space-between;gap:40px;flex-wrap:wrap}
-.chamada h2{color:#fff;font-size:clamp(2.2rem,4.5vw,3.5rem);max-width:18ch}
-.chamada p{color:rgba(255,255,255,.9);margin-top:16px;font-size:1.0625rem}
-
-/* Rodapé */
-.rodape{background:#1f1a1c;color:#cfc6ca;padding:64px 0 32px}
-.rodape-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
-.rodape h3{color:#fff;font-size:1.5rem;margin-bottom:12px}
-.rodape p{font-size:.9375rem}
-.rodape a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.25);transition:border-color .2s}
-.rodape a:hover{border-color:#fff}
-.rodape .link-icone{display:inline-flex;align-items:center;gap:8px}
-.rodape-base{margin-top:48px;padding-top:24px;border-top:1px solid rgba(255,255,255,.12);font-size:.875rem;color:#a89ea3}
-
-/* WhatsApp flutuante */
-.flutuante{position:fixed;right:24px;bottom:24px;width:56px;height:56px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 14px 30px -12px rgba(0,0,0,.4);z-index:60;transition:transform .2s}
-.flutuante:hover{transform:translateY(-2px)}
-
-/* Animação */
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
-.reveal.visivel{opacity:1;transform:none}
-
-/* Responsivo */
-@media (max-width:1024px){
-  .mosaico{grid-template-columns:repeat(2,1fr)}
-  .s-cabelo{grid-column:1/-1;grid-row:auto}
-  .s-unhas,.s-sobrancelhas{grid-column:auto;grid-row:auto}
-  .s-estetica{grid-column:1/-1;grid-row:auto}
-  .dias{grid-template-columns:repeat(4,1fr)}
-}
-@media (max-width:900px){
-  .hero{grid-template-columns:1fr;min-height:auto}
-  .hero-bloco{min-height:40vh;padding:40px 24px}
-  .monograma-gigante{font-size:clamp(9rem,40vw,14rem)}
-  .hero-texto{padding:56px 24px 72px}
-  .secao{padding:72px 0}
-  .faixa-grid{grid-template-columns:1fr;gap:40px}
-  .avaliacao{grid-template-columns:1fr;gap:32px;padding:40px 28px}
-  .rodape-grid{grid-template-columns:1fr}
-  .menu-btn{display:grid}
-  .nav{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;align-items:flex-start;gap:20px;background:var(--bg);padding:24px;border-bottom:1px solid var(--line)}
-  .nav.aberto{display:flex}
-  .mapa{height:460px}
-  .cartao-endereco{left:16px;right:16px;bottom:16px;width:auto}
-  .chamada-wrap{padding:72px 0}
-  .chamada{padding:48px 28px;border-radius:24px}
-}
-@media (max-width:640px){
-  .mosaico{grid-template-columns:1fr}
-  .s-cabelo,.s-unhas,.s-sobrancelhas,.s-estetica{grid-column:auto;grid-row:auto}
-  .bloco{padding:28px}
-  .bloco-destaque{padding:36px 28px;min-height:260px}
-  .dias{gap:8px}
-  .dia{padding:16px 6px;min-height:96px}
-  .dia strong{font-size:.75rem}
-  .dia span{font-size:.75rem}
-  .hero-texto h1{font-size:clamp(2.4rem,11vw,3rem)}
-  .acoes .btn{width:100%;justify-content:center}
-  .cabecalho-secao{margin-bottom:40px}
-  .acoes-topo .pilula{padding:0 14px}
-}
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{transition:none!important;animation:none!important}
-  .reveal{opacity:1;transform:none}
+.caixa{width:min(1140px,100% - 48px);margin-inline:auto}
+.em-cor,.em-cor :is(h1,h2,h3,p,li,dt,dd,strong,small,span):not(a *){color:#fff!important}
+.cab{display:flex;align-items:center;justify-content:space-between;height:80px;gap:12px}
+.marca{display:flex;align-items:center;gap:12px;font-weight:600;text-decoration:none;min-width:0}
+.mono-sm{width:40px;height:40px;border-radius:50%;background:var(--cor);color:#fff;display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:1.05rem;flex-shrink:0}
+.cab nav{display:flex;gap:32px}
+.cab nav a{text-decoration:none;font-weight:500;font-size:.95rem;color:var(--tinta)}
+.pilula{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:999px;background:var(--cor);color:#fff;text-decoration:none;font-weight:600;white-space:nowrap;transition:transform .2s,background .2s}
+.pilula:hover{transform:translateY(-2px);background:var(--cor-escura)}
+a:focus-visible,.botao:focus-visible{outline:3px solid var(--cor);outline-offset:3px}
+.topo{display:grid;grid-template-columns:1fr 1fr;min-height:80vh}
+.topo-cor{background:var(--cor);display:flex;flex-direction:column;justify-content:space-between;padding:64px;overflow:hidden}
+.mono-gigante{font-family:var(--serif);font-weight:600;font-size:clamp(9rem,20vw,18rem);line-height:.8;letter-spacing:-.04em}
+.topo-cor h2{font-family:var(--serif);font-weight:600;font-size:clamp(1.75rem,3vw,2.5rem);margin-top:32px;line-height:1.1}
+.nota{display:flex;align-items:center;gap:16px;margin-top:24px}
+.nota strong{font-family:var(--serif);font-size:3.5rem;font-weight:600;line-height:1}
+.nota small{font-size:.95rem;line-height:1.4}
+.topo-texto{padding:64px;display:flex;flex-direction:column;justify-content:center}
+.kicker{font-size:.9rem;font-weight:600;color:var(--cor);letter-spacing:.02em;margin-bottom:24px}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(2.4rem,6vw,4.5rem);letter-spacing:-.02em;line-height:1.05}
+.sub{color:var(--suave);font-size:1.125rem;max-width:460px;margin:24px 0 40px}
+.acoes{display:flex;flex-wrap:wrap;gap:16px}
+.botao{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 28px;border-radius:var(--raio);font-weight:600;text-decoration:none;transition:transform .2s,background .2s,color .2s}
+.botao:hover{transform:translateY(-2px)}
+.botao-principal{background:var(--tinta);color:#fff}
+.botao-principal:hover{background:var(--cor)}
+.botao-sec{border:1.5px solid var(--tinta);color:var(--tinta)}
+.botao-sec:hover{background:var(--tinta);color:#fff}
+.servicos{padding:96px 0}
+.titulo-secao{margin-bottom:48px}
+.titulo-secao h2{font-family:var(--serif);font-weight:500;font-size:clamp(2.2rem,4vw,3.25rem);line-height:1.1;letter-spacing:-.01em}
+.bento{display:grid;grid-template-columns:1.2fr 1fr;gap:24px}
+.bento>div{border-radius:28px;padding:40px;transition:transform .2s}
+.bento>div:hover{transform:translateY(-4px)}
+.bento-a{grid-row:1/4;background:var(--cor);display:flex;flex-direction:column;justify-content:flex-end;min-height:440px}
+.bento-b,.bento-c,.bento-d{background:#fff;border:1px solid var(--linha)}
+.ico{width:56px;height:56px;border-radius:18px;background:rgba(217,70,122,.12);color:var(--cor);display:grid;place-items:center;margin-bottom:24px}
+.bento-a .ico{background:rgba(255,255,255,.2);color:#fff;width:64px;height:64px}
+.bento h3{font-family:var(--serif);font-weight:600;font-size:1.9rem;line-height:1.1;margin-bottom:12px}
+.bento-b h3,.bento-c h3,.bento-d h3{font-size:1.5rem}
+.bento p{color:var(--suave)}
+.bento-a p{font-size:1.125rem;max-width:380px}
+.info{padding:0 0 96px}
+.info-bloco{background:var(--tinta);border-radius:28px;padding:64px;display:grid;grid-template-columns:1fr 1fr;gap:64px}
+.info-bloco h2{font-family:var(--serif);font-weight:500;font-size:2.25rem;margin-bottom:24px;line-height:1.1}
+.horarios{list-style:none}
+.horarios li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+.links{display:flex;flex-direction:column;gap:16px;margin-top:32px}
+.link-claro{display:inline-flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:500}
+.link-claro:hover{text-decoration:underline}
+.botao-claro{background:#fff;color:var(--tinta);margin-top:32px}
+.botao-claro:hover{background:var(--cor);color:#fff}
+.rodape{border-top:1px solid var(--linha);padding:32px 0;font-size:.9rem;color:var(--suave)}
+.rodape .caixa{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.flutuante{position:fixed;right:24px;bottom:24px;width:56px;height:56px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 20px 40px -20px rgba(0,0,0,.35);transition:transform .2s}
+.flutuante:hover{transform:translateY(-3px)}
+@media (max-width:760px){
+.cab nav{display:none}
+.cab{height:72px}
+.pilula{height:40px;padding:0 14px;font-size:.9rem}
+.topo{grid-template-columns:1fr}
+.topo-cor{min-height:40vh;padding:40px 24px}
+.mono-gigante{font-size:clamp(7rem,40vw,10rem)}
+.topo-texto{padding:40px 24px}
+.sub{margin:20px 0 32px}
+.acoes{flex-direction:column;align-items:stretch}
+.botao{justify-content:center}
+.servicos{padding:56px 0}
+.bento{grid-template-columns:1fr}
+.bento-a{grid-row:auto;min-height:320px}
+.bento>div{grid-column:auto;grid-row:auto}
+.info{padding-bottom:56px}
+.info-bloco{grid-template-columns:1fr;padding:40px 24px;gap:40px}
 }
 </style>
 </head>
 <body>
-
-<header class="topo">
-  <div class="container">
-    <a href="#inicio" class="marca" aria-label="Studio Bella Flor, início">
-      <span class="mono-pequeno" aria-hidden="true">BF</span>
-      <span>Studio Bella Flor</span>
-    </a>
-    <nav class="nav" id="nav" aria-label="Seções do site">
-      <a href="#servicos">Serviços</a>
-      <a href="#diferenciais">Diferenciais</a>
-      <a href="#horarios">Horários</a>
-      <a href="#localizacao">Localização</a>
-    </nav>
-    <div class="acoes-topo">
-      <a class="pilula" href="https://wa.me/?text=Ol%C3%A1%2C%20vi%20o%20site%20de%20voc%C3%AAs%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg>
-        Agendar
-      </a>
-      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Abrir menu">
-        <svg class="ic-menu" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
-        <svg class="ic-fechar" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
-      </button>
-    </div>
-  </div>
-</header>
+<div class="caixa cab">
+<a class="marca" href="#topo"><span class="mono-sm">SBF</span><span>Studio Bella Flor</span></a>
+<nav><a href="#servicos">Serviços</a><a href="#contato">Contato</a></nav>
+<a class="pilula" href="https://wa.me/?text=Ol%C3%A1%2C%20vi%20o%20site%20de%20voc%C3%AAs%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg>Agendar</a>
+</div>
 
 <main>
-
-<section class="hero" id="inicio">
-  <div class="hero-bloco">
-    <span class="monograma-gigante" aria-hidden="true">BF</span>
-    <div class="hero-bloco-info">
-      <p class="rotulo-branco">Salão de beleza · Cambuí, Campinas</p>
-      <p class="nome-bloco">Studio Bella Flor</p>
-      <div class="nota-bloco">
-        <span class="nota-numero">4,6</span>
-        <div>
-          <div class="estrelas" role="img" aria-label="Nota 4,6 de 5 no Google">
-            <span class="estrela"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></span>
-            <span class="estrela"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></span>
-            <span class="estrela"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></span>
-            <span class="estrela"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></span>
-            <span class="estrela"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg><span class="recorte" style="width:60%"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></span></span>
-          </div>
-          <p>87 avaliações no Google</p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="hero-texto">
-    <p class="rotulo">Salão de beleza no Cambuí</p>
-    <h1>Cabelo, unhas e olhar prontos para o seu dia.</h1>
-    <p class="lead">Corte, unhas, sobrancelhas e cuidados para a pele, na Avenida Norte Sul, no Cambuí. Agende pelo WhatsApp e escolha o horário que cabe na sua rotina.</p>
-    <div class="acoes">
-      <a class="btn btn-principal" href="https://wa.me/?text=Ol%C3%A1%2C%20vi%20o%20site%20de%20voc%C3%AAs%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg>
-        Agendar pelo WhatsApp
-      </a>
-      <a class="btn btn-secundario" href="https://www.google.com/maps/search/?api=1&amp;query=Av.%20Norte%20Sul%2C%20845%20-%20Cambu%C3%AD%2C%20Campinas%20-%20SP" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
-        Como chegar
-      </a>
-    </div>
-    <span class="status" id="status-agora"><span class="dot" aria-hidden="true"></span><span class="texto-status">Confira os horários abaixo</span></span>
-  </div>
+<section class="topo" id="topo">
+<div class="topo-cor em-cor">
+<div class="mono-gigante">SBF</div>
+<div>
+<h2>Studio Bella Flor</h2>
+<div class="nota">
+<svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>
+<strong>4,6</strong>
+<small>87 avaliações<br>no Google</small>
+</div>
+</div>
+</div>
+<div class="topo-texto">
+<p class="kicker">Salão de beleza no Cambuí, Campinas</p>
+<h1>Você sai daqui se sentindo a sua melhor versão.</h1>
+<p class="sub">Cabelo, unhas, sobrancelhas e estética na Av. Norte Sul. Escolha seu horário pelo WhatsApp e cuide de você sem pressa.</p>
+<div class="acoes">
+<a class="botao botao-principal" href="https://wa.me/?text=Ol%C3%A1%2C%20vi%20o%20site%20de%20voc%C3%AAs%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg>Agendar pelo WhatsApp</a>
+<a class="botao botao-sec" href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Norte+Sul%2C+845+-+Camb%C3%BAi%2C+Campinas+-+SP" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>Como chegar</a>
+</div>
+</div>
 </section>
 
-<section class="secao" id="servicos">
-  <div class="container">
-    <div class="cabecalho-secao reveal">
-      <p class="rotulo">Serviços</p>
-      <h2>Quatro frentes de cuidado, um só endereço.</h2>
-    </div>
-    <div class="mosaico">
-      <article class="bloco bloco-destaque s-cabelo reveal">
-        <span class="icone-quad" aria-hidden="true" style="background:rgba(255,255,255,.16);color:#fff"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/></svg></span>
-        <div>
-          <h3>Cabelo</h3>
-          <p style="margin-top:16px">Corte, escova, coloração e tratamentos para deixar o fio com movimento, cor e cuidado. Um atendimento pensado para o seu tipo de cabelo.</p>
-        </div>
-      </article>
-      <article class="bloco s-unhas reveal">
-        <span class="icone-quad" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/></svg></span>
-        <h3>Unhas</h3>
-        <p>Manicure, pedicure e alongamento para mãos e pés sempre bem cuidados.</p>
-      </article>
-      <article class="bloco s-sobrancelhas reveal">
-        <span class="icone-quad" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
-        <h3>Sobrancelhas</h3>
-        <p>Design e acabamento que realçam o olhar sem perder o seu traço.</p>
-      </article>
-      <article class="bloco s-estetica reveal">
-        <span class="icone-quad" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span>
-        <h3>Estética</h3>
-        <p>Cuidados para a pele e bem-estar, com um momento só para você.</p>
-      </article>
-    </div>
-  </div>
+<section class="servicos" id="servicos">
+<div class="caixa">
+<div class="titulo-secao"><h2>Tudo o que você precisa, em um só lugar</h2></div>
+<div class="bento">
+<div class="bento-a em-cor">
+<span class="ico"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/></svg></span>
+<h3>Cabelo</h3>
+<p>Corte, escova, coloração e tratamentos sob medida para o seu tipo de fio.</p>
+</div>
+<div class="bento-b">
+<span class="ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/></svg></span>
+<h3>Unhas</h3>
+<p>Manicure, pedicure e alongamento com acabamento caprichado.</p>
+</div>
+<div class="bento-c">
+<span class="ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/></svg></span>
+<h3>Sobrancelhas</h3>
+<p>Design que realça o olhar no formato do seu rosto.</p>
+</div>
+<div class="bento-d">
+<span class="ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span>
+<h3>Estética</h3>
+<p>Cuidados para a pele e momentos de bem-estar.</p>
+</div>
+</div>
+</div>
 </section>
 
-<section class="faixa" id="diferenciais" aria-label="Diferenciais">
-  <div class="container">
-    <div class="faixa-grid">
-      <div class="faixa-item reveal">
-        <span class="faixa-icone" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg></span>
-        <h3>Agendamento pelo WhatsApp</h3>
-        <p>Escolha o horário em uma conversa rápida, sem precisar ligar.</p>
-      </div>
-      <div class="faixa-item reveal">
-        <span class="faixa-icone" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg></span>
-        <h3>Fácil de chegar</h3>
-        <p>Na Avenida Norte Sul, no Cambuí, com o mapa e a rota logo abaixo.</p>
-      </div>
-      <div class="faixa-item reveal">
-        <span class="faixa-icone" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/></svg></span>
-        <h3>Cuidado em cada etapa</h3>
-        <p>Do primeiro contato ao acabamento, o atendimento segue com calma e atenção ao seu pedido.</p>
-      </div>
-    </div>
-  </div>
+<section class="info" id="contato">
+<div class="caixa">
+<div class="info-bloco em-cor">
+<div>
+<h2>Horários</h2>
+<ul class="horarios">
+<li><span>Segunda: Fechado</span></li>
+<li><span>Terça a quinta: 09:00–19:00</span></li>
+<li><span>Sexta: 09:00–20:00</span></li>
+<li><span>Sábado: 08:00–17:00</span></li>
+<li><span>Domingo: Fechado</span></li>
+</ul>
+</div>
+<div>
+<h2>Endereço</h2>
+<p>Av. Norte Sul, 845<br>Cambuí, Campinas - SP</p>
+<div class="links">
+<a class="link-claro" href="tel:+551100000000"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg>(11) 0000-0000</a>
+<a class="link-claro" href="https://instagram.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/></svg>Instagram</a>
+</div>
+<a class="botao botao-claro" href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Norte+Sul%2C+845+-+Camb%C3%BAi%2C+Campinas+-+SP" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>Como chegar</a>
+</div>
+</div>
+</div>
 </section>
-
-<section class="secao">
-  <div class="container">
-    <article class="avaliacao reveal">
-      <div class="nota-grande" aria-label="Nota 4,6">4,6</div>
-      <div>
-        <div class="estrelas" role="img" aria-label="Nota 4,6 de 5 no Google">
-          <span class="estrela"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></span>
-          <span class="estrela"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></span>
-          <span class="estrela"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></span>
-          <span class="estrela"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></span>
-          <span class="estrela"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg><span class="recorte" style="width:60%"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></span></span>
-        </div>
-        <h3>Avaliação no Google</h3>
-        <p>Nota média de quem já passou pelo Studio Bella Flor e deixou a sua opinião por lá, com base em 87 avaliações.</p>
-        <a class="btn btn-suave" href="https://www.google.com/maps/search/?api=1&amp;query=Av.%20Norte%20Sul%2C%20845%20-%20Cambu%C3%AD%2C%20Campinas%20-%20SP" target="_blank" rel="noopener">
-          Ver no Google Maps
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-        </a>
-      </div>
-    </article>
-  </div>
-</section>
-
-<section class="secao" id="horarios" style="padding-top:0">
-  <div class="container">
-    <div class="cabecalho-secao reveal">
-      <p class="rotulo">Horários</p>
-      <h2>Quando você pode vir.</h2>
-      <p>Atendemos de terça a sábado. O dia de hoje aparece destacado.</p>
-    </div>
-    <ul class="dias reveal" role="list">
-      <li class="dia" data-dia="1"><strong>Segunda-feira</strong><span>Fechado</span></li>
-      <li class="dia" data-dia="2"><strong>Terça-feira</strong><span>09:00 – 19:00</span></li>
-      <li class="dia" data-dia="3"><strong>Quarta-feira</strong><span>09:00 – 19:00</span></li>
-      <li class="dia" data-dia="4"><strong>Quinta-feira</strong><span>09:00 – 19:00</span></li>
-      <li class="dia" data-dia="5"><strong>Sexta-feira</strong><span>09:00 – 20:00</span></li>
-      <li class="dia" data-dia="6"><strong>Sábado</strong><span>08:00 – 17:00</span></li>
-      <li class="dia" data-dia="0"><strong>Domingo</strong><span>Fechado</span></li>
-    </ul>
-  </div>
-</section>
-
-<section class="secao localizacao" id="localizacao" style="padding-top:0">
-  <div class="container">
-    <div class="cabecalho-secao reveal">
-      <p class="rotulo">Localização</p>
-      <h2>Av. Norte Sul, 845</h2>
-      <p>Cambuí, Campinas - SP</p>
-    </div>
-  </div>
-  <div class="mapa reveal">
-    <iframe src="https://maps.google.com/maps?q=Av.%20Norte%20Sul%2C%20845%20-%20Cambu%C3%AD%2C%20Campinas%20-%20SP&amp;output=embed" loading="lazy" title="Mapa"></iframe>
-    <div class="cartao-endereco">
-      <span class="rotulo">Endereço</span>
-      <p>Av. Norte Sul, 845 - Cambuí, Campinas - SP</p>
-      <a class="btn btn-principal" href="https://www.google.com/maps/search/?api=1&amp;query=Av.%20Norte%20Sul%2C%20845%20-%20Cambu%C3%AD%2C%20Campinas%20-%20SP" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
-        Como chegar
-      </a>
-    </div>
-  </div>
-</section>
-
-<section class="chamada-wrap">
-  <div class="container">
-    <div class="chamada reveal">
-      <div>
-        <h2>Seu próximo horário está a uma mensagem de distância.</h2>
-        <p>Mande uma mensagem pelo WhatsApp e escolha o melhor horário.</p>
-      </div>
-      <a class="btn btn-claro" href="https://wa.me/?text=Ol%C3%A1%2C%20vi%20o%20site%20de%20voc%C3%AAs%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg>
-        Agendar pelo WhatsApp
-      </a>
-    </div>
-  </div>
-</section>
-
 </main>
 
 <footer class="rodape">
-  <div class="container">
-    <div class="rodape-grid">
-      <div>
-        <h3>Studio Bella Flor</h3>
-        <p>Salão de beleza no Cambuí, em Campinas.</p>
-      </div>
-      <div>
-        <p>Av. Norte Sul, 845 - Cambuí, Campinas - SP</p>
-        <p style="margin-top:12px"><a href="tel:+551100000000">(11) 0000-0000</a></p>
-      </div>
-      <div>
-        <a class="link-icone" href="https://instagram.com/" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/></svg>
-          Instagram
-        </a>
-      </div>
-    </div>
-    <div class="rodape-base">
-      <p>© <span id="ano">2025</span> Studio Bella Flor</p>
-    </div>
-  </div>
+<div class="caixa"><span>Studio Bella Flor</span><span>© <span id="ano"></span></span></div>
 </footer>
 
-<a class="flutuante" href="https://wa.me/?text=Ol%C3%A1%2C%20vi%20o%20site%20de%20voc%C3%AAs%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener" aria-label="Falar pelo WhatsApp">
-  <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg>
-</a>
+<a class="flutuante" href="https://wa.me/?text=Ol%C3%A1%2C%20vi%20o%20site%20de%20voc%C3%AAs%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg></a>
 
 <script>
-(function(){
-  var ano = document.getElementById('ano');
-  ano.textContent = new Date().getFullYear();
-
-  var nomesFuturo = null;
-  var horarios = [null, null, [540,1140], [540,1140], [540,1140], [540,1200], [480,1020]];
-  function fmt(m){
-    var h = String(Math.floor(m/60)).padStart(2,'0');
-    var mi = String(m%60).padStart(2,'0');
-    return h + ':' + mi;
-  }
-  var agora = new Date();
-  var hoje = agora.getDay();
-  var minutos = agora.getHours()*60 + agora.getMinutes();
-
-  document.querySelectorAll('.dia').forEach(function(el){
-    if (Number(el.dataset.dia) === hoje){
-      el.classList.add('hoje');
-      var marca = document.createElement('em');
-      marca.textContent = 'Hoje';
-      el.appendChild(marca);
-    }
-  });
-
-  var h = horarios[hoje];
-  var aberto = !!h && minutos >= h[0] && minutos < h[1];
-  var texto;
-  if (aberto){
-    texto = 'Aberto agora · fecha às ' + fmt(h[1]);
-  } else if (h && minutos < h[0]){
-    texto = 'Fechado agora · abre hoje às ' + fmt(h[0]);
-  } else {
-    texto = 'Fechado agora';
-  }
-  var status = document.getElementById('status-agora');
-  status.classList.toggle('aberto', aberto);
-  status.querySelector('.texto-status').textContent = texto;
-
-  var botao = document.querySelector('.menu-btn');
-  var nav = document.getElementById('nav');
-  function fecharMenu(){
-    nav.classList.remove('aberto');
-    botao.setAttribute('aria-expanded','false');
-    botao.setAttribute('aria-label','Abrir menu');
-    botao.querySelector('.ic-menu').hidden = false;
-    botao.querySelector('.ic-fechar').hidden = true;
-  }
-  botao.addEventListener('click', function(){
-    var abrir = !nav.classList.contains('aberto');
-    nav.classList.toggle('aberto', abrir);
-    botao.setAttribute('aria-expanded', String(abrir));
-    botao.setAttribute('aria-label', abrir ? 'Fechar menu' : 'Abrir menu');
-    botao.querySelector('.ic-menu').hidden = abrir;
-    botao.querySelector('.ic-fechar').hidden = !abrir;
-  });
-  nav.querySelectorAll('a').forEach(function(a){
-    a.addEventListener('click', fecharMenu);
-  });
-
-  var itens = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window){
-    var observador = new IntersectionObserver(function(entradas){
-      entradas.forEach(function(entrada){
-        if (entrada.isIntersecting){
-          entrada.target.classList.add('visivel');
-          observador.unobserve(entrada.target);
-        }
-      });
-    }, { threshold: 0.15 });
-    itens.forEach(function(item){ observador.observe(item); });
-  } else {
-    itens.forEach(function(item){ item.classList.add('visivel'); });
-  }
-})();
+document.getElementById('ano').textContent = new Date().getFullYear();
 </script>
 <div style="position:fixed;left:16px;bottom:16px;z-index:2147483647;font:500 12px/1.2 system-ui,-apple-system,sans-serif;background:rgba(17,17,20,.82);color:#fff;padding:8px 12px;border-radius:999px;pointer-events:none">Exemplo criado com o NexLead · dados fictícios</div>
 </body>

@@ -203,14 +203,14 @@ function ConteudoDetalhes({
           {siteId && (
             <Button variant="secondary" asChild>
               <Link href={`/painel/sites/${siteId}`}>
-                <Globe /> Ver site gerado
+                <Globe /> Ver prévia gerada
               </Link>
             </Button>
           )}
           <BotaoGerarSite
             nomeComercio={lead.nome}
             leadId={lead.id}
-            texto={siteId ? "Gerar outro site" : "Gerar site com IA"}
+            texto={siteId ? "Gerar outra prévia" : "Gerar prévia do site"}
             variant={siteId ? "outline" : "default"}
             className={siteId ? "" : "sm:col-span-2"}
           />

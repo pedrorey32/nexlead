@@ -26,7 +26,7 @@ export type Plano = {
   periodo: string; // ex.: "/mês", "pagamento único"
   descricao: string;
   creditosBuscaPorMes: number; // 1 crédito = 1 página com até 20 comércios
-  creditosSitePorMes: number; // 1 crédito = 1 site gerado com IA
+  creditosSitePorMes: number; // 1 crédito = 1 prévia de site gerada com IA
   destaque?: boolean; // mostra o selo "Mais popular"
   recursos: string[];
 };
@@ -43,7 +43,7 @@ export const PLANOS: Plano[] = [
     destaque: true,
     recursos: [
       "150 buscas por mês (até 3.000 comércios)",
-      "20 sites gerados com IA por mês",
+      "20 prévias de site com IA por mês",
       "Telefone, WhatsApp, endereço e horários",
       "Lista de clientes com status e anotações",
       "Link de demonstração para o cliente",
@@ -60,7 +60,7 @@ export const PLANOS: Plano[] = [
     creditosSitePorMes: 5,
     recursos: [
       "50 buscas por mês, para sempre",
-      "5 sites gerados com IA por mês",
+      "5 prévias de site com IA por mês",
       "Todos os recursos do plano Mensal",
       "Sem mensalidade",
     ],

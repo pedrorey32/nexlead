@@ -8,7 +8,7 @@ import { Logo } from "@/components/marca/logo";
 
 const VANTAGENS = [
   "Comércios sem site com telefone, endereço e horários",
-  "Site profissional gerado com IA em minutos",
+  "Prévia do site do cliente, criada com IA em 1 minuto",
   "Mensagem pronta para chamar no WhatsApp",
 ];
 

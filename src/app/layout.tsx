@@ -15,7 +15,7 @@ const jakarta = Plus_Jakarta_Sans({
 
 
 const DESCRICAO =
-  "Encontre comércios locais sem site e gere um site com IA para oferecer a eles.";
+  "Encontre comércios locais sem site e gere com IA a prévia do site para oferecer a eles.";
 
 // Informações que aparecem na aba do navegador, no Google e na prévia do
 // link quando alguém compartilha o site (WhatsApp, Instagram etc.).

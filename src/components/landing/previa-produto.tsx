@@ -50,7 +50,7 @@ export function PreviaProduto() {
               </div>
               <div className="mt-3 flex gap-2">
                 <span className="flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-primary py-1.5 text-xs font-semibold text-primary-foreground">
-                  <Sparkles className="size-3.5" /> Gerar site
+                  <Sparkles className="size-3.5" /> Gerar prévia
                 </span>
                 <span className="flex flex-1 items-center justify-center gap-1.5 rounded-lg border py-1.5 text-xs font-semibold">
                   <MessageCircle className="size-3.5" /> WhatsApp
@@ -74,7 +74,7 @@ export function PreviaProduto() {
           <div className="h-6 rounded bg-muted" />
         </div>
         <p className="mt-2 flex items-center gap-1 text-[10px] font-semibold text-primary">
-          <Sparkles className="size-3" /> Site pronto em minutos
+          <Sparkles className="size-3" /> Prévia em 1 minuto
         </p>
       </div>
     </div>

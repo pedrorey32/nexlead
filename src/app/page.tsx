@@ -36,15 +36,15 @@ const PASSOS = [
   },
   {
     icone: Wand2,
-    titulo: "Gere o site com IA",
+    titulo: "Gere a prévia do site com IA",
     texto:
-      "Com um clique, a inteligência artificial cria um site profissional usando os dados do próprio comércio.",
+      "Com um clique, a inteligência artificial cria uma página que mostra como o site ficaria, com os dados do próprio comércio.",
   },
   {
     icone: Send,
     titulo: "Envie e feche o negócio",
     texto:
-      "Mande o link do site pelo WhatsApp com uma mensagem pronta. O cliente vê o site dele antes de pagar.",
+      "Mande o link da prévia pelo WhatsApp com uma mensagem pronta. O cliente vê como o site dele ficaria antes de pagar.",
   },
 ];
 
@@ -83,8 +83,8 @@ const BENEFICIOS = [
   },
   {
     icone: Sparkles,
-    titulo: "Site pronto em minutos",
-    texto: "A IA monta um site bonito, rápido e responsivo, feito para o nicho do cliente.",
+    titulo: "Prévia em 1 minuto",
+    texto: "A IA monta uma página bonita, que funciona no celular, feita para o nicho do cliente.",
   },
   {
     icone: MessageCircle,
@@ -102,7 +102,7 @@ const PERGUNTAS = [
   {
     pergunta: "Preciso saber programar?",
     resposta:
-      "Não. O NexLead encontra os clientes e a inteligência artificial cria o site. Você só precisa entrar em contato e negociar.",
+      "Não. O NexLead encontra os clientes e a inteligência artificial cria a prévia do site: uma página com os serviços, os horários e o contato do comércio. Você pode editar os textos, as cores e as fotos clicando neles.",
   },
   {
     pergunta: "De onde vêm os dados dos comércios?",
@@ -117,7 +117,7 @@ const PERGUNTAS = [
   {
     pergunta: "O que é um crédito?",
     resposta:
-      "Cada busca (até 20 comércios analisados) usa 1 crédito de busca, e cada site gerado usa 1 crédito de site. Os créditos são renovados todo mês junto com o seu plano.",
+      "Cada busca (até 20 comércios analisados) usa 1 crédito de busca, e cada prévia de site gerada usa 1 crédito de site. Os créditos são renovados todo mês junto com o seu plano.",
   },
   {
     pergunta: "Posso cancelar quando quiser?",
@@ -169,7 +169,7 @@ export default function PaginaInicial() {
               </h1>
               <p className="max-w-xl text-lg text-muted-foreground">
                 O NexLead acha barbearias, padarias, oficinas e outros negócios da sua
-                cidade que ainda não têm site, e cria um site com IA para você
+                cidade que ainda não têm site, e cria com IA a prévia do site para você
                 oferecer a eles.
               </p>
               <div className="flex flex-wrap gap-3">
@@ -183,7 +183,7 @@ export default function PaginaInicial() {
                 </Button>
               </div>
               <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted-foreground">
-                {["Dados oficiais do Google Maps", "Site pronto em minutos", "Tudo em português"].map((item) => (
+                {["Dados oficiais do Google Maps", "Prévia do site em 1 minuto", "Tudo em português"].map((item) => (
                   <li key={item} className="flex items-center gap-1.5">
                     <Check className="size-4 text-success" /> {item}
                   </li>
@@ -232,12 +232,12 @@ export default function PaginaInicial() {
           <Revelar className="mx-auto max-w-2xl text-center">
             <p className="font-semibold text-primary">Exemplos reais</p>
             <h2 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">
-              Sites que você vai entregar
+              Prévias que você vai mostrar
             </h2>
             <p className="mt-3 text-muted-foreground">
-              Estes sites foram criados pela IA do NexLead em poucos minutos, só com os dados do
-              Google. São 4 estilos de layout, e você escolhe um antes de gerar cada site. Clique
-              para ver cada um funcionando.
+              Estas páginas foram criadas pela IA do NexLead em menos de 1 minuto cada. São 4
+              estilos de layout, e você escolhe um antes de gerar. Clique para ver cada uma
+              funcionando.
             </p>
           </Revelar>
           <Revelar atraso={150} className="mt-12">
